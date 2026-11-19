@@ -1,0 +1,21 @@
+sample_id,source_type,city,country,category,niche,rating,review_count,has_website,presence_type,business_strength_score,digital_need_score,opportunity_score,final_priority_score,priority
+O001,google_maps_scraper,Munich,DE,Auto repair shop,mechanics,4.5,227,1,none_found,95,95,95,86,high
+O002,google_maps_scraper,Munich,DE,Car repair and maintenance service,mechanics,5.0,276,1,official_website_found_unknown_quality,100,55,80,84,high
+O003,google_maps_scraper,Munich,DE,Barber shop,barber shops,4.9,559,1,official_website_found_unknown_quality,100,55,80,83,high
+O004,google_maps_scraper,Munich,DE,Barber shop,barber shops,4.9,242,1,official_website_found_unknown_quality,100,55,80,83,high
+O005,google_maps_scraper,Munich,DE,Auto repair shop,mechanics,5.0,107,1,official_website_found_unknown_quality,100,55,80,82,high
+O006,google_maps_scraper,Munich,DE,Restaurant,restaurants,4.5,2586,1,directory_only,86,92,89,82,high
+O007,google_maps_scraper,Munich,DE,Car repair and maintenance service,mechanics,4.9,201,1,official_website_found_unknown_quality,100,55,80,81,high
+O008,google_maps_scraper,Munich,DE,Hair salon,barber shops,4.9,69,1,official_website_found_unknown_quality,93,55,76,78,medium
+O009,google_maps_scraper,Munich,DE,Car repair and maintenance service,mechanics,4.9,190,1,official_website_found_unknown_quality,100,55,80,78,medium
+O010,google_maps_scraper,Munich,DE,Bavarian restaurant,restaurants,4.7,1645,1,official_website_found_unknown_quality,86,55,72,78,medium
+O011,google_maps_scraper,Munich,DE,Bavarian restaurant,restaurants,4.5,14536,1,official_website_found_unknown_quality,80,55,69,76,medium
+O012,google_maps_scraper,Munich,DE,German restaurant,restaurants,4.6,6350,1,official_website_found_unknown_quality,80,55,69,76,medium
+O013,google_maps_scraper,Munich,DE,German restaurant,restaurants,4.7,5917,1,official_website_found_unknown_quality,80,55,69,76,medium
+O014,google_maps_scraper,Munich,DE,German restaurant,restaurants,4.4,3921,1,official_website_found_unknown_quality,80,55,69,76,medium
+O015,google_maps_scraper,Munich,DE,Barber shop,barber shops,4.9,486,1,official_website_found_unknown_quality,100,55,80,76,medium
+O016,google_maps_scraper,Munich,DE,Cafe,coffee shops,4.5,2734,1,official_website_found_unknown_quality,86,55,72,75,medium
+O017,google_maps_scraper,Munich,DE,Barber shop,barber shops,4.9,284,1,official_website_found_unknown_quality,100,55,80,75,medium
+O018,google_maps_scraper,Munich,DE,Bavarian restaurant,restaurants,4.5,6015,1,official_website_found_unknown_quality,80,55,69,73,medium
+O019,google_maps_scraper,Munich,DE,Cafe,coffee shops,4.5,3336,1,official_website_found_unknown_quality,86,55,72,70,medium
+O020,google_maps_scraper,Munich,DE,Bavarian restaurant,restaurants,4.5,4468,1,official_website_found_unknown_quality,86,55,72,69,medium
