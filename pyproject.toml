@@ -1,0 +1,11 @@
+[project]
+name = "lead-scorer"
+version = "0.1.0"
+description = "ECS-609 course project: Local Business Website-Lead Scorer"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+# Old tests import "src.module"; new code imports sibling modules directly,
+# so both the repo root and src/ go on the import path.
+pythonpath = [".", "src"]
+testpaths = ["tests"]

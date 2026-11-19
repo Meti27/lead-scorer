@@ -3,3 +3,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .DS_Store
+# Regenerable SQLite database (built by scripts/build_db.py)
+data/*.db
+.pytest_cache/

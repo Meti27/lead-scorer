@@ -1,0 +1,8 @@
+# Pinned versions that were installed and tested on Python 3.14 (2026-11-19).
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+openpyxl==3.1.5
+pytest==9.2.0
