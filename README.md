@@ -1,79 +1,86 @@
 # Local Business Website-Lead Scorer
 
-ECS-609 Introduction to Artificial Intelligence · Muhamed Iseni (131939) · Tetovo
+ECS-609 Introduction to Artificial Intelligence · Muhamed Iseni (131939) · SEEU Tetovo
 
-This project turns the useful qualification parts of the existing outreach system into a privacy-safe, explainable AI course project. It ranks local businesses by website opportunity. It does not send email, create outreach messages, or contact businesses.
+Ranks local businesses by how likely they are to be a good client for a new website, and explains why. It's built for my own freelance outreach. It never sends email, writes messages or contacts anyone.
 
-The current rule score is a transparent baseline. The planned core ML method is logistic regression, compared fairly with a small decision tree after enough human-labelled data exists.
+- **Non-AI baseline:** the explainable rule scorer from my outreach system (`src/outreach_scoring.py`): opportunity = 0.55 × business strength + 0.45 × digital need.
+- **AI component (planned, Week 4–5):** logistic regression, with a decision tree for comparison, trained on my own labels (rubric `rubric-v1`) and compared with the baseline on a frozen test set.
 
-## Current status
+## Current status (2026-11-27)
 
-- 20 pseudonymous pilot businesses are present in `data/raw/pilot.csv`.
-- The 20 human target labels are still blank, so `check_data.py` correctly reports 20 label errors.
-- A working outreach-derived rule baseline can already score the public features.
-- A separate 20-row anonymized outreach sample demonstrates how existing operational data can be reused without publishing names or contact details.
-- No logistic-regression or decision-tree model is claimed yet.
+| | Status |
+|---|---|
+| Data model, synthetic data, validation, baseline, test log (Week 2) | TESTED: 51 tests pass, 25/25 logged cases PASS |
+| Real pilot data | 50 businesses collected; **0 labelled**; B021–B050 still missing the photo band, review recency and website checks |
+| ML model, evaluation | NOT YET BUILT (Weeks 3–5) |
+
+Full deliverable tracking: [docs/STATUS.md](docs/STATUS.md).
+
+## Setup (once)
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+Tested with Python 3.14. The commands below use `python`; with the venv not activated, use `.venv/bin/python`.
+
+## Run it
+
+```bash
+# 1. Synthetic data (seed 42, reproducible)
+python scripts/generate_synthetic.py
+
+# 2. Rule baseline on synthetic data, checked against the hand calculations
+python scripts/run_baseline.py data/synthetic/synthetic_leads.csv --name synthetic \
+    --expected data/synthetic/manual_cases_expected.csv
+
+# 3. Rule baseline on the real pilot (rows that fail validation are listed, not scored)
+python scripts/run_baseline.py data/raw/pilot.csv --name pilot
+
+# 4. SQLite database (data/leads.db, regenerable, git-ignored)
+python scripts/build_db.py
+sqlite3 data/leads.db ".tables"
+
+# 5. Validate a dataset
+python src/check_data.py data/raw/pilot.csv                          # labels required
+python src/check_data.py data/synthetic/synthetic_leads.csv --unlabelled
+```
+
+## Tests
+
+```bash
+.venv/bin/pytest -v                      # all tests
+.venv/bin/python scripts/build_test_log.py   # run the tests and write docs/TEST_LOG.csv/.xlsx from the result
+```
+
+## Where each number comes from
+
+| Number | Script | File |
+|---|---|---|
+| Baseline scores and priorities (synthetic) | `scripts/run_baseline.py` | `results/baseline_synthetic.csv` |
+| Manual calculation check (6/6) | `scripts/run_baseline.py --expected …` | `results/manual_calc_check.csv` |
+| Baseline scores (pilot) + rejected rows | `scripts/run_baseline.py` | `results/baseline_pilot.csv`, `results/baseline_pilot_problems.csv` |
+| Test pass/fail | `scripts/build_test_log.py` | `docs/TEST_LOG.csv`, `results/pytest_report.xml` |
 
 ## Repository layout
 
 | Path | What it holds |
 |---|---|
-| `docs/labelling_rubric.md` | Frozen v1 rules for human target labels (tag `rubric-v1`) |
-| `docs/data_schema.md` | Pilot CSV fields and measurement rules |
-| `docs/data_card.md` | Provenance, privacy, intended use, and limitations |
-| `docs/outreach_integration.md` | What was selected from the outreach system and what was deliberately excluded |
-| `data/raw/pilot.csv` | Public pseudonymous pilot data |
-| `data/samples/outreach_anonymized.csv` | 20-row identity-free sample exported from existing outreach analysis |
-| `data/results/pilot_rule_scores.json` | Explainable baseline scores for the current pilot |
-| `data/private/` | Never committed; maps IDs to names and source links |
-| `src/check_data.py` | Validates the labelled pilot schema |
-| `src/prepare_maps_data.py` | Splits raw Maps results into public features and a private identity map |
-| `src/import_outreach_data.py` | Allowlist-based anonymizer for existing outreach analyzed packets |
-| `src/outreach_scoring.py` | Privacy-safe rule baseline adapted from the outreach scorer/presence logic |
-| `src/score_leads.py` | CLI that ranks public feature rows without reading the human label |
-| `tests/` | Automated tests for privacy boundaries and scoring behavior |
-
-## Run the project
-
-Validate the course pilot:
-
-```bash
-python3 src/check_data.py data/raw/pilot.csv
-```
-
-The current expected result is 20 label errors because labels are intentionally unfinished.
-
-Run the rule baseline:
-
-```bash
-python3 src/score_leads.py data/raw/pilot.csv \
-  --output data/results/pilot_rule_scores.json
-```
-
-Create an anonymized research sample from a private outreach analyzed-packets file:
-
-```bash
-python3 src/import_outreach_data.py \
-  /private/path/analyzed_packets.json \
-  data/samples/outreach_anonymized.csv
-```
-
-Prepare raw Maps records while keeping identity data private:
-
-```bash
-python3 src/prepare_maps_data.py \
-  /private/path/raw_maps.json \
-  /tmp/public_rows.csv \
-  data/private/id_map.csv \
-  --start-id 21 \
-  --collected-on YYYY-MM-DD
-```
-
-Run all tests:
-
-```bash
-python3 -m unittest discover -s tests -v
-```
+| `src/validate.py` | The input rules: what counts as a valid row |
+| `src/outreach_scoring.py` | The non-AI rule baseline |
+| `src/score_leads.py` | Batch scorer: CSV → ranked JSON with reasons |
+| `src/check_data.py` | Dataset checker (prints a summary and the problems) |
+| `src/prepare_maps_data.py`, `src/import_outreach_data.py` | Privacy split: public features vs private identity map |
+| `scripts/` | Generator, baseline runner, DB builder, test-log builder |
+| `data/raw/pilot.csv` | Real pilot, pseudonymous IDs B001–B050 |
+| `data/synthetic/` | Synthetic dataset + hand-calculated expected scores |
+| `data/schema.sql` | SQLite data model |
+| `data/samples/outreach_anonymized.csv` | 20 identity-free rows from the outreach system (rule outputs, not labels) |
+| `data/private/` | Never committed: ID → name / Maps link |
+| `results/` | Everything the scripts produce |
+| `docs/` | Rubric, data dictionary (`data_schema.md`), data card, decision log, AI use log, test log, weekly notes |
+| `tests/` | pytest suite |
 
 ## Privacy boundary
 

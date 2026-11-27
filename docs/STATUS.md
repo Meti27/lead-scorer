@@ -1,6 +1,6 @@
 # Project status
 
-Last audit: **2026-11-19** (commit `6c4c353`, tags: `rubric-v1`). Claude Code did the audit (AI-ASSISTED). Meti needs to review it.
+Last update: **2026-11-27** (Week 2 completed; tags: `rubric-v1`). First audit 2026-11-19. Claude Code did the audit (AI-ASSISTED). Meti needs to review it.
 
 States: `EXISTS & WORKS` · `EXISTS, BROKEN` · `EXISTS, INCOMPLETE` · `MISSING`.
 Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue.
@@ -19,32 +19,37 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 ## Week 1 — Proposal & Canvas (submitted)
 | Deliverable | State | Path |
 |---|---|---|
-| Problem, user, baseline, scope (as text) | EXISTS (scattered) | `README.md`, `docs/decision_log.md` D001–D006 |
-| Project Canvas | MISSING in repo | → `docs/PROJECT_CANVAS.md` |
-| Week 1 report notes / slides outline | MISSING in repo (the submitted PDFs are not in the repo) | → `docs/weekly/week1/` |
+| Project Canvas (markdown copy) | EXISTS | `docs/PROJECT_CANVAS.md` |
+| Week 1 report notes / slides outline (retrospective) | EXISTS | `docs/weekly/week1/` |
 | Feedback received | MISSING | TODO(Meti) |
 
-## Week 2 — Data model, synthetic data, baseline (milestone, overdue)
+## Week 2 — Data model, synthetic data, baseline (milestone)
 | Deliverable | State | Path |
 |---|---|---|
-| Data dictionary (pilot CSV) | EXISTS & WORKS | `docs/data_schema.md` |
-| DB schema (SQL) | MISSING | → `data/schema.sql`, `scripts/build_db.py` |
-| Synthetic dataset + seeded generator | MISSING | → `scripts/generate_synthetic.py`, `data/synthetic/` |
-| Preprocessing description | MISSING | → `docs/data_schema.md` |
-| Non-AI baseline | EXISTS & WORKS (not frozen with a tag) | `src/outreach_scoring.py`, `src/score_leads.py` |
-| Baseline output | EXISTS (pilot only, no synthetic) | `data/results/pilot_rule_scores.json` |
-| Manual calculation examples | MISSING | → `docs/weekly/week2/MANUAL_CALC.md` |
-| Tests: normal | EXISTS | `tests/test_score_leads.py`, `tests/test_outreach_scoring.py` |
-| Tests: missing/zero, duplicate, edge, invalid | MISSING | → `tests/` |
-| Test log (expected vs actual) | MISSING | → `docs/TEST_LOG.csv` |
-| Data validator | EXISTS & WORKS (it correctly reports 20 blank labels in the pilot) | `src/check_data.py` |
-| Run instructions | EXISTS | `README.md` |
-| Week 2 report notes / slides / screenshot list | MISSING | → `docs/weekly/week2/` |
+| Data dictionary + preprocessing + validation rules | EXISTS & WORKS | `docs/data_schema.md` |
+| DB schema + builder | EXISTS & WORKS (test W2-D01) | `data/schema.sql`, `scripts/build_db.py` |
+| Synthetic dataset + seeded generator | EXISTS & WORKS (W2-S01–S04) | `scripts/generate_synthetic.py`, `data/synthetic/` |
+| Non-AI baseline | EXISTS & WORKS; **tag `baseline-v1` pending D012** | `src/outreach_scoring.py` |
+| Baseline output (synthetic + pilot) | EXISTS & WORKS | `results/baseline_*.csv/json` |
+| Manual calculations vs code | EXISTS & WORKS (6/6) | `docs/weekly/week2/MANUAL_CALC.md`, `results/manual_calc_check.csv` |
+| Input validation | EXISTS & WORKS (W2-V01–V10) | `src/validate.py` |
+| Tests: normal, missing/zero, duplicate, edge, invalid | EXISTS & WORKS (51 tests) | `tests/` |
+| Test log (expected vs actual, from the real run) | EXISTS & WORKS (25/25 PASS) | `docs/TEST_LOG.csv/.xlsx`, `scripts/build_test_log.py` |
+| Week 2 report notes / slides / screenshot list | EXISTS | `docs/weekly/week2/` |
+| Screenshots | MISSING | TODO(Meti), list in `docs/weekly/week2/REPORT_NOTES.md` |
+
+## Real pilot data
+| Item | State |
+|---|---|
+| Rows collected | 50 (B001–B050) |
+| Rows labelled | **0 / 50**, TODO(Meti) |
+| B021–B050 complete | NO: `photo_count_band`, `months_since_last_review` and the website checks are empty (30 rows rejected by validation) |
+| ID map B001–B020 | MISSING (only B021–B050 in `data/private/`) |
 
 ## Week 3 — Functional prototype
 | Deliverable | State | Path |
 |---|---|---|
-| Single-lead input validation | MISSING (only a batch CSV checker exists) | → `src/validate.py` |
+| Single-lead input validation | EXISTS & WORKS (from Week 2) | `src/validate.py` |
 | Feature extraction for ML | MISSING | → `src/features.py` |
 | Input → output pipeline + CLI demo | EXISTS, INCOMPLETE (batch CSV → JSON only) | `src/score_leads.py` → `src/pipeline.py`, `src/cli.py` |
 | Privacy-safe data preparation | EXISTS & WORKS | `src/prepare_maps_data.py`, `src/import_outreach_data.py` |
@@ -56,7 +61,7 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 |---|---|---|
 | ML model code | MISSING | → `src/model.py` |
 | Evaluation script + metrics/plots | MISSING | → `scripts/evaluate.py`, `results/` |
-| Labelled data | MISSING — 0 of 50 labelled | TODO(Meti) |
+| Labelled data | MISSING (0 of 50 labelled) | TODO(Meti) |
 
 ## Week 5 — Experiment
 | Deliverable | State | Path |
