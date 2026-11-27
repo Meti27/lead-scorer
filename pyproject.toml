@@ -6,6 +6,6 @@ requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
 # Old tests import "src.module"; new code imports sibling modules directly,
-# so both the repo root and src/ go on the import path.
-pythonpath = [".", "src"]
+# so the repo root, src/ and scripts/ all go on the import path.
+pythonpath = [".", "src", "scripts"]
 testpaths = ["tests"]
