@@ -1,0 +1,41 @@
+id,city,country,category,business_strength_score,digital_need_score,opportunity_score,priority,score_reasons
+S029,Ohrid,MK,cafe,93,95,94,high,excellent rating (4.9); decent review count (67); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+S001,Tetovo,MK,restaurant,100,85,93,high,excellent rating (4.8); strong local review count (574); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+S024,Struga,MK,barber,88,95,91,high,strong rating (4.5); decent review count (45); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+S040,Kumanovo,MK,salon,82,95,88,high,decent rating (4.2); decent review count (36); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+S006,Tetovo,MK,car_service,80,95,87,high,excellent rating (4.9); strong local review count (177); general local business fit; privacy-safe data completeness (20/20); no owned website found
+S011,Struga,MK,clinic,81,95,87,high,weak rating (3.7); strong local review count (225); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+S016,Skopje,MK,clinic,78,95,86,high,strong rating (4.6); low review count (14); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+S021,Gostivar,MK,dentist,74,95,83,high,weak rating (4.1); decent review count (42); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+S025,Tetovo,MK,restaurant,82,85,83,high,decent rating (4.4); decent review count (82); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+S010,Struga,MK,clinic,72,95,82,high,decent rating (4.4); low review count (13); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+S033,Struga,MK,car_service,80,85,82,high,excellent rating (4.8); strong local review count (127); general local business fit; privacy-safe data completeness (20/20); social presence but no owned website
+S018,Bitola,MK,trades,68,95,80,high,strong rating (4.6); decent review count (64); general local business fit; privacy-safe data completeness (20/20); no owned website found
+S031,Bitola,MK,restaurant,64,95,78,medium,weak rating (3.7); low review count (12); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+S036,Kumanovo,MK,gym,64,95,78,medium,weak rating (3.8); low review count (17); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+S039,Skopje,MK,gym,72,85,78,medium,decent rating (4.4); low review count (2); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+S008,Kumanovo,MK,bakery,62,95,77,medium,decent rating (4.2); decent review count (91); general local business fit; privacy-safe data completeness (20/20); no owned website found
+S027,Skopje,MK,hotel,61,95,76,medium,weak rating (4.1); strong local review count (202); general local business fit; privacy-safe data completeness (20/20); no owned website found
+S038,Bitola,MK,hotel,68,85,76,medium,strong rating (4.5); decent review count (85); general local business fit; privacy-safe data completeness (20/20); social presence but no owned website
+S015,Ohrid,MK,clinic,81,65,74,medium,weak rating (3.7); strong local review count (140); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; low mobile PageSpeed score (37); missing menu or booking conversion feature
+S034,Gostivar,MK,trades,63,85,73,medium,excellent rating (4.8); low review count (1); general local business fit; privacy-safe data completeness (20/20); social presence but no owned website
+S037,Ohrid,MK,bakery,54,95,72,medium,weak rating (4.0); decent review count (75); general local business fit; privacy-safe data completeness (20/20); no owned website found
+S004,Tetovo,MK,gym,50,95,70,medium,strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+S009,Struga,MK,clinic,81,50,67,medium,weak rating (3.7); strong local review count (112); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; missing menu or booking conversion feature
+S022,Bitola,MK,salon,81,45,65,medium,weak rating (3.7); strong local review count (122); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS; missing menu or booking conversion feature
+S002,Tetovo,MK,dentist,95,25,64,low,strong rating (4.5); strong local review count (128); strong category fit for website services; privacy-safe data completeness (20/20)
+S035,Struga,MK,barber,64,65,64,low,weak rating (4.0); low review count (12); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; low mobile PageSpeed score (28); missing menu or booking conversion feature
+S019,Skopje,MK,bakery,44,85,62,low,weak rating (3.6); low review count (2); general local business fit; privacy-safe data completeness (20/20); social presence but no owned website
+S032,Gostivar,MK,clinic,93,25,62,low,excellent rating (4.8); decent review count (68); strong category fit for website services; privacy-safe data completeness (20/20)
+S005,Tetovo,MK,barber,91,25,61,low,excellent rating (4.8); very established business (1501 reviews); strong category fit for website services; privacy-safe data completeness (20/20)
+S003,Tetovo,MK,shop,44,75,58,low,weak rating (4.1); low review count (20); general local business fit; privacy-safe data completeness (20/20); website does not use HTTPS; website is not mobile friendly; low mobile PageSpeed score (34); missing menu or booking conversion feature
+S028,Bitola,MK,bakery,69,35,54,low,decent rating (4.3); strong local review count (106); general local business fit; privacy-safe data completeness (20/20); website does not use HTTPS
+S007,Skopje,MK,bar,68,35,53,low,strong rating (4.6); decent review count (76); general local business fit; privacy-safe data completeness (20/20); missing menu or booking conversion feature
+S020,Tetovo,MK,clinic,64,40,53,low,weak rating (3.6); low review count (3); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly
+S012,Ohrid,MK,bakery,61,40,52,low,weak rating (3.7); strong local review count (135); general local business fit; privacy-safe data completeness (20/20); low mobile PageSpeed score (22)
+S017,Gostivar,MK,trades,54,50,52,low,weak rating (4.0); decent review count (86); general local business fit; privacy-safe data completeness (20/20); website is not mobile friendly; missing menu or booking conversion feature
+S026,Tetovo,MK,car_service,73,25,51,low,excellent rating (4.8); decent review count (61); general local business fit; privacy-safe data completeness (20/20)
+S023,Struga,MK,bakery,54,45,50,low,weak rating (3.7); decent review count (60); general local business fit; privacy-safe data completeness (20/20); website does not use HTTPS; missing menu or booking conversion feature
+S014,Skopje,MK,bar,69,25,49,low,decent rating (4.3); strong local review count (398); general local business fit; privacy-safe data completeness (20/20)
+S030,Gostivar,MK,bakery,58,35,48,low,strong rating (4.5); low review count (17); general local business fit; privacy-safe data completeness (20/20); website does not use HTTPS
+S013,Bitola,MK,shop,44,25,35,low,weak rating (4.0); low review count (29); general local business fit; privacy-safe data completeness (20/20)

@@ -1,0 +1,21 @@
+id,city,country,category,business_strength_score,digital_need_score,opportunity_score,priority,score_reasons
+B001,Tetovo,MK,restaurant,100,85,93,high,excellent rating (4.8); strong local review count (574); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+B015,Skopje,MK,barber,100,85,93,high,excellent rating (5.0); strong local review count (299); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+B003,Tetovo,MK,cafe,88,95,91,high,strong rating (4.7); decent review count (38); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found
+B013,Skopje,MK,cafe,95,85,90,high,strong rating (4.7); strong local review count (1063); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+B019,Skopje,MK,gym,95,85,90,high,strong rating (4.7); strong local review count (139); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+B004,Tetovo,MK,cafe,83,85,84,high,excellent rating (4.8); low review count (29); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+B005,Tetovo,MK,barber,83,85,84,high,excellent rating (4.9); low review count (29); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+B008,Tetovo,MK,dentist,83,85,84,high,excellent rating (4.9); low review count (27); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+B011,Skopje,MK,restaurant,80,85,82,high,decent rating (4.3); very established business (1700 reviews); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+B016,Skopje,MK,salon,95,60,79,medium,strong rating (4.7); strong local review count (198); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS; website is not mobile friendly; missing menu or booking conversion feature
+B006,Tetovo,MK,salon,72,85,78,medium,decent rating (4.3); low review count (12); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+B009,Tetovo,MK,gym,64,85,73,medium,weak rating (4.1); low review count (20); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website
+B018,Skopje,MK,dentist,95,40,70,medium,strong rating (4.7); strong local review count (119); strong category fit for website services; privacy-safe data completeness (20/20); low mobile PageSpeed score (38)
+B007,Tetovo,MK,dentist,100,25,66,medium,excellent rating (4.8); strong local review count (123); strong category fit for website services; privacy-safe data completeness (20/20)
+B014,Skopje,MK,cafe,100,25,66,medium,excellent rating (4.9); strong local review count (274); strong category fit for website services; privacy-safe data completeness (20/20)
+B012,Skopje,MK,restaurant,86,40,65,medium,strong rating (4.6); very established business (1785 reviews); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly
+B002,Tetovo,MK,restaurant,95,25,64,low,strong rating (4.6); strong local review count (396); strong category fit for website services; privacy-safe data completeness (20/20)
+B017,Skopje,MK,dentist,95,25,64,low,strong rating (4.5); strong local review count (128); strong category fit for website services; privacy-safe data completeness (20/20)
+B020,Skopje,MK,shop,68,55,62,low,strong rating (4.6); decent review count (93); general local business fit; privacy-safe data completeness (20/20); website is not mobile friendly; low mobile PageSpeed score (34)
+B010,Tetovo,MK,shop,63,35,50,low,excellent rating (4.8); low review count (24); general local business fit; privacy-safe data completeness (20/20); missing menu or booking conversion feature

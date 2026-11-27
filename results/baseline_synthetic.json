@@ -1,0 +1,685 @@
+[
+  {
+    "id": "S029",
+    "city": "Ohrid",
+    "country": "MK",
+    "category": "cafe",
+    "business_strength_score": 93,
+    "digital_need_score": 95,
+    "opportunity_score": 94,
+    "priority": "high",
+    "score_reasons": [
+      "excellent rating (4.9)",
+      "decent review count (67)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S001",
+    "city": "Tetovo",
+    "country": "MK",
+    "category": "restaurant",
+    "business_strength_score": 100,
+    "digital_need_score": 85,
+    "opportunity_score": 93,
+    "priority": "high",
+    "score_reasons": [
+      "excellent rating (4.8)",
+      "strong local review count (574)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "social presence but no owned website"
+    ]
+  },
+  {
+    "id": "S024",
+    "city": "Struga",
+    "country": "MK",
+    "category": "barber",
+    "business_strength_score": 88,
+    "digital_need_score": 95,
+    "opportunity_score": 91,
+    "priority": "high",
+    "score_reasons": [
+      "strong rating (4.5)",
+      "decent review count (45)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S040",
+    "city": "Kumanovo",
+    "country": "MK",
+    "category": "salon",
+    "business_strength_score": 82,
+    "digital_need_score": 95,
+    "opportunity_score": 88,
+    "priority": "high",
+    "score_reasons": [
+      "decent rating (4.2)",
+      "decent review count (36)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S006",
+    "city": "Tetovo",
+    "country": "MK",
+    "category": "car_service",
+    "business_strength_score": 80,
+    "digital_need_score": 95,
+    "opportunity_score": 87,
+    "priority": "high",
+    "score_reasons": [
+      "excellent rating (4.9)",
+      "strong local review count (177)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S011",
+    "city": "Struga",
+    "country": "MK",
+    "category": "clinic",
+    "business_strength_score": 81,
+    "digital_need_score": 95,
+    "opportunity_score": 87,
+    "priority": "high",
+    "score_reasons": [
+      "weak rating (3.7)",
+      "strong local review count (225)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S016",
+    "city": "Skopje",
+    "country": "MK",
+    "category": "clinic",
+    "business_strength_score": 78,
+    "digital_need_score": 95,
+    "opportunity_score": 86,
+    "priority": "high",
+    "score_reasons": [
+      "strong rating (4.6)",
+      "low review count (14)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S021",
+    "city": "Gostivar",
+    "country": "MK",
+    "category": "dentist",
+    "business_strength_score": 74,
+    "digital_need_score": 95,
+    "opportunity_score": 83,
+    "priority": "high",
+    "score_reasons": [
+      "weak rating (4.1)",
+      "decent review count (42)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S025",
+    "city": "Tetovo",
+    "country": "MK",
+    "category": "restaurant",
+    "business_strength_score": 82,
+    "digital_need_score": 85,
+    "opportunity_score": 83,
+    "priority": "high",
+    "score_reasons": [
+      "decent rating (4.4)",
+      "decent review count (82)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "social presence but no owned website"
+    ]
+  },
+  {
+    "id": "S010",
+    "city": "Struga",
+    "country": "MK",
+    "category": "clinic",
+    "business_strength_score": 72,
+    "digital_need_score": 95,
+    "opportunity_score": 82,
+    "priority": "high",
+    "score_reasons": [
+      "decent rating (4.4)",
+      "low review count (13)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S033",
+    "city": "Struga",
+    "country": "MK",
+    "category": "car_service",
+    "business_strength_score": 80,
+    "digital_need_score": 85,
+    "opportunity_score": 82,
+    "priority": "high",
+    "score_reasons": [
+      "excellent rating (4.8)",
+      "strong local review count (127)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "social presence but no owned website"
+    ]
+  },
+  {
+    "id": "S018",
+    "city": "Bitola",
+    "country": "MK",
+    "category": "trades",
+    "business_strength_score": 68,
+    "digital_need_score": 95,
+    "opportunity_score": 80,
+    "priority": "high",
+    "score_reasons": [
+      "strong rating (4.6)",
+      "decent review count (64)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S031",
+    "city": "Bitola",
+    "country": "MK",
+    "category": "restaurant",
+    "business_strength_score": 64,
+    "digital_need_score": 95,
+    "opportunity_score": 78,
+    "priority": "medium",
+    "score_reasons": [
+      "weak rating (3.7)",
+      "low review count (12)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S036",
+    "city": "Kumanovo",
+    "country": "MK",
+    "category": "gym",
+    "business_strength_score": 64,
+    "digital_need_score": 95,
+    "opportunity_score": 78,
+    "priority": "medium",
+    "score_reasons": [
+      "weak rating (3.8)",
+      "low review count (17)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S039",
+    "city": "Skopje",
+    "country": "MK",
+    "category": "gym",
+    "business_strength_score": 72,
+    "digital_need_score": 85,
+    "opportunity_score": 78,
+    "priority": "medium",
+    "score_reasons": [
+      "decent rating (4.4)",
+      "low review count (2)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "social presence but no owned website"
+    ]
+  },
+  {
+    "id": "S008",
+    "city": "Kumanovo",
+    "country": "MK",
+    "category": "bakery",
+    "business_strength_score": 62,
+    "digital_need_score": 95,
+    "opportunity_score": 77,
+    "priority": "medium",
+    "score_reasons": [
+      "decent rating (4.2)",
+      "decent review count (91)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S027",
+    "city": "Skopje",
+    "country": "MK",
+    "category": "hotel",
+    "business_strength_score": 61,
+    "digital_need_score": 95,
+    "opportunity_score": 76,
+    "priority": "medium",
+    "score_reasons": [
+      "weak rating (4.1)",
+      "strong local review count (202)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S038",
+    "city": "Bitola",
+    "country": "MK",
+    "category": "hotel",
+    "business_strength_score": 68,
+    "digital_need_score": 85,
+    "opportunity_score": 76,
+    "priority": "medium",
+    "score_reasons": [
+      "strong rating (4.5)",
+      "decent review count (85)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "social presence but no owned website"
+    ]
+  },
+  {
+    "id": "S015",
+    "city": "Ohrid",
+    "country": "MK",
+    "category": "clinic",
+    "business_strength_score": 81,
+    "digital_need_score": 65,
+    "opportunity_score": 74,
+    "priority": "medium",
+    "score_reasons": [
+      "weak rating (3.7)",
+      "strong local review count (140)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "website is not mobile friendly",
+      "low mobile PageSpeed score (37)",
+      "missing menu or booking conversion feature"
+    ]
+  },
+  {
+    "id": "S034",
+    "city": "Gostivar",
+    "country": "MK",
+    "category": "trades",
+    "business_strength_score": 63,
+    "digital_need_score": 85,
+    "opportunity_score": 73,
+    "priority": "medium",
+    "score_reasons": [
+      "excellent rating (4.8)",
+      "low review count (1)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "social presence but no owned website"
+    ]
+  },
+  {
+    "id": "S037",
+    "city": "Ohrid",
+    "country": "MK",
+    "category": "bakery",
+    "business_strength_score": 54,
+    "digital_need_score": 95,
+    "opportunity_score": 72,
+    "priority": "medium",
+    "score_reasons": [
+      "weak rating (4.0)",
+      "decent review count (75)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S004",
+    "city": "Tetovo",
+    "country": "MK",
+    "category": "gym",
+    "business_strength_score": 50,
+    "digital_need_score": 95,
+    "opportunity_score": 70,
+    "priority": "medium",
+    "score_reasons": [
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "no owned website found"
+    ]
+  },
+  {
+    "id": "S009",
+    "city": "Struga",
+    "country": "MK",
+    "category": "clinic",
+    "business_strength_score": 81,
+    "digital_need_score": 50,
+    "opportunity_score": 67,
+    "priority": "medium",
+    "score_reasons": [
+      "weak rating (3.7)",
+      "strong local review count (112)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "website is not mobile friendly",
+      "missing menu or booking conversion feature"
+    ]
+  },
+  {
+    "id": "S022",
+    "city": "Bitola",
+    "country": "MK",
+    "category": "salon",
+    "business_strength_score": 81,
+    "digital_need_score": 45,
+    "opportunity_score": 65,
+    "priority": "medium",
+    "score_reasons": [
+      "weak rating (3.7)",
+      "strong local review count (122)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "website does not use HTTPS",
+      "missing menu or booking conversion feature"
+    ]
+  },
+  {
+    "id": "S002",
+    "city": "Tetovo",
+    "country": "MK",
+    "category": "dentist",
+    "business_strength_score": 95,
+    "digital_need_score": 25,
+    "opportunity_score": 64,
+    "priority": "low",
+    "score_reasons": [
+      "strong rating (4.5)",
+      "strong local review count (128)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)"
+    ]
+  },
+  {
+    "id": "S035",
+    "city": "Struga",
+    "country": "MK",
+    "category": "barber",
+    "business_strength_score": 64,
+    "digital_need_score": 65,
+    "opportunity_score": 64,
+    "priority": "low",
+    "score_reasons": [
+      "weak rating (4.0)",
+      "low review count (12)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "website is not mobile friendly",
+      "low mobile PageSpeed score (28)",
+      "missing menu or booking conversion feature"
+    ]
+  },
+  {
+    "id": "S019",
+    "city": "Skopje",
+    "country": "MK",
+    "category": "bakery",
+    "business_strength_score": 44,
+    "digital_need_score": 85,
+    "opportunity_score": 62,
+    "priority": "low",
+    "score_reasons": [
+      "weak rating (3.6)",
+      "low review count (2)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "social presence but no owned website"
+    ]
+  },
+  {
+    "id": "S032",
+    "city": "Gostivar",
+    "country": "MK",
+    "category": "clinic",
+    "business_strength_score": 93,
+    "digital_need_score": 25,
+    "opportunity_score": 62,
+    "priority": "low",
+    "score_reasons": [
+      "excellent rating (4.8)",
+      "decent review count (68)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)"
+    ]
+  },
+  {
+    "id": "S005",
+    "city": "Tetovo",
+    "country": "MK",
+    "category": "barber",
+    "business_strength_score": 91,
+    "digital_need_score": 25,
+    "opportunity_score": 61,
+    "priority": "low",
+    "score_reasons": [
+      "excellent rating (4.8)",
+      "very established business (1501 reviews)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)"
+    ]
+  },
+  {
+    "id": "S003",
+    "city": "Tetovo",
+    "country": "MK",
+    "category": "shop",
+    "business_strength_score": 44,
+    "digital_need_score": 75,
+    "opportunity_score": 58,
+    "priority": "low",
+    "score_reasons": [
+      "weak rating (4.1)",
+      "low review count (20)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "website does not use HTTPS",
+      "website is not mobile friendly",
+      "low mobile PageSpeed score (34)",
+      "missing menu or booking conversion feature"
+    ]
+  },
+  {
+    "id": "S028",
+    "city": "Bitola",
+    "country": "MK",
+    "category": "bakery",
+    "business_strength_score": 69,
+    "digital_need_score": 35,
+    "opportunity_score": 54,
+    "priority": "low",
+    "score_reasons": [
+      "decent rating (4.3)",
+      "strong local review count (106)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "website does not use HTTPS"
+    ]
+  },
+  {
+    "id": "S007",
+    "city": "Skopje",
+    "country": "MK",
+    "category": "bar",
+    "business_strength_score": 68,
+    "digital_need_score": 35,
+    "opportunity_score": 53,
+    "priority": "low",
+    "score_reasons": [
+      "strong rating (4.6)",
+      "decent review count (76)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "missing menu or booking conversion feature"
+    ]
+  },
+  {
+    "id": "S020",
+    "city": "Tetovo",
+    "country": "MK",
+    "category": "clinic",
+    "business_strength_score": 64,
+    "digital_need_score": 40,
+    "opportunity_score": 53,
+    "priority": "low",
+    "score_reasons": [
+      "weak rating (3.6)",
+      "low review count (3)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "website is not mobile friendly"
+    ]
+  },
+  {
+    "id": "S012",
+    "city": "Ohrid",
+    "country": "MK",
+    "category": "bakery",
+    "business_strength_score": 61,
+    "digital_need_score": 40,
+    "opportunity_score": 52,
+    "priority": "low",
+    "score_reasons": [
+      "weak rating (3.7)",
+      "strong local review count (135)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "low mobile PageSpeed score (22)"
+    ]
+  },
+  {
+    "id": "S017",
+    "city": "Gostivar",
+    "country": "MK",
+    "category": "trades",
+    "business_strength_score": 54,
+    "digital_need_score": 50,
+    "opportunity_score": 52,
+    "priority": "low",
+    "score_reasons": [
+      "weak rating (4.0)",
+      "decent review count (86)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "website is not mobile friendly",
+      "missing menu or booking conversion feature"
+    ]
+  },
+  {
+    "id": "S026",
+    "city": "Tetovo",
+    "country": "MK",
+    "category": "car_service",
+    "business_strength_score": 73,
+    "digital_need_score": 25,
+    "opportunity_score": 51,
+    "priority": "low",
+    "score_reasons": [
+      "excellent rating (4.8)",
+      "decent review count (61)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)"
+    ]
+  },
+  {
+    "id": "S023",
+    "city": "Struga",
+    "country": "MK",
+    "category": "bakery",
+    "business_strength_score": 54,
+    "digital_need_score": 45,
+    "opportunity_score": 50,
+    "priority": "low",
+    "score_reasons": [
+      "weak rating (3.7)",
+      "decent review count (60)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "website does not use HTTPS",
+      "missing menu or booking conversion feature"
+    ]
+  },
+  {
+    "id": "S014",
+    "city": "Skopje",
+    "country": "MK",
+    "category": "bar",
+    "business_strength_score": 69,
+    "digital_need_score": 25,
+    "opportunity_score": 49,
+    "priority": "low",
+    "score_reasons": [
+      "decent rating (4.3)",
+      "strong local review count (398)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)"
+    ]
+  },
+  {
+    "id": "S030",
+    "city": "Gostivar",
+    "country": "MK",
+    "category": "bakery",
+    "business_strength_score": 58,
+    "digital_need_score": 35,
+    "opportunity_score": 48,
+    "priority": "low",
+    "score_reasons": [
+      "strong rating (4.5)",
+      "low review count (17)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)",
+      "website does not use HTTPS"
+    ]
+  },
+  {
+    "id": "S013",
+    "city": "Bitola",
+    "country": "MK",
+    "category": "shop",
+    "business_strength_score": 44,
+    "digital_need_score": 25,
+    "opportunity_score": 35,
+    "priority": "low",
+    "score_reasons": [
+      "weak rating (4.0)",
+      "low review count (29)",
+      "general local business fit",
+      "privacy-safe data completeness (20/20)"
+    ]
+  }
+]
