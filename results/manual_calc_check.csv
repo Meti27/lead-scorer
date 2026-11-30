@@ -1,7 +1,7 @@
 case,id,case_type,expected_strength,actual_strength,expected_need,actual_need,expected_opportunity,actual_opportunity,expected_priority,actual_priority,match
 M1,S001,normal,100,100,85,85,93,93,high,high,PASS
 M2,S002,normal (just under medium),95,95,25,25,64,64,low,low,PASS
-M3,S003,bad website,44,44,75,75,58,58,low,low,PASS
+M3,S003,bad website,64,64,75,75,69,69,medium,medium,PASS
 M4,S004,missing/zero data,50,50,95,95,70,70,medium,medium,PASS
 M5,S005,edge: 1501 reviews + unaudited site,91,91,25,25,61,61,low,low,PASS
-M6,S006,edge: car_service not a keyword,80,80,95,95,87,87,high,high,PASS
+M6,S006,edge: car_service category code (D012 fix),100,100,95,95,98,98,high,high,PASS

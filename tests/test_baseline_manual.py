@@ -69,3 +69,18 @@ def test_W2_B06_every_score_has_reasons():
         assert strength_reasons, row["id"]
         # A fully modern site has no need reasons by design (need stays at 25).
         assert need_reasons or need == 25, row["id"]
+
+
+@pytest.mark.parametrize("category", ["restaurant", "cafe", "bar", "bakery", "hotel", "clinic",
+                                      "dentist", "salon", "barber", "gym", "car_service",
+                                      "shop", "trades"])
+def test_W2_B07_every_rubric_fit_category_gets_full_fit_points(category):
+    # Regression test for D012: before the fix, car_service/hotel/bakery/bar/shop/trades got 10.
+    s, reasons = calculate_business_strength({"category": category, "rating": "", "review_count": "0"})
+    assert s == 30
+    assert "strong category fit for website services" in reasons
+
+
+def test_W2_B08_other_category_gets_general_fit_only():
+    s, _ = calculate_business_strength({"category": "other", "rating": "", "review_count": "0"})
+    assert s == 10

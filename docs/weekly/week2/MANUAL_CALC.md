@@ -20,7 +20,7 @@ numbers were worked out by hand from the rules below and then written into
 | missing | 0 | | 1–29 | 8 |
 | | | | 0 | 0 |
 
-- **Fit:** 30 points if the category contains one of the keywords (barber, hair, salon, beauty, restaurant, cafe, coffee, clinic, dentist, dental, mechanic, auto, garage, repair, cleaning, wellness, massage, gym). Otherwise 10.
+- **Fit:** 30 points if the category is one of the project's fit categories (restaurant, cafe, bar, bakery, hotel, clinic, dentist, salon, barber, gym, car_service, shop, trades — rubric check D), **or** contains a keyword from the outreach system (barber, hair, salon, beauty, restaurant, cafe, coffee, clinic, dentist, dental, mechanic, auto, garage, repair, cleaning, wellness, massage, gym). Otherwise (`other`) 10. The category list was added on 30.11.2026 (D012).
 - **Completeness:** 5 points each if `city`, `has_hours`, `source` and `collected_on` are filled in, so max 20. It checks that the field is *filled*, not its value, so `has_hours=0` still earns 5.
 
 **Digital need (0–100)**
@@ -44,9 +44,10 @@ All six have city, source and collected_on filled in. All except S004 have `has_
 - Opportunity: 52.25 + 11.25 = 63.5 → **64 → low** (one point under medium)
 
 ### M3 — S003: weak shop with a bad site (all four website problems)
-- Strength: 4.1 → 6 · 20 reviews → 8 · "shop" matches no keyword → 10 · 20 → **44**
+- Strength: 4.1 → 6 · 20 reviews → 8 · shop is a fit category → 30 · 20 → **64**
 - Need: 25 + 10 (no HTTPS) + 15 (not mobile) + 15 (PageSpeed 34) + 10 (no menu) → **75**
-- Opportunity: 24.2 + 33.75 = 57.95 → **58 → low**
+- Opportunity: 35.2 + 33.75 = 68.95 → **69 → medium**
+- *Before the D012 fix: "shop" matched no keyword → 10 → strength 44 → 58, low.*
 
 ### M4 — S004: gym with missing/zero data
 - Strength: no rating → 0 · 0 reviews → 0 · gym → 30 · completeness: `has_hours=0` is still filled in → 20 → **50**
@@ -58,15 +59,16 @@ All six have city, source and collected_on filled in. All except S004 have `has_
 - Need: has a site, all audit fields empty → nothing added → **25**
 - Opportunity: 50.05 + 11.25 = 61.3 → **61 → low**
 
-### M6 — S006: car service without a website (edge)
-- Strength: 4.9 → 25 · 177 → 25 · "car_service" matches no keyword → **10** · 20 → **80**
+### M6 — S006: car service without a website (edge: the D012 fix)
+- Strength: 4.9 → 25 · 177 → 25 · car_service is a fit category → **30** · 20 → **100**
 - Need: no website → **95**
-- Opportunity: 44 + 42.75 = 86.75 → **87 → high**
+- Opportunity: 55 + 42.75 = 97.75 → **98 → high**
+- *Before the D012 fix: "car_service" matched no keyword → 10 → strength 80 → 87. Still high, but 11 points lower than a restaurant with identical numbers.*
 
 ## What the hand calculations revealed (problems to discuss)
 
-1. **Category keyword gap (M6).** `car_service`, `hotel`, `bakery`, `bar`, `shop` and `trades` get only 10 fit points. Rubric check D lists all of them as good fits. The keyword list came from the outreach system's free-text Maps categories ("Auto repair shop"), not from this project's category codes. In the synthetic run this affects 19 of 40 scored rows (counted from `results/baseline_synthetic.csv`). *Decision pending (D012).*
+1. **Category keyword gap (M3, M6) — FIXED.** `car_service`, `hotel`, `bakery`, `bar`, `shop` and `trades` got only 10 fit points, although rubric check D lists them all as good fits. The keyword list came from the outreach system's free-text Maps categories ("Auto repair shop"), not from this project's category codes. Before the fix it affected 19 of 40 synthetic rows. Fixed on 30.11.2026 by adding the category codes (D012). Then frozen as tag `baseline-v1`.
 2. **Unaudited website = "no need" (M5).** Empty audit fields add nothing, so a business whose site hasn't been checked yet looks like one with a perfect site (need 25). In the pilot this applies to every website row in B021–B050 until the website checks are filled in.
 3. **Review cliff at 1500 (M5).** 1500 reviews gives 25 points, but 1501 gives 16. That's a deliberate rule from the outreach system: very large businesses are less likely to need a freelancer. But it's a hard step, not a gradual one.
 4. **Completeness rewards filled-in fields, not good values (M4).** `has_hours=0` earns the same 5 points as `has_hours=1`.
-5. **High need can't rescue weak businesses (M3).** Strength has the larger weight (0.55), so a weak business with a terrible site still comes out low. That's intended: a business that can't pay is not a lead (rubric check C).
+5. **High need only partly rescues weak businesses (M3).** Strength has the larger weight (0.55), so a weak business (4.1 stars, 20 reviews) with a terrible site reaches only medium, not high. That's intended: a business that can't pay is not a lead (rubric check C).

@@ -1,7 +1,7 @@
 case,id,case_type,expected_strength,expected_need,expected_opportunity,expected_priority
 M1,S001,normal,100,85,93,high
 M2,S002,normal (just under medium),95,25,64,low
-M3,S003,bad website,44,75,58,low
+M3,S003,bad website,64,75,69,medium
 M4,S004,missing/zero data,50,95,70,medium
 M5,S005,edge: 1501 reviews + unaudited site,91,25,61,low
-M6,S006,edge: car_service not a keyword,80,95,87,high
+M6,S006,edge: car_service category code (D012 fix),100,95,98,high

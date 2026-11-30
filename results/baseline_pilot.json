@@ -206,6 +206,24 @@
     ]
   },
   {
+    "id": "B020",
+    "city": "Skopje",
+    "country": "MK",
+    "category": "shop",
+    "business_strength_score": 88,
+    "digital_need_score": 55,
+    "opportunity_score": 73,
+    "priority": "medium",
+    "score_reasons": [
+      "strong rating (4.6)",
+      "decent review count (93)",
+      "strong category fit for website services",
+      "privacy-safe data completeness (20/20)",
+      "website is not mobile friendly",
+      "low mobile PageSpeed score (34)"
+    ]
+  },
+  {
     "id": "B018",
     "city": "Skopje",
     "country": "MK",
@@ -304,36 +322,18 @@
     ]
   },
   {
-    "id": "B020",
-    "city": "Skopje",
-    "country": "MK",
-    "category": "shop",
-    "business_strength_score": 68,
-    "digital_need_score": 55,
-    "opportunity_score": 62,
-    "priority": "low",
-    "score_reasons": [
-      "strong rating (4.6)",
-      "decent review count (93)",
-      "general local business fit",
-      "privacy-safe data completeness (20/20)",
-      "website is not mobile friendly",
-      "low mobile PageSpeed score (34)"
-    ]
-  },
-  {
     "id": "B010",
     "city": "Tetovo",
     "country": "MK",
     "category": "shop",
-    "business_strength_score": 63,
+    "business_strength_score": 83,
     "digital_need_score": 35,
-    "opportunity_score": 50,
+    "opportunity_score": 61,
     "priority": "low",
     "score_reasons": [
       "excellent rating (4.8)",
       "low review count (24)",
-      "general local business fit",
+      "strong category fit for website services",
       "privacy-safe data completeness (20/20)",
       "missing menu or booking conversion feature"
     ]

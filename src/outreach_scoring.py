@@ -27,6 +27,15 @@ HIGH_FIT_KEYWORDS = (
     "gym",
 )
 
+# The project's own category codes that rubric-v1 check D calls a good fit.
+# Added 27.11.2026 (decision D012): the keyword list above was written for free-text
+# Maps categories ("Auto repair shop"), so codes like "car_service" or "hotel" matched
+# nothing and got only 10 fit points. "other" is deliberately NOT in this set.
+HIGH_FIT_CATEGORIES = {
+    "restaurant", "cafe", "bar", "bakery", "hotel", "clinic", "dentist",
+    "salon", "barber", "gym", "car_service", "shop", "trades",
+}
+
 
 def to_float(value, default=0.0):
     try:
@@ -88,7 +97,10 @@ def calculate_business_strength(business: dict) -> tuple[int, list[str]]:
         score += 8
         reasons.append(f"low review count ({review_count})")
 
-    if any(keyword in combined for keyword in HIGH_FIT_KEYWORDS):
+    category_code = str(business.get("category", "")).strip().lower()
+    if category_code in HIGH_FIT_CATEGORIES or any(
+        keyword in combined for keyword in HIGH_FIT_KEYWORDS
+    ):
         score += 30
         reasons.append("strong category fit for website services")
     else:

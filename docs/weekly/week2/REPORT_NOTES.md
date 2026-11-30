@@ -14,7 +14,7 @@ Every number below comes from a file in `results/` or `docs/TEST_LOG.csv`, produ
 | Non-AI baseline running on synthetic data | TESTED | `results/baseline_synthetic.csv`, tests W2-B01–B06 |
 | Manual calculations vs code | TESTED (6/6 match) | `docs/weekly/week2/MANUAL_CALC.md`, `results/manual_calc_check.csv` |
 | Input validation | TESTED | `src/validate.py`, tests W2-V01–V10 |
-| Test log, expected vs actual | TESTED (25/25 cases PASS) | `docs/TEST_LOG.csv` / `.xlsx`, `results/pytest_report.xml` |
+| Test log, expected vs actual | TESTED (27/27 cases PASS) | `docs/TEST_LOG.csv` / `.xlsx`, `results/pytest_report.xml` |
 | Startup instructions | COMPLETED | `README.md` |
 | Screenshots | TODO(Meti) | see the list at the bottom |
 | Real pilot data | INCOMPLETE | 50 rows collected, 0 labelled; B021–B050 missing photo band, review recency and website checks |
@@ -27,7 +27,7 @@ Every number below comes from a file in `results/` or `docs/TEST_LOG.csv`, produ
 - `data/schema.sql` + `scripts/build_db.py`: a SQLite data model built from the CSVs
 - `scripts/run_baseline.py`: runs the rule baseline on any CSV and saves the scores, the reasons and the rejected rows
 - `scripts/build_test_log.py`: runs pytest and writes the test log from the real result
-- 44 new automated tests (51 including the 7 pre-existing ones)
+- 58 new automated tests (65 including the 7 pre-existing ones)
 
 **Entities and relationships**
 - `business` (features) 1 — 0..1 `label` (my judgement, rubric-v1)
@@ -44,19 +44,20 @@ Every number below comes from a file in `results/` or `docs/TEST_LOG.csv`, produ
 **What rules does the baseline use?**
 - Strength = rating points + review points + category fit + completeness. Need = website signals. Opportunity = round(0.55·strength + 0.45·need); high ≥ 80, medium ≥ 65.
 - Full table in `MANUAL_CALC.md`.
-- Result on synthetic data: 40 rows scored → 12 high / 12 medium / 16 low (`results/baseline_synthetic.csv`). One row rejected (the planted duplicate).
+- Result on synthetic data: 40 rows scored → 17 high / 10 medium / 13 low (`results/baseline_synthetic.csv`). One row rejected (the planted duplicate).
 
 **Which tests passed / failed?**
-- 51/51 pytest tests passed. They group into 25 logged cases, and all 25 PASS (`docs/TEST_LOG.csv`).
+- 65/65 pytest tests passed. They group into 27 logged cases, and all 27 PASS (`docs/TEST_LOG.csv`).
 - Coverage by required type:
   - normal: W2-V01, W2-B01 (M1, M2)
+  - regression (D012 fix): W2-B07
   - missing/zero: W2-V02–V04, W2-B01 (M4)
   - duplicate: W2-V05, W2-S04, W2-D01
   - edge: W2-V06, W2-B02, W2-B03, W2-B01 (M5, M6)
   - invalid: W2-V07, V08, V10
 
 **Problems encountered**
-1. **Baseline category gap.** `car_service`, `hotel`, `bakery`, `bar`, `shop` and `trades` get 10 fit points instead of 30, even though the rubric says they're good fits. This affects 19 of 40 synthetic rows. The decision on fixing it before freezing the baseline is pending (D012).
+1. **Baseline category gap (found and fixed).** `car_service`, `hotel`, `bakery`, `bar`, `shop` and `trades` got 10 fit points instead of 30, although the rubric calls them good fits. It affected 19 of 40 synthetic rows. The hand calculation for M6 exposed it. It was fixed by adding the project's category codes (D012), the cases were re-checked (still 6/6 PASS, with M3 and M6 updated), and the baseline was then frozen as tag `baseline-v1`.
 2. **A website that hasn't been checked looks like a perfect one.** Empty audit fields add no need points (MANUAL_CALC finding 2).
 3. **A missing rating used to be rejected even with 0 reviews.** That was wrong, because Maps shows no rating without reviews. It's now valid only when review_count = 0.
 4. **30 of the 50 real pilot rows can't be scored yet** (missing `photo_count_band`). The run lists each of them in `results/baseline_pilot_problems.csv`.
@@ -76,13 +77,13 @@ python scripts/build_test_log.py
 - `src/pipeline.py` + `src/cli.py`: score **one** business from the command line, or a CSV batch, with clear error messages
 - Tests for invalid, incomplete and unexpected CLI input, plus a response-time measurement
 - `docs/ARCHITECTURE.md` with a Mermaid workflow diagram, plus a demo script
-- Meti: decide D012, then tag `baseline-v1`; fill in the missing pilot fields; start labelling
+- Meti: fill in the missing pilot fields and label the 50 rows with `scripts/label_helper.py`
 
 ## Screenshots to take (TODO(Meti))
 1. **Data structure:** `sqlite3 data/leads.db ".schema business"`, then `SELECT id, category, rating, review_count, has_website FROM business WHERE dataset='synthetic' LIMIT 8;`
 2. **Relationships:** `SELECT b.id, b.category, s.opportunity_score, s.priority FROM business b JOIN baseline_score s ON s.business_id=b.id WHERE b.dataset='synthetic' ORDER BY s.opportunity_score DESC LIMIT 10;`
 3. **Baseline output:** the terminal table printed by the `run_baseline.py` command above, including the "Manual calculation check: 6/6 PASS" line
 4. **Expected vs actual:** `results/manual_calc_check.csv` opened in VS Code or a spreadsheet
-5. **Tests:** `.venv/bin/pytest -v` (the end, showing "51 passed")
+5. **Tests:** `.venv/bin/pytest -v` (the end, showing "65 passed")
 6. **Test log:** `docs/TEST_LOG.xlsx`
 7. **Duplicate handling:** `python src/check_data.py data/synthetic/synthetic_leads.csv --unlabelled` (shows the two S010 lines)

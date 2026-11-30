@@ -15,6 +15,8 @@ W2-B03,2,edge,test_W2_B03_review_count_band_edges,review_count 99 / 100 / 1500 /
 W2-B04,2,normal,test_W2_B04_social_only_scores_lower_need_than_nothing_at_all,No website: social_only 0 vs 1,Digital need 95 vs 85
 W2-B05,2,leakage,test_W2_B05_baseline_never_reads_the_label,Same row with label 1 vs label 0,Identical scores
 W2-B06,2,explainability,test_W2_B06_every_score_has_reasons,All 41 synthetic rows,Every score comes with at least one reason
+W2-B07,2,regression,test_W2_B07_every_rubric_fit_category_gets_full_fit_points,Each of the 13 rubric fit categories with no rating/reviews,30 fit points each (D012 fix)
+W2-B08,2,edge,test_W2_B08_other_category_gets_general_fit_only,category=other,10 fit points
 W2-S01,2,reproducibility,test_W2_S01_same_seed_gives_identical_data,generate(seed=42) twice,Identical rows
 W2-S02,2,reproducibility,test_W2_S02_different_seed_gives_different_data,seed 42 vs seed 7,Different rows
 W2-S03,2,privacy/integrity,test_W2_S03_synthetic_rows_have_no_labels,Synthetic dataset,All label columns empty

@@ -11,7 +11,7 @@ Ranks local businesses by how likely they are to be a good client for a new webs
 
 | | Status |
 |---|---|
-| Data model, synthetic data, validation, baseline, test log (Week 2) | TESTED: 51 tests pass, 25/25 logged cases PASS |
+| Data model, synthetic data, validation, baseline, test log (Week 2) | TESTED: 65 tests pass, 27/27 logged cases PASS |
 | Real pilot data | 50 businesses collected; **0 labelled**; B021–B050 still missing the photo band, review recency and website checks |
 | ML model, evaluation | NOT YET BUILT (Weeks 3–5) |
 

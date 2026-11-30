@@ -6,7 +6,7 @@ States: `EXISTS & WORKS` · `EXISTS, BROKEN` · `EXISTS, INCOMPLETE` · `MISSING
 Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue.
 
 ## Confirmed decisions (2026-11-19)
-- The **non-AI baseline** is `src/outreach_scoring.py`. To be frozen as tag `baseline-v1`, which Meti has to approve before it is created. `rubric-v1` is the *labelling* rubric. It is not a scoring algorithm.
+- The **non-AI baseline** is `src/outreach_scoring.py`. Frozen as tag `baseline-v1` (30.11.2026, after the D012 category fix). `rubric-v1` is the *labelling* rubric. It is not a scoring algorithm.
 - **Labelling target:** 50 rows (the 20 pilot rows + 30 new ones), all labelled by Meti with rubric-v1. ~15 become the frozen test set and ~35 the training set.
 - Synthetic data has **no labels**. It is only used to check the baseline and the pipeline. The ML model is trained and evaluated only on Meti's real labels.
 
@@ -29,12 +29,12 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 | Data dictionary + preprocessing + validation rules | EXISTS & WORKS | `docs/data_schema.md` |
 | DB schema + builder | EXISTS & WORKS (test W2-D01) | `data/schema.sql`, `scripts/build_db.py` |
 | Synthetic dataset + seeded generator | EXISTS & WORKS (W2-S01–S04) | `scripts/generate_synthetic.py`, `data/synthetic/` |
-| Non-AI baseline | EXISTS & WORKS; **tag `baseline-v1` pending D012** | `src/outreach_scoring.py` |
+| Non-AI baseline | EXISTS & WORKS; frozen as tag `baseline-v1` | `src/outreach_scoring.py` |
 | Baseline output (synthetic + pilot) | EXISTS & WORKS | `results/baseline_*.csv/json` |
 | Manual calculations vs code | EXISTS & WORKS (6/6) | `docs/weekly/week2/MANUAL_CALC.md`, `results/manual_calc_check.csv` |
 | Input validation | EXISTS & WORKS (W2-V01–V10) | `src/validate.py` |
-| Tests: normal, missing/zero, duplicate, edge, invalid | EXISTS & WORKS (51 tests) | `tests/` |
-| Test log (expected vs actual, from the real run) | EXISTS & WORKS (25/25 PASS) | `docs/TEST_LOG.csv/.xlsx`, `scripts/build_test_log.py` |
+| Tests: normal, missing/zero, duplicate, edge, invalid | EXISTS & WORKS (65 tests) | `tests/` |
+| Test log (expected vs actual, from the real run) | EXISTS & WORKS (27/27 PASS) | `docs/TEST_LOG.csv/.xlsx`, `scripts/build_test_log.py` |
 | Week 2 report notes / slides / screenshot list | EXISTS | `docs/weekly/week2/` |
 | Screenshots | MISSING | TODO(Meti), list in `docs/weekly/week2/REPORT_NOTES.md` |
 
