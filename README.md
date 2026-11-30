@@ -11,7 +11,7 @@ Ranks local businesses by how likely they are to be a good client for a new webs
 
 | | Status |
 |---|---|
-| Data model, synthetic data, validation, baseline, test log (Week 2) | TESTED: 65 tests pass, 27/27 logged cases PASS |
+| Data model, synthetic data, validation, baseline, test log (Week 2) | TESTED: 72 tests pass, 34/34 logged cases PASS |
 | Real pilot data | 50 businesses collected; **0 labelled**; B021–B050 still missing the photo band, review recency and website checks |
 | ML model, evaluation | NOT YET BUILT (Weeks 3–5) |
 
@@ -46,6 +46,15 @@ sqlite3 data/leads.db ".tables"
 python src/check_data.py data/raw/pilot.csv                          # labels required
 python src/check_data.py data/synthetic/synthetic_leads.csv --unlabelled
 ```
+
+## Label the pilot (and fill missing features)
+
+```bash
+python scripts/label_helper.py                  # every unlabelled row, one business at a time
+python scripts/label_helper.py --features-only  # only fill empty features
+python scripts/label_helper.py --id B023        # one row (also to relabel)
+```
+For each business it opens the Maps link from `data/private/`, asks for any empty feature first, then for the label (1 / 0 / u + note), and saves after every business. It never shows the baseline score, so the labels stay independent of it.
 
 ## Tests
 

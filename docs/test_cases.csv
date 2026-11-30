@@ -26,3 +26,10 @@ PRE-01,existing,normal,test_adds_explainable_baseline_scores_without_using_label
 PRE-02,existing,normal,tests/test_outreach_scoring.py,Existing pre-course tests (outreach_scoring),Expected strength / need / opportunity
 PRE-03,existing,privacy,tests/test_import_outreach_data.py,Existing pre-course tests (anonymizer),No names / contacts / URLs in output
 PRE-04,existing,privacy,tests/test_prepare_maps_data.py,Existing pre-course tests (Maps split),Identity only in private output
+W2-L01,2,normal,test_W2_L01_load_id_map_merges_files_and_column_styles,Two private id maps with different column names,Both merged; name / link / note found
+W2-L02,2,missing/zero,test_W2_L02_missing_fields_asks_website_checks_only_when_site_exists,Rows with and without a website and empty fields,Asks website checks only when has_website=1
+W2-L03,2,invalid,test_W2_L03_label_0_without_note_is_refused_and_row_unchanged,label 0 with empty note,Refused; row unchanged; accepted with note
+W2-L04,2,normal + invalid,test_W2_L04_full_session_fills_features_then_labels_and_saves,Scripted session: features; unknown key; 0 without note; 1 with note,7 features filled; one label saved; Maps link opened
+W2-L05,2,normal,test_W2_L05_quit_stops_and_skip_moves_on,Skip one row; quit on the next,Nothing labelled; skip counted
+W2-L06,2,edge,test_W2_L06_save_is_atomic_and_keeps_columns,Save to CSV,Header = schema; no leftover temp file
+W2-L07,2,invalid,test_W2_L07_invalid_edit_is_undone,Edit rating to 9.9,Change undone

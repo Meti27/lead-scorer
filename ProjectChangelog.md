@@ -1,6 +1,12 @@
 # Project changelog
 
 ---
+### [2026-11-30] Baseline category fix (D012), baseline-v1 tag, labelling helper
+**Changes:** The baseline now gives all 13 rubric fit categories full fit points. Before, car_service/hotel/bakery/bar/shop/trades got 10. Updated the M3/M6 hand calculations by hand and re-checked them (6/6). Tagged `baseline-v1`. Added `scripts/label_helper.py`, an interactive tool that fills missing features and labels pilot rows with saving after each business, plus 7 tests for it. 72 tests, 34/34 logged cases PASS.
+**Files:** src/outreach_scoring.py, data/synthetic/manual_cases_expected.csv, scripts/label_helper.py, tests/test_label_helper.py, tests/test_baseline_manual.py, docs/test_cases.csv, docs/TEST_LOG.*, docs/weekly/week2/*, docs/decision_log.md, docs/STATUS.md, README.md, results/*
+**Decisions:** D012 accepted. The helper hides the baseline score so the labels stay independent of it.
+**TODOs:** Meti: fill B021–B050 features and label the 50 rows with the helper; recover the B001–B020 ID map; take the Week 2 screenshots. Next: Week 3.
+---
 ### [2026-11-27] Week 2: data model, synthetic data, baseline, tests
 **Changes:** Merged the collected pilot rows B021–B050. Added the shared input validation, the seeded synthetic generator (40 rows + 1 planted duplicate, no labels), the SQLite schema and builder, the baseline runner with a hand-calculation check (6/6), and a test-log builder fed by a real pytest run (51 tests, 25/25 cases PASS). Wrote the Week 1 retrospective notes, the Project Canvas, the Week 2 notes, slides and screenshot list, and updated the README.
 **Files:** src/validate.py, src/check_data.py, scripts/{generate_synthetic,build_db,run_baseline,build_test_log}.py, data/schema.sql, data/synthetic/*, data/raw/pilot.csv, tests/test_{validate,baseline_manual,synthetic_and_db}.py, results/*, docs/{data_schema,data_card,decision_log,ai_use_log,STATUS,PROJECT_CANVAS,test_cases.csv,TEST_LOG.csv/.xlsx}, docs/weekly/week1-2/*, README.md, pyproject.toml
