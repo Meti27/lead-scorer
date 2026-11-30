@@ -1,42 +1,42 @@
-id,ok,priority,opportunity_score,business_strength,digital_need,reasons_or_errors,elapsed_ms
-S006,1,high,98,100,95,excellent rating (4.9); strong local review count (177); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.066
-S029,1,high,94,93,95,excellent rating (4.9); decent review count (67); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.173
-S001,1,high,93,100,85,excellent rating (4.8); strong local review count (574); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.205
-S033,1,high,93,100,85,excellent rating (4.8); strong local review count (127); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.054
-S018,1,high,91,88,95,strong rating (4.6); decent review count (64); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.097
-S024,1,high,91,88,95,strong rating (4.5); decent review count (45); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.088
-S008,1,high,88,82,95,decent rating (4.2); decent review count (91); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.051
-S040,1,high,88,82,95,decent rating (4.2); decent review count (36); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.045
-S011,1,high,87,81,95,weak rating (3.7); strong local review count (225); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.051
-S027,1,high,87,81,95,weak rating (4.1); strong local review count (202); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.081
-S038,1,high,87,88,85,strong rating (4.5); decent review count (85); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.043
-S016,1,high,86,78,95,strong rating (4.6); low review count (14); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.07
-S034,1,high,84,83,85,excellent rating (4.8); low review count (1); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.045
-S021,1,high,83,74,95,weak rating (4.1); decent review count (42); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.082
-S025,1,high,83,82,85,decent rating (4.4); decent review count (82); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.084
-S037,1,high,83,74,95,weak rating (4.0); decent review count (75); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.045
-S010,1,high,82,72,95,decent rating (4.4); low review count (13); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.056
-S031,1,medium,78,64,95,weak rating (3.7); low review count (12); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.093
-S036,1,medium,78,64,95,weak rating (3.8); low review count (17); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.045
-S039,1,medium,78,72,85,decent rating (4.4); low review count (2); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.042
-S015,1,medium,74,81,65,weak rating (3.7); strong local review count (140); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; low mobile PageSpeed score (37); missing menu or booking conversion feature,0.053
-S019,1,medium,73,64,85,weak rating (3.6); low review count (2); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.103
-S004,1,medium,70,50,95,strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.095
-S003,1,medium,69,64,75,weak rating (4.1); low review count (20); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS; website is not mobile friendly; low mobile PageSpeed score (34); missing menu or booking conversion feature,0.115
-S009,1,medium,67,81,50,weak rating (3.7); strong local review count (112); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; missing menu or booking conversion feature,0.054
-S022,1,medium,65,81,45,weak rating (3.7); strong local review count (122); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS; missing menu or booking conversion feature,0.098
-S028,1,medium,65,89,35,decent rating (4.3); strong local review count (106); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS,0.146
-S002,1,low,64,95,25,strong rating (4.5); strong local review count (128); strong category fit for website services; privacy-safe data completeness (20/20),0.133
-S007,1,low,64,88,35,strong rating (4.6); decent review count (76); strong category fit for website services; privacy-safe data completeness (20/20); missing menu or booking conversion feature,0.061
-S035,1,low,64,64,65,weak rating (4.0); low review count (12); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; low mobile PageSpeed score (28); missing menu or booking conversion feature,0.06
-S012,1,low,63,81,40,weak rating (3.7); strong local review count (135); strong category fit for website services; privacy-safe data completeness (20/20); low mobile PageSpeed score (22),0.054
-S017,1,low,63,74,50,weak rating (4.0); decent review count (86); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; missing menu or booking conversion feature,0.135
-S026,1,low,62,93,25,excellent rating (4.8); decent review count (61); strong category fit for website services; privacy-safe data completeness (20/20),0.089
-S032,1,low,62,93,25,excellent rating (4.8); decent review count (68); strong category fit for website services; privacy-safe data completeness (20/20),0.102
-S005,1,low,61,91,25,excellent rating (4.8); very established business (1501 reviews); strong category fit for website services; privacy-safe data completeness (20/20),0.157
-S023,1,low,61,74,45,weak rating (3.7); decent review count (60); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS; missing menu or booking conversion feature,0.093
-S014,1,low,60,89,25,decent rating (4.3); strong local review count (398); strong category fit for website services; privacy-safe data completeness (20/20),0.053
-S030,1,low,59,78,35,strong rating (4.5); low review count (17); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS,0.133
-S020,1,low,53,64,40,weak rating (3.6); low review count (3); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly,0.119
-S013,1,low,46,64,25,weak rating (4.0); low review count (29); strong category fit for website services; privacy-safe data completeness (20/20),0.056
-S010,0,,,,,duplicate id,0.078
+id,ok,priority,opportunity_score,business_strength,digital_need,model,model_probability,model_says,reasons_or_errors,elapsed_ms
+S006,1,high,98,100,95,,,,excellent rating (4.9); strong local review count (177); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.051
+S029,1,high,94,93,95,,,,excellent rating (4.9); decent review count (67); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.045
+S001,1,high,93,100,85,,,,excellent rating (4.8); strong local review count (574); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.169
+S033,1,high,93,100,85,,,,excellent rating (4.8); strong local review count (127); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.044
+S018,1,high,91,88,95,,,,strong rating (4.6); decent review count (64); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.045
+S024,1,high,91,88,95,,,,strong rating (4.5); decent review count (45); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.049
+S008,1,high,88,82,95,,,,decent rating (4.2); decent review count (91); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.05
+S040,1,high,88,82,95,,,,decent rating (4.2); decent review count (36); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.048
+S011,1,high,87,81,95,,,,weak rating (3.7); strong local review count (225); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.063
+S027,1,high,87,81,95,,,,weak rating (4.1); strong local review count (202); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.048
+S038,1,high,87,88,85,,,,strong rating (4.5); decent review count (85); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.049
+S016,1,high,86,78,95,,,,strong rating (4.6); low review count (14); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.046
+S034,1,high,84,83,85,,,,excellent rating (4.8); low review count (1); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.044
+S021,1,high,83,74,95,,,,weak rating (4.1); decent review count (42); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.045
+S025,1,high,83,82,85,,,,decent rating (4.4); decent review count (82); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.044
+S037,1,high,83,74,95,,,,weak rating (4.0); decent review count (75); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.044
+S010,1,high,82,72,95,,,,decent rating (4.4); low review count (13); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.058
+S031,1,medium,78,64,95,,,,weak rating (3.7); low review count (12); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.048
+S036,1,medium,78,64,95,,,,weak rating (3.8); low review count (17); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.044
+S039,1,medium,78,72,85,,,,decent rating (4.4); low review count (2); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.048
+S015,1,medium,74,81,65,,,,weak rating (3.7); strong local review count (140); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; low mobile PageSpeed score (37); missing menu or booking conversion feature,0.053
+S019,1,medium,73,64,85,,,,weak rating (3.6); low review count (2); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.046
+S004,1,medium,70,50,95,,,,strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.06
+S003,1,medium,69,64,75,,,,weak rating (4.1); low review count (20); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS; website is not mobile friendly; low mobile PageSpeed score (34); missing menu or booking conversion feature,0.082
+S009,1,medium,67,81,50,,,,weak rating (3.7); strong local review count (112); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; missing menu or booking conversion feature,0.053
+S022,1,medium,65,81,45,,,,weak rating (3.7); strong local review count (122); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS; missing menu or booking conversion feature,0.049
+S028,1,medium,65,89,35,,,,decent rating (4.3); strong local review count (106); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS,0.054
+S002,1,low,64,95,25,,,,strong rating (4.5); strong local review count (128); strong category fit for website services; privacy-safe data completeness (20/20),0.093
+S007,1,low,64,88,35,,,,strong rating (4.6); decent review count (76); strong category fit for website services; privacy-safe data completeness (20/20); missing menu or booking conversion feature,0.058
+S035,1,low,64,64,65,,,,weak rating (4.0); low review count (12); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; low mobile PageSpeed score (28); missing menu or booking conversion feature,0.052
+S012,1,low,63,81,40,,,,weak rating (3.7); strong local review count (135); strong category fit for website services; privacy-safe data completeness (20/20); low mobile PageSpeed score (22),0.066
+S017,1,low,63,74,50,,,,weak rating (4.0); decent review count (86); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly; missing menu or booking conversion feature,0.05
+S026,1,low,62,93,25,,,,excellent rating (4.8); decent review count (61); strong category fit for website services; privacy-safe data completeness (20/20),0.05
+S032,1,low,62,93,25,,,,excellent rating (4.8); decent review count (68); strong category fit for website services; privacy-safe data completeness (20/20),0.056
+S005,1,low,61,91,25,,,,excellent rating (4.8); very established business (1501 reviews); strong category fit for website services; privacy-safe data completeness (20/20),0.067
+S023,1,low,61,74,45,,,,weak rating (3.7); decent review count (60); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS; missing menu or booking conversion feature,0.052
+S014,1,low,60,89,25,,,,decent rating (4.3); strong local review count (398); strong category fit for website services; privacy-safe data completeness (20/20),0.052
+S030,1,low,59,78,35,,,,strong rating (4.5); low review count (17); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS,0.09
+S020,1,low,53,64,40,,,,weak rating (3.6); low review count (3); strong category fit for website services; privacy-safe data completeness (20/20); website is not mobile friendly,0.058
+S013,1,low,46,64,25,,,,weak rating (4.0); low review count (29); strong category fit for website services; privacy-safe data completeness (20/20),0.056
+S010,0,,,,,,,,duplicate id,0.043

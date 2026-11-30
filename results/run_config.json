@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-11-30T19:37:22+00:00",
+  "stage": "week4-cv-train-only",
+  "data": {
+    "train_file": "data/train/train_v1.csv",
+    "train_sha256": "58fcc3c7cdcafd0a6ad12777632b12727845aa1a7e7cd51ad5600a51765ce995",
+    "rows": 30,
+    "label_1": 22,
+    "label_0": 8,
+    "test_set_opened": false
+  },
+  "cv": {
+    "method": "RepeatedStratifiedKFold",
+    "n_splits": 5,
+    "n_repeats": 10,
+    "seed": 42,
+    "bootstrap_resamples": 2000
+  },
+  "features": [
+    "rating",
+    "log_reviews",
+    "recent_review",
+    "photo_band",
+    "has_hours",
+    "is_chain",
+    "high_fit_category",
+    "has_website",
+    "social_only",
+    "site_no_https",
+    "site_not_mobile",
+    "site_slow",
+    "site_outdated",
+    "site_no_menu_or_booking",
+    "site_unaudited"
+  ],
+  "models": {
+    "dummy": "DummyClassifier(strategy='most_frequent')",
+    "baseline": "baseline-v1, good if opportunity >= 80",
+    "logreg": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=1000))])",
+    "tree": "DecisionTreeClassifier(class_weight='balanced', max_depth=3, random_state=42)"
+  },
+  "thresholds": {
+    "ml": 0.5,
+    "baseline": 80
+  }
+}

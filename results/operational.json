@@ -1,0 +1,29 @@
+{
+  "pilot_all_50": {
+    "rows": 50,
+    "scored": 50,
+    "rejected": 0,
+    "success_rate": 1.0,
+    "error_rate": 0.0,
+    "ms_median": 0.449,
+    "ms_max": 0.706
+  },
+  "synthetic": {
+    "rows": 41,
+    "scored": 40,
+    "rejected": 1,
+    "success_rate": 0.976,
+    "error_rate": 0.024,
+    "ms_median": 0.449,
+    "ms_max": 0.757
+  },
+  "demo": {
+    "rows": 6,
+    "scored": 5,
+    "rejected": 1,
+    "success_rate": 0.833,
+    "error_rate": 0.167,
+    "ms_median": 0.455,
+    "ms_max": 0.477
+  }
+}

@@ -1,6 +1,12 @@
 # Project changelog
 
 ---
+### [2026-11-30] Week 4: data v0.3, frozen split, models, evaluation
+**Changes:** Dropped B001–B020 (bad data, archived) and merged Meti's labelled B051–B070 (identities moved to `data/private/`, source `google_maps`). Froze the test split (30 train / 13 test, seed 42, hashed, tag `tests-frozen-v1`). Added four models (dummy, rule baseline at ≥ 80, logistic regression, depth-3 tree) with plain-language explanations, and a cross-validated evaluation on the training set only (metrics, CIs, charts, error cases, operational stats, model log). Added `--model` to the CLI. Targets were committed before the first run. 10 new tests; 103 pass, 65/65 logged cases PASS.
+**Files:** data/raw/pilot.csv, data/raw/excluded_B001-B020.csv, data/train/, data/frozen_test/, src/model.py, src/pipeline.py, src/cli.py, src/validate.py, scripts/freeze_split.py, scripts/evaluate.py, tests/test_week4_model.py, results/*, docs/weekly/week4/*, docs/{ARCHITECTURE,STATUS,data_card,data_schema,decision_log,ai_use_log,test_cases}.md/csv, README.md
+**Decisions:** D016 (drop B001–B020), D017 (freeze test now; Week 4 = CV on train only), D018 (fixed thresholds: baseline ≥ 80, ML ≥ 0.5).
+**TODOs:** Meti: re-check B021's label (48-month-old review), screenshots, Week 4 report. Week 5: a single run on the frozen test set, comparison table, verdict. Website-quality features need more labelled businesses with websites.
+---
 ### [2026-11-30] Week 3: functional prototype
 **Changes:** Added feature extraction (15 features, no label), a single-lead pipeline (clean → validate → features → baseline → explained result, with a model hook for Week 4) and a CLI (`score`, `batch`, `demo`) with exit codes 0/1/2. Added a demo set, 16 Week 3 tests, the architecture doc with Mermaid diagrams, security/privacy/limitations, and Week 3 notes, slides and demo script. Batch summaries store repo-relative paths, so no home folder ends up in Git.
 **Files:** src/features.py, src/pipeline.py, src/cli.py, data/demo/demo_leads.csv, tests/test_week3_prototype.py, docs/ARCHITECTURE.md, docs/weekly/week3/*, docs/test_cases.csv, docs/TEST_LOG.*, docs/STATUS.md, docs/decision_log.md (D014, D015), docs/ai_use_log.md, README.md, results/cli_*

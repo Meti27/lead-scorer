@@ -1,0 +1,6 @@
+id,city,category,label,label_notes,baseline_score,baseline_pred,logreg_prob,logreg_pred,tree_prob,tree_pred,wrong,logreg_explanation
+B021,Tetovo,dentist,1,Doesnt have a website and lacks online presence,88,1,0.095,0,0.065,0,logreg,a review in the last 3 months: no -> lowers the score; has a website: no -> raises the score; part of a chain: no -> raises the score
+B050,Tetovo,bakery,0,fails D (fit) - chain (Pekon Bakery 2),94,1,0.212,0,0.1,0,baseline,part of a chain: yes -> lowers the score; has a website: no -> raises the score; a review in the last 3 months: yes -> raises the score
+B052,Gostivar,dentist,0,"fails A (active), C (can pay) - only 11 reviews, newest ~1 year old",86,1,0.446,0,0.325,0,baseline,a review in the last 3 months: no -> lowers the score; has a website: no -> raises the score; part of a chain: no -> raises the score
+B059,Tetovo,barber,0,"fails C (can pay) - 16 reviews, 3 photos, no review in 11 months",88,1,0.402,0,0.333,0,baseline,a review in the last 3 months: no -> lowers the score; number of photos: 1-10 -> lowers the score; has a website: no -> raises the score
+B060,Kumanovo,car_service,0,"fails D (fit) - Castrol-branded service point, Maps links to castrol.com",92,1,0.154,0,0.4,0,baseline,part of a chain: yes -> lowers the score; has a website: no -> raises the score; a review in the last 3 months: yes -> raises the score

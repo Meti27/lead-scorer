@@ -55,7 +55,7 @@ def clean_input(raw: dict) -> tuple[dict, list[str]]:
     return row, errors
 
 
-def score_lead(raw: dict, model=None) -> dict:
+def score_lead(raw: dict, model=None, model_name: str = "model") -> dict:
     """Score one business. `model` is optional (Week 4): anything with a
     predict_proba() method that takes feature vectors in FEATURE_NAMES order."""
     started = time.perf_counter()
@@ -89,7 +89,13 @@ def score_lead(raw: dict, model=None) -> dict:
     if model is not None:
         from features import feature_vector  # only needed when a model is loaded
         probability = float(model.predict_proba([feature_vector(row)])[0][1])
-        result["model"] = {"probability_good_lead": round(probability, 3)}
+        result["model"] = {"name": model_name,
+                           "probability_good_lead": round(probability, 3),
+                           "says": "good lead" if probability >= 0.5 else "not a lead",
+                           "why": []}
+        if hasattr(model, "named_steps"):  # logistic regression pipeline: explainable
+            from model import explain
+            result["model"]["why"] = explain(model, row)
     result["elapsed_ms"] = _ms(started)
     return result
 

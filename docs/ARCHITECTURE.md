@@ -15,9 +15,9 @@ flowchart LR
     C -- "errors" --> E["'Please fix' list<br/>exit code 2"]
     C -- "valid" --> D["features<br/>to_features()<br/>15 numbers"]
     C -- "valid" --> F["Rule baseline<br/>baseline-v1<br/>strength + need → opportunity"]
-    D -. "Week 4" .-> G["ML model<br/>P(good lead)"]
+    D --> G["ML model (optional, --model logreg)<br/>P(good lead) + top 3 reasons"]
     F --> H["Result<br/>score, priority, reasons,<br/>warnings, time"]
-    G -.-> H
+    G --> H
     H --> I["Human review (me)<br/>check listing + site<br/>before any outreach"]
 ```
 
@@ -48,7 +48,10 @@ flowchart TB
 | `src/features.py` | Row → 15 numbers for the model (never reads the label) | pipeline, Week 4 model |
 | `src/outreach_scoring.py` | Rule baseline, frozen as tag `baseline-v1` | pipeline, score_leads, run_baseline |
 | `src/pipeline.py` | `score_lead(raw)`: clean → validate → features → baseline (→ model) → explained result | cli |
-| `src/cli.py` | Command line: `score` (one business), `batch` (a CSV), `demo` | me |
+| `src/cli.py` | Command line: `score` (one business), `batch` (a CSV), `demo`; `--model logreg/tree` | me |
+| `src/model.py` | Dummy, rule baseline as a classifier, logistic regression, tree; `explain()`; save/load | pipeline, evaluate |
+| `scripts/freeze_split.py` | One-time stratified train/test split, hashed (`tests-frozen-v1`) | me, once |
+| `scripts/evaluate.py` | Cross-validated metrics, charts, final models → `results/` | me |
 | `scripts/label_app.py` + `.html` | Local page for filling features and labelling (127.0.0.1 only) | me |
 
 ## Input validation and error handling
@@ -80,7 +83,7 @@ Tests W3-P02–P07 and W3-C02–C05 cover this.
 - **No automatic website checking.** I enter https, mobile-friendly and PageSpeed by hand. An unchecked site is assumed fine (need 25), and the result warns about it.
 - **The baseline ignores some features.** Footer year and review recency aren't used by baseline-v1. The ML features include them (`site_outdated`, `recent_review`).
 - **Small and local data.** 50 real businesses, Tetovo and Skopje. It isn't tested elsewhere.
-- **No ML model yet.** The pipeline has the hook (`model=` argument, test W3-P08). Training starts in Week 4 and needs my labels.
+- **The ML model is trained on only 30 leads.** Only 4 of them have a website, so it can't judge website quality yet (see Week 4 notes).
 - **Command line only.** The labelling page is a separate local tool and doesn't score.
 
 ## Status
@@ -92,4 +95,5 @@ Tests W3-P02–P07 and W3-C02–C05 cover this.
 | Pipeline + baseline | TESTED | W3-P01 (hand calculation), W2-B01–B08 |
 | CLI score / batch / demo | TESTED | W3-C01–C06 |
 | Response time | MEASURED | `results/cli_*.summary.json` (well under 1 ms per lead) |
-| ML model in the pipeline | PLANNED (Week 4) | hook only, W3-P08 |
+| ML model in the pipeline + CLI | TESTED | W3-P08, W4-M05, W4-M08–M10 |
+| Model quality on unseen data | NOT YET RUN | Week 5, frozen test set |

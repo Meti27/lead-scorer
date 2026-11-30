@@ -3,7 +3,7 @@
 | Item | Detail |
 |---|---|
 | Dataset | Local business lead dataset (pilot) |
-| Version | Pilot v0.2 (2026-11-27): 50 rows collected (B001–B020 on 2026-10-28, B021–B050 on 2026-11-27); 0 labelled. Synthetic v1: 40 rows, seed 42 |
+| Version | Pilot v0.3 (2026-11-30): 50 rows, B021–B070, all labelled: 31 good / 12 not / 7 unsure. B001–B020 dropped as bad data (archived in `data/raw/excluded_B001-B020.csv`, D016). Split v1 (tag `tests-frozen-v1`): 30 train / 13 frozen test / 7 unsure excluded. Synthetic v1: 40 rows, seed 42 |
 | Owner | Muhamed Iseni (131939) |
 | Purpose | Train and evaluate a model that ranks local businesses by how likely they are to be a good website client |
 | Sources | Main pilot: public Google Maps listings and businesses' own websites. Supplemental integration sample: existing outreach-system analyzed packets, exported through an explicit non-identifying allowlist. |
@@ -14,7 +14,7 @@
 | Labels | `1` / `0` / `unsure`, assigned by me with frozen rubric v1. The supplemental outreach scores are rule outputs, not target labels, and must not be treated as ML ground truth. |
 | Licence / terms | Only factual feature values are recorded; copied descriptions, review text, photos, and contact details are excluded. |
 | Sensitive data | No direct identifiers are committed. Names, addresses, phone numbers, emails, owner names, profile URLs, Maps URLs, and raw source packets remain private and uncommitted. |
-| Known limits | Small sample; B021–B050 still lack `photo_count_band`, `months_since_last_review` and the website-audit fields; B001–B020 ID map not recovered yet; current pilot labels are unfinished; labels reflect one person's judgement; regional mix is uneven; website-quality features are partly subjective; public listing data changes over time. The supplemental sample may preserve indirect feature combinations that are publicly observable. |
+| Known limits | Small sample (43 usable labels); 73% of labelled leads are good (class imbalance); only 4 of 30 training rows have a website and all 4 are labelled 0, so website-quality features cannot be learned yet; 7 unsure = 14% (rubric limit 10%); labels reflect one person's judgement; regional mix is uneven; website-quality features are partly subjective; public listing data changes over time. The supplemental sample may preserve indirect feature combinations that are publicly observable. |
 | Intended use | Compare an explainable rule baseline with classical ML for ranking leads that will still receive human review. This repository never contacts businesses. |
 | Not for | Judging business quality, inferring sensitive traits, or automated/bulk messaging. |
 

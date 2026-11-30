@@ -93,7 +93,7 @@ def test_W3_P08_optional_model_is_called_with_the_feature_vector():
             assert len(rows[0]) == len(FEATURE_NAMES)
             return [[0.25, 0.75]]
     assert score_lead(CAFE)["model"] is None
-    assert score_lead(CAFE, model=FakeModel())["model"] == {"probability_good_lead": 0.75}
+    assert score_lead(CAFE, model=FakeModel())["model"]["probability_good_lead"] == 0.75
 
 
 CLI_OK = ["score", "--category", "cafe", "--city", "Tetovo", "--rating", "4.7",

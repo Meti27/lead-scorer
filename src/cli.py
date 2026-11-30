@@ -65,6 +65,12 @@ def print_result(result: dict) -> None:
     print("  Why:")
     for reason in result["reasons"]:
         print(f"    - {reason}")
+    if result.get("model"):
+        m = result["model"]
+        print(f"  ML model ({m['name']}): {m['says'].upper()}, "
+              f"P(good lead) = {m['probability_good_lead']:.2f}")
+        for reason in m["why"]:
+            print(f"    - {reason}")
     for warning in result["warnings"]:
         print(f"  Warning: {warning}")
     print(f"  Next step: {result['next_step']}")
@@ -79,7 +85,16 @@ def _show(path: Path) -> str:
         return str(path)
 
 
-def run_batch(path: Path, out: Path, quiet: bool = False) -> int:
+def load_model(name: str):
+    """None for the plain baseline, else the trained model from results/models/."""
+    if name == "baseline":
+        return None
+    from model import load
+    return load(name)
+
+
+def run_batch(path: Path, out: Path, quiet: bool = False, model=None,
+              model_name: str = "baseline") -> int:
     try:
         with path.open(newline="", encoding="utf-8-sig") as handle:
             rows = list(csv.DictReader(handle))
@@ -95,7 +110,7 @@ def run_batch(path: Path, out: Path, quiet: bool = False) -> int:
 
     results, seen = [], set()
     for row in rows:
-        result = score_lead(row)
+        result = score_lead(row, model=model, model_name=model_name)
         if result["ok"] and result["id"] in seen:  # same rule as validate_rows
             result = {**result, "ok": False, "errors": ["duplicate id"]}
         seen.add(result["id"])
@@ -106,17 +121,21 @@ def run_batch(path: Path, out: Path, quiet: bool = False) -> int:
     with out.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["id", "ok", "priority", "opportunity_score", "business_strength",
-                         "digital_need", "reasons_or_errors", "elapsed_ms"])
+                         "digital_need", "model", "model_probability", "model_says",
+                         "reasons_or_errors", "elapsed_ms"])
         for r in sorted(results, key=lambda r: -r["baseline"]["opportunity_score"]
                         if r["ok"] else 1):
             if r["ok"]:
                 b = r["baseline"]
+                m = r.get("model") or {}
                 writer.writerow([r["id"], 1, b["priority"], b["opportunity_score"],
                                  b["business_strength"], b["digital_need"],
-                                 "; ".join(r["reasons"]), r["elapsed_ms"]])
-            else:
-                writer.writerow([r["id"], 0, "", "", "", "", "; ".join(r["errors"]),
+                                 m.get("name", ""), m.get("probability_good_lead", ""),
+                                 m.get("says", ""), "; ".join(r["reasons"] + m.get("why", [])),
                                  r["elapsed_ms"]])
+            else:
+                writer.writerow([r["id"], 0, "", "", "", "", "", "", "",
+                                 "; ".join(r["errors"]), r["elapsed_ms"]])
 
     times = [r["elapsed_ms"] for r in results]
     summary = {
@@ -167,10 +186,16 @@ def build_parser() -> argparse.ArgumentParser:
     one.add_argument("--footer-year", help="copyright year in the website footer")
     one.add_argument("--menu", help="website has a menu or booking? yes/no")
     one.add_argument("--json", action="store_true", help="print the full result as JSON")
+    model_help = ("baseline (rules only, default) or logreg / tree: also show the ML model "
+                  "trained by scripts/evaluate.py")
+    one.add_argument("--model", default="baseline", choices=["baseline", "logreg", "tree"],
+                     help=model_help)
 
     many = sub.add_parser("batch", help="score every row of a CSV in the pilot format")
     many.add_argument("file", type=Path)
     many.add_argument("--out", type=Path, help="default: results/cli_<file name>.csv")
+    many.add_argument("--model", default="baseline", choices=["baseline", "logreg", "tree"],
+                      help=model_help)
 
     sub.add_parser("demo", help="score the demo set in data/demo/")
     return parser
@@ -178,8 +203,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
+    name = getattr(args, "model", "baseline")
+    try:
+        model = load_model(name)
+    except FileNotFoundError as exc:
+        print(exc, file=sys.stderr)
+        return 1
     if args.command == "score":
-        result = score_lead(args_to_row(args))
+        result = score_lead(args_to_row(args), model=model, model_name=name)
         if args.json:
             print(json.dumps(result, indent=2))
         else:
@@ -187,7 +218,7 @@ def main(argv=None) -> int:
         return 0 if result["ok"] else 2
     if args.command == "batch":
         out = args.out or ROOT / "results" / f"cli_{args.file.stem}.csv"
-        return run_batch(args.file, out)
+        return run_batch(args.file, out, model=model, model_name=name)
     return run_batch(DEMO_FILE, ROOT / "results" / "cli_demo.csv")
 
 

@@ -1,0 +1,31 @@
+id,city,category,label,label_notes,baseline_score,baseline_pred,logreg_prob,logreg_pred,tree_prob,tree_pred
+B021,Tetovo,dentist,1,Doesnt have a website and lacks online presence,88,1,0.095,0,0.065,0
+B022,Tetovo,dentist,0,"fails B (website gap) - modern WordPress site, https, online booking, footer 2026; only weak spot is PageSpeed 32",73,0,0.142,0,0.1,0
+B023,Tetovo,dentist,0,"fails B (website gap) - modern site, booking, PageSpeed 95",62,0,0.182,0,0.0,0
+B026,Gostivar,restaurant,1,"Facebook only; 201 reviews, review 2 days ago",90,1,0.965,1,1.0,1
+B027,Gostivar,restaurant,1,"no own site (scanqur QR menu only); 62 reviews, active",91,1,0.855,1,0.988,1
+B028,Gostivar,restaurant,0,"fails B (website gap) - good site with menu + table reservation, PageSpeed 96",64,0,0.48,0,0.2,0
+B030,Skopje,car_service,1,"no website; 88 reviews, active",91,1,0.843,1,1.0,1
+B035,Ohrid,hotel,0,"fails B (website gap), D (fit) - Inex hotel chain, modern site with booking",60,0,0.01,0,0.1,0
+B037,Kumanovo,salon,1,"no website; 62 reviews, active",94,1,0.874,1,0.988,1
+B038,Kumanovo,salon,1,"Facebook only; 32 reviews, active",89,1,0.947,1,0.649,1
+B039,Kumanovo,salon,1,"no own site (only digitermin booking page); 38 reviews, active",88,1,0.748,1,0.965,1
+B041,Bitola,other,1,"no own site (only reklama5 classifieds page); 55 reviews, active agency",83,1,0.887,1,1.0,1
+B045,Struga,gym,1,"no website; 56 reviews, review a day ago",94,1,0.872,1,0.965,1
+B046,Struga,gym,1,"no website; 25 reviews, 50+ photos, active",88,1,0.913,1,0.702,1
+B048,Tetovo,cafe,1,"no website; 293 reviews, active",92,1,0.907,1,1.0,1
+B049,Tetovo,bakery,1,"no website, no hours on listing; 78 reviews, active",91,1,0.891,1,1.0,1
+B050,Tetovo,bakery,0,fails D (fit) - chain (Pekon Bakery 2),94,1,0.212,0,0.1,0
+B051,Gostivar,dentist,1,"Facebook only; 40 reviews, active",89,1,0.942,1,0.89,1
+B052,Gostivar,dentist,0,"fails A (active), C (can pay) - only 11 reviews, newest ~1 year old",86,1,0.446,0,0.325,0
+B054,Struga,restaurant,1,"Facebook only; 321 reviews, active",93,1,0.964,1,1.0,1
+B055,Struga,restaurant,1,"Instagram only; 165 reviews, review days ago",93,1,0.964,1,1.0,1
+B059,Tetovo,barber,0,"fails C (can pay) - 16 reviews, 3 photos, no review in 11 months",88,1,0.402,0,0.333,0
+B060,Kumanovo,car_service,0,"fails D (fit) - Castrol-branded service point, Maps links to castrol.com",92,1,0.154,0,0.4,0
+B061,Kumanovo,car_service,1,"no website; 83 reviews, active",91,1,0.841,1,1.0,1
+B063,Ohrid,cafe,1,"Facebook only; 664 reviews, active",90,1,0.962,1,0.988,1
+B064,Ohrid,cafe,1,"no website; 199 reviews, review a day ago",95,1,0.904,1,1.0,1
+B066,Bitola,gym,1,"Instagram only; 90 reviews, active",89,1,0.967,1,0.988,1
+B067,Bitola,gym,1,"no website; 56 reviews, active",94,1,0.874,1,1.0,1
+B068,Gostivar,salon,1,"no website, no hours on listing; 53 reviews, active",94,1,0.938,1,0.929,1
+B070,Gostivar,salon,1,"no website; 42 reviews, active",88,1,0.503,1,0.754,1

@@ -12,9 +12,10 @@ Ranks local businesses by how likely they are to be a good client for a new webs
 | | Status |
 |---|---|
 | Data model, synthetic data, validation, baseline (Week 2) | TESTED |
-| Prototype: pipeline + CLI, architecture (Week 3) | TESTED: 93 tests pass, 55/55 logged cases PASS |
-| Real pilot data | 50 businesses collected, all features filled; **31 / 50 labelled** (B001–B020 in progress) |
-| ML model, evaluation | NOT YET BUILT (Weeks 4–5, needs the labels) |
+| Prototype: pipeline + CLI, architecture (Week 3) | TESTED |
+| Tests | 103 pass, 65/65 logged cases PASS |
+| Real pilot data | 50 businesses (B021–B070, 7 cities), **all labelled**; frozen split 30 train / 13 test |
+| ML model + evaluation (Week 4) | Cross-validated on the training set: logistic regression balanced accuracy 0.91 vs rule baseline 0.75 (`results/metrics_cv.csv`). Frozen test: NOT YET RUN (Week 5) |
 
 Full deliverable tracking: [docs/STATUS.md](docs/STATUS.md).
 
@@ -40,7 +41,17 @@ python src/cli.py batch data/raw/pilot.csv
 
 # The demo set (5 valid businesses + 1 broken row)
 python src/cli.py demo
+
+# Add the ML model's verdict and reasons (after scripts/evaluate.py has run)
+python src/cli.py score ... --model logreg
 ```
+
+## Evaluate the models (Week 4)
+
+```bash
+python scripts/evaluate.py   # cross-validation on data/train/ only; writes results/metrics_cv.*, fig_*.png, models/
+```
+The frozen test set (`data/frozen_test/`, tag `tests-frozen-v1`) is only used in Week 5.
 Exit codes: 0 = scored, 1 = file problem, 2 = invalid input. How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Run it
@@ -96,6 +107,10 @@ For each business it opens the Maps link from `data/private/`, asks for any empt
 | Manual calculation check (6/6) | `scripts/run_baseline.py --expected …` | `results/manual_calc_check.csv` |
 | Baseline scores (pilot) + rejected rows | `scripts/run_baseline.py` | `results/baseline_pilot.csv`, `results/baseline_pilot_problems.csv` |
 | CLI batch results, success rate, ms per lead | `src/cli.py batch` / `demo` | `results/cli_*.csv`, `results/cli_*.summary.json` |
+| Model metrics (CV), confusion matrices, charts | `scripts/evaluate.py` | `results/metrics_cv.csv/.json`, `results/fig_*.png` |
+| Response time + success rate with the model | `scripts/evaluate.py` | `results/operational.json` |
+| Error cases | `scripts/evaluate.py` | `results/error_cases_cv.csv` |
+| Train/test split | `scripts/freeze_split.py` | `data/frozen_test/MANIFEST.json` |
 | Test pass/fail | `scripts/build_test_log.py` | `docs/TEST_LOG.csv`, `results/pytest_report.xml` |
 
 ## Repository layout
@@ -107,12 +122,14 @@ For each business it opens the Maps link from `data/private/`, asks for any empt
 | `src/features.py` | Row → 15 numbers for the ML model (never reads the label) |
 | `src/pipeline.py` | One business: clean → validate → features → baseline → explained result |
 | `src/cli.py` | The prototype: `score`, `batch`, `demo` |
+| `src/model.py` | The four models compared, plus explanations |
 | `src/score_leads.py` | Batch scorer: CSV → ranked JSON with reasons |
 | `src/check_data.py` | Dataset checker (prints a summary and the problems) |
 | `src/prepare_maps_data.py`, `src/import_outreach_data.py` | Privacy split: public features vs private identity map |
 | `scripts/` | Generator, baseline runner, DB builder, test-log builder |
 | `data/raw/pilot.csv` | Real pilot, pseudonymous IDs B001–B050 |
 | `data/demo/demo_leads.csv` | 6 made-up businesses for the demo (D006 is invalid on purpose) |
+| `data/train/`, `data/frozen_test/` | Frozen split v1 (do not edit) |
 | `data/synthetic/` | Synthetic dataset + hand-calculated expected scores |
 | `data/schema.sql` | SQLite data model |
 | `data/samples/outreach_anonymized.csv` | 20 identity-free rows from the outreach system (rule outputs, not labels) |

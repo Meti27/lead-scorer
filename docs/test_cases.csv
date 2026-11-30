@@ -54,3 +54,13 @@ W3-C03,3,incomplete,test_W3_C03_cli_missing_required_argument,cli score --catego
 W3-C04,3,exceptional,test_W3_C04_batch_bad_files_give_clean_errors,Missing file; header-only CSV; binary file,Exit 1 with a message each time; no traceback
 W3-C05,3,duplicate/invalid,test_W3_C05_batch_rejects_bad_and_duplicate_rows_scores_the_rest,X1; X1 again; X2 with rating 8,X1 scored; duplicate X1 and X2 rejected; no identity columns in output
 W3-C06,3,normal + timing,test_W3_C06_demo_set_and_response_time,data/demo/demo_leads.csv (6 rows),5 scored 1 rejected; max time per lead < 50 ms
+W4-M01,4,data integrity,test_W4_M01_frozen_split_matches_manifest_and_is_clean,train_v1.csv + test_v1.csv vs MANIFEST.json,Hashes match; no business in both; no unsure rows; row counts match
+W4-M02,4,normal,test_W4_M02_split_is_stratified_and_reproducible,18 toy rows (12 good 6 bad 1 unsure) split twice with seed 42,Same test ids both times; unsure left out; 2 of 6 bad rows in test
+W4-M03,4,exceptional,test_W4_M03_freezing_again_is_refused,Run freeze_split.py when MANIFEST.json exists,Refused with 'frozen' message; files unchanged
+W4-M04,4,leakage,test_W4_M04_rule_baseline_never_learns_and_uses_threshold_80,Baseline fit on flipped labels,Same predictions as before; prediction = opportunity >= 80
+W4-M05,4,normal,test_W4_M05_logreg_learns_toy_pattern_and_explains_in_words,Toy data where chains with old reviews are bad,P(chain) < 0.5 < P(good); explanation in plain words mentions the chain
+W4-M06,4,edge,test_W4_M06_metric_helpers_handle_no_skill_models,All-tied scores; always-good predictions,precision@k = base rate; balanced accuracy 0.5; ROC-AUC 0.5
+W4-M07,4,leakage,test_W4_M07_week4_evaluation_never_reads_the_frozen_test_set,evaluate.py source + results/metrics_cv.json,No reference to the test file; test_set_opened false; train hash = manifest
+W4-M08,4,normal,test_W4_M08_cli_with_saved_model,cli score bakery chain --model logreg,Exit 0; prints ML model verdict and P(good lead)
+W4-M09,4,exceptional,test_W4_M09_missing_model_file_is_a_clean_error,--model tree with no saved model,Exit 1; message says run evaluate.py; no traceback
+W4-M10,4,normal + timing,test_W4_M10_pipeline_with_model_is_fast_and_scores_every_valid_row,All 50 pilot rows with logistic regression,All scored; probabilities in 0-1; max time per lead < 100 ms (target T6)

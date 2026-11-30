@@ -113,15 +113,25 @@ def explain(logreg, row: dict, top: int = 3) -> list[str]:
     z = scaler.transform([feature_vector(row)])[0]
     contributions = clf.coef_[0] * z
     order = np.argsort(-np.abs(contributions))[:top]
+    values = feature_vector(row)
     reasons = []
     for i in order:
         if abs(contributions[i]) < 0.05:
             continue
-        name = FEATURE_NAMES[i]
         direction = "raises" if contributions[i] > 0 else "lowers"
-        value = feature_vector(row)[i]
-        reasons.append(f"{DESCRIBE[name]} ({value:g}) {direction} the score")
+        reasons.append(f"{_plain(FEATURE_NAMES[i], values[i], row)} -> {direction} the score")
     return reasons
+
+
+def _plain(name: str, value: float, row: dict) -> str:
+    """'has a website: no' instead of 'has_website (0.0)'."""
+    if name == "log_reviews":
+        return f"number of reviews: {row.get('review_count', '?')}"
+    if name == "rating":
+        return f"star rating: {value:g}"
+    if name == "photo_band":
+        return f"number of photos: {row.get('photo_count_band', '?')}"
+    return f"{DESCRIBE[name]}: {'yes' if value else 'no'}"
 
 
 def save(model, name: str, folder: Path = MODEL_DIR) -> Path:
