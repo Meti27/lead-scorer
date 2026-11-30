@@ -1,0 +1,15 @@
+{
+  "input": "data/demo/demo_leads.csv",
+  "output": "results/cli_demo.csv",
+  "rows": 6,
+  "scored": 5,
+  "rejected": 1,
+  "success_rate": 0.833,
+  "priority_counts": {
+    "high": 3,
+    "medium": 0,
+    "low": 2
+  },
+  "ms_per_lead_median": 0.136,
+  "ms_per_lead_max": 0.181
+}

@@ -1,6 +1,12 @@
 # Project changelog
 
 ---
+### [2026-11-30] Week 3: functional prototype
+**Changes:** Added feature extraction (15 features, no label), a single-lead pipeline (clean → validate → features → baseline → explained result, with a model hook for Week 4) and a CLI (`score`, `batch`, `demo`) with exit codes 0/1/2. Added a demo set, 16 Week 3 tests, the architecture doc with Mermaid diagrams, security/privacy/limitations, and Week 3 notes, slides and demo script. Batch summaries store repo-relative paths, so no home folder ends up in Git.
+**Files:** src/features.py, src/pipeline.py, src/cli.py, data/demo/demo_leads.csv, tests/test_week3_prototype.py, docs/ARCHITECTURE.md, docs/weekly/week3/*, docs/test_cases.csv, docs/TEST_LOG.*, docs/STATUS.md, docs/decision_log.md (D014, D015), docs/ai_use_log.md, README.md, results/cli_*
+**Decisions:** D014: the scorer refuses identifying fields and drops labels. D015: an unknown website check counts as 0 plus a `site_unaudited` flag.
+**TODOs:** Meti: finish labelling B001–B020, record the Week 3 demo, take the screenshots. Week 4: model.py + evaluate.py.
+---
 ### [2026-11-30] Labelling web app
 **Changes:** Added a local web page for labelling (`scripts/label_app.py` + `label_app.html`, stdlib only, bound to 127.0.0.1): buttons and keyboard shortcuts for labels, feature dropdowns, a rubric checklist that writes the note, Maps/website/PageSpeed buttons, and a search-and-save box for finding businesses with no saved name (B001–B020). Tested by 5 tests and in Chrome on a scratch copy. 77 tests, 39/39 cases PASS.
 **Files:** scripts/label_app.py, scripts/label_app.html, tests/test_label_app.py, docs/test_cases.csv, docs/TEST_LOG.*, README.md, docs/weekly/week2/*, docs/STATUS.md

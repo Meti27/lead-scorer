@@ -1,6 +1,6 @@
 # Project status
 
-Last update: **2026-11-27** (Week 2 completed; tags: `rubric-v1`). First audit 2026-11-19. Claude Code did the audit (AI-ASSISTED). Meti needs to review it.
+Last update: **2026-11-30** (Weeks 2–3 completed; tags: `rubric-v1`, `baseline-v1`). First audit 2026-11-19. Claude Code did the audit (AI-ASSISTED). Meti needs to review it.
 
 States: `EXISTS & WORKS` · `EXISTS, BROKEN` · `EXISTS, INCOMPLETE` · `MISSING`.
 Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue.
@@ -42,19 +42,21 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 | Item | State |
 |---|---|
 | Rows collected | 50 (B001–B050) |
-| Rows labelled | **0 / 50**, TODO(Meti) |
-| B021–B050 complete | NO: `photo_count_band`, `months_since_last_review` and the website checks are empty (30 rows rejected by validation) |
-| ID map B001–B020 | MISSING (only B021–B050 in `data/private/`) |
+| Rows labelled | **31 / 50** on 30.11.2026 (17 good, 9 not, 5 unsure), B021–B050 done by Meti; B001–B020 in progress |
+| B021–B050 complete | YES: features filled in by Meti, all 50 rows pass validation without labels |
+| ID map B001–B020 | MISSING. Meti is finding them with the labelling page (`data/private/id_map_found.csv`) |
 
 ## Week 3 — Functional prototype
 | Deliverable | State | Path |
 |---|---|---|
-| Single-lead input validation | EXISTS & WORKS (from Week 2) | `src/validate.py` |
-| Feature extraction for ML | MISSING | → `src/features.py` |
-| Input → output pipeline + CLI demo | EXISTS, INCOMPLETE (batch CSV → JSON only) | `src/score_leads.py` → `src/pipeline.py`, `src/cli.py` |
-| Privacy-safe data preparation | EXISTS & WORKS | `src/prepare_maps_data.py`, `src/import_outreach_data.py` |
-| Architecture diagram | MISSING | → `docs/ARCHITECTURE.md` |
-| Demo script | MISSING | → `docs/weekly/week3/DEMO_SCRIPT.md` |
+| Feature extraction for ML (15 features) | EXISTS & WORKS (W3-F01–F02) | `src/features.py` |
+| Input → output pipeline | EXISTS & WORKS (W3-P01–P08) | `src/pipeline.py` |
+| CLI: score / batch / demo | EXISTS & WORKS (W3-C01–C06) | `src/cli.py`, `data/demo/demo_leads.csv` |
+| Validation + error handling (invalid / incomplete / unexpected) | EXISTS & WORKS | `src/validate.py`, `pipeline.clean_input` |
+| Architecture diagram + security / privacy / limitations | EXISTS | `docs/ARCHITECTURE.md` |
+| Test log | EXISTS & WORKS (55/55 PASS, pytest 93 passed) | `docs/TEST_LOG.csv/.xlsx` |
+| Report notes, slides, demo script | EXISTS | `docs/weekly/week3/` |
+| Demo video, screenshots | MISSING | TODO(Meti), record with `DEMO_SCRIPT.md` |
 
 ## Week 4 — Metrics & evaluation
 | Deliverable | State | Path |

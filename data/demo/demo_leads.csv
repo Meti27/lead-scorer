@@ -1,0 +1,7 @@
+id,city,country,category,source,collected_on,rating,review_count,months_since_last_review,photo_count_band,has_hours,has_website,social_only,https,mobile_friendly,pagespeed_mobile,footer_year,has_menu_or_booking,is_chain,label,label_notes,labelled_on
+D001,Tetovo,MK,restaurant,other,2026-12-01,4.7,320,1,50+,1,0,1,,,,,,0,,,
+D002,Tetovo,MK,barber,other,2026-12-01,4.9,85,1,11-50,1,0,0,,,,,,0,,,
+D003,Skopje,MK,cafe,other,2026-12-01,4.5,210,2,50+,1,1,0,1,1,88,2026,1,0,,,
+D004,Skopje,MK,car_service,other,2026-12-01,4.6,140,3,11-50,1,1,0,0,0,31,2017,0,0,,,
+D005,Tetovo,MK,shop,other,2026-12-01,4.1,12,9,1-10,0,1,0,,,,,,1,,,
+D006,Tetovo,MK,cafe,other,2026-12-01,7.2,40,1,11-50,1,0,0,,,,,,0,,,

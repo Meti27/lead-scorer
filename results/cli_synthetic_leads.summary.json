@@ -1,0 +1,15 @@
+{
+  "input": "data/synthetic/synthetic_leads.csv",
+  "output": "results/cli_synthetic_leads.csv",
+  "rows": 41,
+  "scored": 40,
+  "rejected": 1,
+  "success_rate": 0.976,
+  "priority_counts": {
+    "high": 17,
+    "medium": 10,
+    "low": 13
+  },
+  "ms_per_lead_median": 0.081,
+  "ms_per_lead_max": 0.205
+}

@@ -7,13 +7,14 @@ Ranks local businesses by how likely they are to be a good client for a new webs
 - **Non-AI baseline:** the explainable rule scorer from my outreach system (`src/outreach_scoring.py`): opportunity = 0.55 × business strength + 0.45 × digital need.
 - **AI component (planned, Week 4–5):** logistic regression, with a decision tree for comparison, trained on my own labels (rubric `rubric-v1`) and compared with the baseline on a frozen test set.
 
-## Current status (2026-11-27)
+## Current status (2026-11-30)
 
 | | Status |
 |---|---|
-| Data model, synthetic data, validation, baseline, test log (Week 2) | TESTED: 77 tests pass, 39/39 logged cases PASS |
-| Real pilot data | 50 businesses collected; **0 labelled**; B021–B050 still missing the photo band, review recency and website checks |
-| ML model, evaluation | NOT YET BUILT (Weeks 3–5) |
+| Data model, synthetic data, validation, baseline (Week 2) | TESTED |
+| Prototype: pipeline + CLI, architecture (Week 3) | TESTED: 93 tests pass, 55/55 logged cases PASS |
+| Real pilot data | 50 businesses collected, all features filled; **31 / 50 labelled** (B001–B020 in progress) |
+| ML model, evaluation | NOT YET BUILT (Weeks 4–5, needs the labels) |
 
 Full deliverable tracking: [docs/STATUS.md](docs/STATUS.md).
 
@@ -24,6 +25,23 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 Tested with Python 3.14. The commands below use `python`; with the venv not activated, use `.venv/bin/python`.
+
+## Score a lead (the prototype)
+
+```bash
+# One business, typed in (no names or links accepted, on purpose)
+python src/cli.py score --category cafe --city Tetovo --rating 4.7 --reviews 38 \
+       --photos 11-50 --hours yes --website none
+#   website: none / social / yes   (with yes, add --https --mobile --pagespeed --footer-year --menu)
+#   add --json for the full result, including the 15 model features
+
+# A whole CSV in the pilot format -> results/cli_<name>.csv + .summary.json
+python src/cli.py batch data/raw/pilot.csv
+
+# The demo set (5 valid businesses + 1 broken row)
+python src/cli.py demo
+```
+Exit codes: 0 = scored, 1 = file problem, 2 = invalid input. How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Run it
 
@@ -77,6 +95,7 @@ For each business it opens the Maps link from `data/private/`, asks for any empt
 | Baseline scores and priorities (synthetic) | `scripts/run_baseline.py` | `results/baseline_synthetic.csv` |
 | Manual calculation check (6/6) | `scripts/run_baseline.py --expected …` | `results/manual_calc_check.csv` |
 | Baseline scores (pilot) + rejected rows | `scripts/run_baseline.py` | `results/baseline_pilot.csv`, `results/baseline_pilot_problems.csv` |
+| CLI batch results, success rate, ms per lead | `src/cli.py batch` / `demo` | `results/cli_*.csv`, `results/cli_*.summary.json` |
 | Test pass/fail | `scripts/build_test_log.py` | `docs/TEST_LOG.csv`, `results/pytest_report.xml` |
 
 ## Repository layout
@@ -85,11 +104,15 @@ For each business it opens the Maps link from `data/private/`, asks for any empt
 |---|---|
 | `src/validate.py` | The input rules: what counts as a valid row |
 | `src/outreach_scoring.py` | The non-AI rule baseline |
+| `src/features.py` | Row → 15 numbers for the ML model (never reads the label) |
+| `src/pipeline.py` | One business: clean → validate → features → baseline → explained result |
+| `src/cli.py` | The prototype: `score`, `batch`, `demo` |
 | `src/score_leads.py` | Batch scorer: CSV → ranked JSON with reasons |
 | `src/check_data.py` | Dataset checker (prints a summary and the problems) |
 | `src/prepare_maps_data.py`, `src/import_outreach_data.py` | Privacy split: public features vs private identity map |
 | `scripts/` | Generator, baseline runner, DB builder, test-log builder |
 | `data/raw/pilot.csv` | Real pilot, pseudonymous IDs B001–B050 |
+| `data/demo/demo_leads.csv` | 6 made-up businesses for the demo (D006 is invalid on purpose) |
 | `data/synthetic/` | Synthetic dataset + hand-calculated expected scores |
 | `data/schema.sql` | SQLite data model |
 | `data/samples/outreach_anonymized.csv` | 20 identity-free rows from the outreach system (rule outputs, not labels) |
