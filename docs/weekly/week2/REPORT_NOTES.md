@@ -14,7 +14,7 @@ Every number below comes from a file in `results/` or `docs/TEST_LOG.csv`, produ
 | Non-AI baseline running on synthetic data | TESTED | `results/baseline_synthetic.csv`, tests W2-B01–B06 |
 | Manual calculations vs code | TESTED (6/6 match) | `docs/weekly/week2/MANUAL_CALC.md`, `results/manual_calc_check.csv` |
 | Input validation | TESTED | `src/validate.py`, tests W2-V01–V10 |
-| Test log, expected vs actual | TESTED (34/34 cases PASS) | `docs/TEST_LOG.csv` / `.xlsx`, `results/pytest_report.xml` |
+| Test log, expected vs actual | TESTED (39/39 cases PASS) | `docs/TEST_LOG.csv` / `.xlsx`, `results/pytest_report.xml` |
 | Startup instructions | COMPLETED | `README.md` |
 | Screenshots | TODO(Meti) | see the list at the bottom |
 | Real pilot data | INCOMPLETE | 50 rows collected, 0 labelled; B021–B050 missing photo band, review recency and website checks |
@@ -28,7 +28,7 @@ Every number below comes from a file in `results/` or `docs/TEST_LOG.csv`, produ
 - `scripts/run_baseline.py`: runs the rule baseline on any CSV and saves the scores, the reasons and the rejected rows
 - `scripts/build_test_log.py`: runs pytest and writes the test log from the real result
 - `scripts/label_helper.py`: an interactive tool to fill missing features and label the real pilot, one business at a time (hides the baseline score so the labels stay independent)
-- 65 new automated tests (72 including the 7 pre-existing ones)
+- 70 new automated tests (77 including the 7 pre-existing ones)
 
 **Entities and relationships**
 - `business` (features) 1 — 0..1 `label` (my judgement, rubric-v1)
@@ -48,7 +48,7 @@ Every number below comes from a file in `results/` or `docs/TEST_LOG.csv`, produ
 - Result on synthetic data: 40 rows scored → 17 high / 10 medium / 13 low (`results/baseline_synthetic.csv`). One row rejected (the planted duplicate).
 
 **Which tests passed / failed?**
-- 72/72 pytest tests passed. They group into 34 logged cases, and all 34 PASS (`docs/TEST_LOG.csv`).
+- 77/77 pytest tests passed. They group into 39 logged cases, and all 39 PASS (`docs/TEST_LOG.csv`).
 - Coverage by required type:
   - normal: W2-V01, W2-B01 (M1, M2)
   - regression (D012 fix): W2-B07
@@ -85,6 +85,6 @@ python scripts/build_test_log.py
 2. **Relationships:** `SELECT b.id, b.category, s.opportunity_score, s.priority FROM business b JOIN baseline_score s ON s.business_id=b.id WHERE b.dataset='synthetic' ORDER BY s.opportunity_score DESC LIMIT 10;`
 3. **Baseline output:** the terminal table printed by the `run_baseline.py` command above, including the "Manual calculation check: 6/6 PASS" line
 4. **Expected vs actual:** `results/manual_calc_check.csv` opened in VS Code or a spreadsheet
-5. **Tests:** `.venv/bin/pytest -v` (the end, showing "72 passed")
+5. **Tests:** `.venv/bin/pytest -v` (the end, showing "77 passed")
 6. **Test log:** `docs/TEST_LOG.xlsx`
 7. **Duplicate handling:** `python src/check_data.py data/synthetic/synthetic_leads.csv --unlabelled` (shows the two S010 lines)

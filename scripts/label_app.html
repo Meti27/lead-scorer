@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Labeller</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e3e1dc;
+    --accent: #2f5bd3; --good: #1f8a4c; --bad: #c2412d; --unsure: #b7791f; --chip: #efeee9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --panel: #1f1f1d; --ink: #ecebe7; --muted: #9a9993; --line: #33332f;
+      --accent: #7c9cf5; --good: #4cc27f; --bad: #ef6a55; --unsure: #e0a94a; --chip: #2a2a27;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .app { display: grid; grid-template-columns: 300px 1fr; height: 100vh; }
+  aside { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  .progress { padding: 16px; border-bottom: 1px solid var(--line); }
+  .progress b { font-size: 22px; }
+  .bar { height: 6px; background: var(--chip); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--good); transition: width .3s; }
+  .tabs { display: flex; gap: 4px; padding: 10px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .tabs button { border: 0; background: var(--chip); color: var(--ink); padding: 4px 10px;
+                 border-radius: 99px; cursor: pointer; font-size: 13px; }
+  .tabs button.on { background: var(--ink); color: var(--bg); }
+  ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+  li { padding: 9px 16px; border-bottom: 1px solid var(--line); cursor: pointer;
+       display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  li:hover { background: var(--chip); }
+  li.sel { background: var(--chip); box-shadow: inset 3px 0 0 var(--accent); }
+  li small { color: var(--muted); display: block; }
+  .dot { font-size: 12px; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .d-1 { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
+  .d-0 { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+  .d-unsure { background: color-mix(in srgb, var(--unsure) 20%, transparent); color: var(--unsure); }
+  .d-todo, .d-feat { background: var(--chip); color: var(--muted); }
+  main { overflow-y: auto; padding: 28px 36px 60px; }
+  .card { max-width: 860px; }
+  h1 { margin: 0 0 2px; font-size: 26px; }
+  .sub { color: var(--muted); margin-bottom: 14px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .facts span { background: var(--chip); padding: 3px 10px; border-radius: 6px; font-size: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  a.btn, button.btn { display: inline-block; text-decoration: none; border: 1px solid var(--line);
+       background: var(--panel); color: var(--ink); padding: 7px 14px; border-radius: 8px;
+       cursor: pointer; font: inherit; }
+  a.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .note { background: color-mix(in srgb, var(--unsure) 14%, transparent); padding: 8px 12px;
+          border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+            padding: 16px 18px; margin-bottom: 16px; }
+  section h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em;
+               color: var(--muted); margin: 0 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  label.f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+  select, input, textarea { font: inherit; color: var(--ink); background: var(--bg);
+       border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; }
+  .empty { outline: 2px solid color-mix(in srgb, var(--unsure) 60%, transparent); }
+  .rubric label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+  .rubric input { margin-top: 4px; width: 18px; height: 18px; }
+  .rubric b { display: inline-block; min-width: 120px; }
+  .rubric span { color: var(--muted); }
+  .labels { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; }
+  .labels button { flex: 1; min-width: 150px; padding: 14px; border-radius: 10px; border: 2px solid;
+                   font: 600 16px system-ui, sans-serif; cursor: pointer; background: transparent; }
+  .lb-1 { border-color: var(--good); color: var(--good); }
+  .lb-0 { border-color: var(--bad); color: var(--bad); }
+  .lb-u { border-color: var(--unsure); color: var(--unsure); }
+  .lb-1.on { background: var(--good); color: #fff; }
+  .lb-0.on { background: var(--bad); color: #fff; }
+  .lb-u.on { background: var(--unsure); color: #fff; }
+  .labels kbd { font: 12px monospace; opacity: .7; margin-left: 6px; }
+  textarea { width: 100%; min-height: 54px; resize: vertical; }
+  .msg { min-height: 22px; font-size: 14px; margin-top: 8px; }
+  .msg.err { color: var(--bad); } .msg.ok { color: var(--good); }
+  .problems { color: var(--unsure); font-size: 13px; margin: 8px 0 0; padding-left: 18px; }
+  .identity { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 8px; }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; height: auto; }
+    aside { max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 20px 16px 60px; }
+    .identity { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="progress"><b id="done">0</b> / <span id="total">0</span> labelled
+      <div class="bar"><i id="barfill" style="width:0"></i></div>
+      <div class="hint" id="counts"></div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <ul id="list"></ul>
+  </aside>
+  <main><div class="card" id="card">Loading…</div></main>
+</div>
+
+<script>
+// ---- state ----
+let rows = [], editable = {}, current = null, filter = "todo";
+const FILTERS = { todo: "To label", feat: "Needs features", done: "Labelled", all: "All" };
+const RUBRIC = [
+  ["A", "Active", "open; reviews, photos or hours updated in the last year"],
+  ["B", "Website gap", "no site / social only / broken / outdated / bad on phone / missing basics"],
+  ["C", "Can pay", "established: steady reviews, real premises (~500 EUR website)"],
+  ["D", "Fit", "independent local business, not a chain / government / bank / school"],
+];
+const NAMES = {
+  photo_count_band: "Photos on listing", months_since_last_review: "Months since newest review",
+  has_hours: "Opening hours listed", has_website: "Own website", social_only: "Social media only",
+  is_chain: "Chain / franchise", https: "HTTPS (padlock)", mobile_friendly: "Works on phone",
+  pagespeed_mobile: "PageSpeed mobile (0-100)", footer_year: "Footer year",
+  has_menu_or_booking: "Menu / prices / booking",
+};
+const WEBSITE_FIELDS = ["https", "mobile_friendly", "pagespeed_mobile", "footer_year", "has_menu_or_booking"];
+const YESNO = { "": "unknown", "0": "no", "1": "yes" };
+
+// ---- helpers ----
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pretty = (cat) => cat.replace("_", " ");
+const needsFeatures = (r) => r.problems.some((p) => !p.startsWith("label"));
+const status = (r) => r.label ? r.label : needsFeatures(r) ? "feat" : "todo";
+const statusText = { "1": "good lead", "0": "not a lead", unsure: "unsure", feat: "needs features", todo: "to label" };
+const inFilter = (r) => filter === "all" ? true : filter === "done" ? !!r.label
+  : filter === "feat" ? !r.label && needsFeatures(r) : !r.label;
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" },
+                                         body: JSON.stringify(body) } : {});
+  const data = await res.json();
+  if (data.rows) { rows = data.rows; editable = data.editable || editable; }
+  return data.errors || [];
+}
+
+// ---- left list ----
+function renderList() {
+  const labelled = rows.filter((r) => r.label);
+  $("done").textContent = labelled.length;
+  $("total").textContent = rows.length;
+  $("barfill").style.width = (100 * labelled.length / Math.max(rows.length, 1)) + "%";
+  const c = (v) => labelled.filter((r) => r.label === v).length;
+  const unsureShare = rows.length ? c("unsure") / rows.length : 0;
+  $("counts").innerHTML = `good ${c("1")} · not ${c("0")} · unsure ${c("unsure")}` +
+    (unsureShare > 0.1 ? ` <span style="color:var(--bad)">(over 10% unsure)</span>` : "");
+  $("tabs").innerHTML = Object.entries(FILTERS).map(([k, v]) =>
+    `<button class="${k === filter ? "on" : ""}" data-f="${k}">${v} (${rows.filter((r) => { const f = filter; filter = k; const ok = inFilter(r); filter = f; return ok; }).length})</button>`).join("");
+  $("list").innerHTML = rows.filter(inFilter).map((r) => `
+    <li data-id="${r.id}" class="${current === r.id ? "sel" : ""}">
+      <div>${r.id} · ${esc(pretty(r.category))}<small>${esc(r.identity.name || r.city)}</small></div>
+      <span class="dot d-${status(r)}">${statusText[status(r)]}</span>
+    </li>`).join("") || `<li>Nothing here 🎉</li>`;
+}
+
+// ---- right card ----
+function field(r, col) {
+  const val = r[col] ?? "";
+  const missing = val === "" && (col === "photo_count_band" || col === "months_since_last_review" ||
+                                 (r.has_website === "1" && WEBSITE_FIELDS.includes(col)));
+  const options = editable[col];
+  const cls = missing ? "empty" : "";
+  const input = options
+    ? `<select data-col="${col}" class="${cls}">${(options.includes("") ? options : ["", ...options])
+        .map((o) => `<option value="${o}" ${o === val ? "selected" : ""}>${col === "photo_count_band" ? (o || "— choose —") : YESNO[o] ?? o}</option>`).join("")}</select>`
+    : `<input data-col="${col}" class="${cls}" inputmode="numeric" value="${esc(val)}" placeholder="unknown">`;
+  return `<label class="f">${NAMES[col]}${input}</label>`;
+}
+
+function renderCard() {
+  const r = rows.find((x) => x.id === current);
+  if (!r) { $("card").innerHTML = "<p>Pick a business on the left.</p>"; return; }
+  const id = r.identity || {};
+  const site = r.has_website === "1" ? "own website" : r.social_only === "1" ? "social media only" : "no website";
+  const query = encodeURIComponent(`${r.category === "other" ? "" : pretty(r.category)} ${r.city}`.trim());
+  const mapsBtn = id.maps
+    ? `<a class="btn primary" href="${esc(id.maps)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`
+    : `<a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${query}" target="_blank" rel="noopener">Search Maps: “${esc(decodeURIComponent(query))}” ↗</a>`;
+  const siteBtn = id.website ? `<a class="btn" href="${esc(id.website)}" target="_blank" rel="noopener">Open website ↗</a>` : "";
+  const speedBtn = r.has_website === "1"
+    ? `<a class="btn" href="https://pagespeed.web.dev/${id.website ? "analysis?url=" + encodeURIComponent(id.website) : ""}" target="_blank" rel="noopener">PageSpeed test ↗</a>` : "";
+  const finder = id.maps ? "" : `
+    <section><h2>Identify this business</h2>
+      <div class="hint" style="margin:0 0 10px">No name or link saved for ${r.id}. Search Maps and look for the one matching
+        <b>${esc(r.rating || "no")}★</b> with about <b>${esc(r.review_count)}</b> reviews (counts have grown a bit since ${esc(r.collected_on)}) and <b>${site}</b>.</div>
+      <div class="identity">
+        <input id="idname" placeholder="Business name" value="${esc(id.name)}">
+        <input id="idmaps" placeholder="Paste the Google Maps link">
+        <button class="btn" id="idsave">Save (private)</button>
+      </div>
+      <div class="hint">Saved only in data/private/id_map_found.csv, which is never committed.</div>
+    </section>`;
+  const basic = ["photo_count_band", "months_since_last_review", "has_hours", "has_website", "social_only", "is_chain"];
+  const websiteBlock = r.has_website === "1"
+    ? `<h2 style="margin-top:18px">Website checks</h2><div class="grid">${WEBSITE_FIELDS.map((c) => field(r, c)).join("")}</div>` : "";
+  const featureProblems = r.problems.filter((p) => !p.startsWith("label"));
+
+  $("card").innerHTML = `
+    <h1>${esc(id.name || "Name unknown")}</h1>
+    <div class="sub">${r.id} · ${esc(pretty(r.category))} · ${esc(r.city)} · collected ${esc(r.collected_on)}</div>
+    <div class="facts">
+      <span>★ ${esc(r.rating || "no rating")}</span><span>${esc(r.review_count)} reviews</span>
+      <span>${site}</span>${r.is_chain === "1" ? "<span>chain</span>" : ""}${r.has_hours === "0" ? "<span>no hours listed</span>" : ""}
+    </div>
+    <div class="actions">${mapsBtn}${siteBtn}${speedBtn}</div>
+    ${id.note ? `<div class="note">Your note: ${esc(id.note)}</div>` : ""}
+    ${finder}
+    <section><h2>1 · Features (fill these first)</h2>
+      <div class="grid">${basic.map((c) => field(r, c)).join("")}</div>
+      ${websiteBlock}
+      ${featureProblems.length ? `<ul class="problems">${featureProblems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+    </section>
+    <section class="rubric"><h2>2 · Rubric v1 (all four must pass for a good lead)</h2>
+      ${RUBRIC.map(([k, n, d]) => `<label><input type="checkbox" data-check="${k}"><div><b>${k} ${n}</b><span>${d}</span></div></label>`).join("")}
+      <h2 style="margin-top:16px">3 · Label</h2>
+      <textarea id="note" placeholder="Note: which check failed, or why unsure (required for Not a lead / Unsure)">${esc(r.label_notes)}</textarea>
+      <div class="labels">
+        <button class="lb-1 ${r.label === "1" ? "on" : ""}" data-label="1">✓ Good lead<kbd>1</kbd></button>
+        <button class="lb-0 ${r.label === "0" ? "on" : ""}" data-label="0">✗ Not a lead<kbd>0</kbd></button>
+        <button class="lb-u ${r.label === "unsure" ? "on" : ""}" data-label="unsure">? Unsure<kbd>U</kbd></button>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button>
+        ${r.label ? `<button class="btn" id="clear">Clear label</button>` : ""}
+      </div>
+      <div class="msg" id="msg">${r.label ? `Labelled <b>${statusText[r.label]}</b> on ${esc(r.labelled_on)}` : ""}</div>
+    </section>`;
+}
+
+function render() { renderList(); renderCard(); }
+function show(id) { current = id; render(); $("card").parentElement.scrollTop = 0; }
+function step(dir) {
+  const list = rows.filter(inFilter).map((r) => r.id);
+  const all = rows.map((r) => r.id);
+  const pool = list.includes(current) ? list : all;
+  const i = pool.indexOf(current);
+  const next = pool[i + dir];
+  if (next) show(next);
+}
+function message(text, ok) { const m = $("msg"); if (m) { m.className = "msg " + (ok ? "ok" : "err"); m.innerHTML = text; } }
+
+async function saveLabel(label) {
+  let note = $("note").value.trim();
+  if (!note && label === "0") {  // build the note from the unticked rubric checks
+    const failed = RUBRIC.filter(([k]) => !document.querySelector(`[data-check="${k}"]`).checked)
+                         .map(([k, n]) => `${k} (${n.toLowerCase()})`);
+    if (failed.length && failed.length < 4) note = "fails " + failed.join(", ");
+  }
+  const id = current;
+  const errors = await api("/api/label", { id, label, note });
+  if (errors.length) { renderList(); message(errors.join("<br>")); return; }
+  // jump to the next business that still needs a label
+  const next = rows.find((r) => !r.label && r.id !== id);
+  if (filter === "todo" && next) show(next.id); else show(id);
+}
+
+// ---- events ----
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-f],[data-id],[data-label],#prev,#next,#clear,#idsave");
+  if (!t) return;
+  if (t.dataset.f) { filter = t.dataset.f; renderList(); }
+  else if (t.dataset.id) show(t.dataset.id);
+  else if (t.dataset.label) saveLabel(t.dataset.label);
+  else if (t.id === "prev") step(-1);
+  else if (t.id === "next") step(1);
+  else if (t.id === "clear") { await api("/api/label", { id: current, label: "" }); render(); }
+  else if (t.id === "idsave") {
+    const errors = await api("/api/identity", { id: current, name: $("idname").value, maps: $("idmaps").value });
+    errors.length ? message(errors.join("<br>")) : render();
+  }
+});
+document.addEventListener("change", async (e) => {
+  const col = e.target.dataset.col;
+  if (!col) return;
+  const errors = await api("/api/features", { id: current, changes: { [col]: e.target.value } });
+  render();
+  if (errors.length) message(errors.join("<br>"));
+});
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName) || e.ctrlKey || e.metaKey) return;
+  if (e.key === "1") saveLabel("1");
+  else if (e.key === "0") saveLabel("0");
+  else if (e.key.toLowerCase() === "u") saveLabel("unsure");
+  else if (e.key === "ArrowRight" || e.key === "j") step(1);
+  else if (e.key === "ArrowLeft" || e.key === "k") step(-1);
+});
+
+api("/api/data").then(() => { current = (rows.find((r) => !r.label) || rows[0])?.id; render(); });
+</script>
+</body>
+</html>

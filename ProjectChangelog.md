@@ -1,6 +1,12 @@
 # Project changelog
 
 ---
+### [2026-11-30] Labelling web app
+**Changes:** Added a local web page for labelling (`scripts/label_app.py` + `label_app.html`, stdlib only, bound to 127.0.0.1): buttons and keyboard shortcuts for labels, feature dropdowns, a rubric checklist that writes the note, Maps/website/PageSpeed buttons, and a search-and-save box for finding businesses with no saved name (B001–B020). Tested by 5 tests and in Chrome on a scratch copy. 77 tests, 39/39 cases PASS.
+**Files:** scripts/label_app.py, scripts/label_app.html, tests/test_label_app.py, docs/test_cases.csv, docs/TEST_LOG.*, README.md, docs/weekly/week2/*, docs/STATUS.md
+**Decisions:** Names and links found through the page go only to data/private/id_map_found.csv. The page never receives baseline scores.
+**TODOs:** Meti: find B001–B020 on Maps (by rating and review count), fill the features, label all 50 rows.
+---
 ### [2026-11-30] Baseline category fix (D012), baseline-v1 tag, labelling helper
 **Changes:** The baseline now gives all 13 rubric fit categories full fit points. Before, car_service/hotel/bakery/bar/shop/trades got 10. Updated the M3/M6 hand calculations by hand and re-checked them (6/6). Tagged `baseline-v1`. Added `scripts/label_helper.py`, an interactive tool that fills missing features and labels pilot rows with saving after each business, plus 7 tests for it. 72 tests, 34/34 logged cases PASS.
 **Files:** src/outreach_scoring.py, data/synthetic/manual_cases_expected.csv, scripts/label_helper.py, tests/test_label_helper.py, tests/test_baseline_manual.py, docs/test_cases.csv, docs/TEST_LOG.*, docs/weekly/week2/*, docs/decision_log.md, docs/STATUS.md, README.md, results/*

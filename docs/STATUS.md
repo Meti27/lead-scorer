@@ -33,8 +33,8 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 | Baseline output (synthetic + pilot) | EXISTS & WORKS | `results/baseline_*.csv/json` |
 | Manual calculations vs code | EXISTS & WORKS (6/6) | `docs/weekly/week2/MANUAL_CALC.md`, `results/manual_calc_check.csv` |
 | Input validation | EXISTS & WORKS (W2-V01–V10) | `src/validate.py` |
-| Tests: normal, missing/zero, duplicate, edge, invalid | EXISTS & WORKS (72 tests) | `tests/` |
-| Test log (expected vs actual, from the real run) | EXISTS & WORKS (34/34 PASS) | `docs/TEST_LOG.csv/.xlsx`, `scripts/build_test_log.py` |
+| Tests: normal, missing/zero, duplicate, edge, invalid | EXISTS & WORKS (77 tests) | `tests/` |
+| Test log (expected vs actual, from the real run) | EXISTS & WORKS (39/39 PASS) | `docs/TEST_LOG.csv/.xlsx`, `scripts/build_test_log.py` |
 | Week 2 report notes / slides / screenshot list | EXISTS | `docs/weekly/week2/` |
 | Screenshots | MISSING | TODO(Meti), list in `docs/weekly/week2/REPORT_NOTES.md` |
 

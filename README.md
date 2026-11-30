@@ -11,7 +11,7 @@ Ranks local businesses by how likely they are to be a good client for a new webs
 
 | | Status |
 |---|---|
-| Data model, synthetic data, validation, baseline, test log (Week 2) | TESTED: 72 tests pass, 34/34 logged cases PASS |
+| Data model, synthetic data, validation, baseline, test log (Week 2) | TESTED: 77 tests pass, 39/39 logged cases PASS |
 | Real pilot data | 50 businesses collected; **0 labelled**; B021–B050 still missing the photo band, review recency and website checks |
 | ML model, evaluation | NOT YET BUILT (Weeks 3–5) |
 
@@ -49,6 +49,13 @@ python src/check_data.py data/synthetic/synthetic_leads.csv --unlabelled
 
 ## Label the pilot (and fill missing features)
 
+**Easiest: the web page**
+```bash
+python scripts/label_app.py        # opens http://127.0.0.1:8765 (only on your computer)
+```
+Buttons for Good lead / Not a lead / Unsure (keys 1 / 0 / U, arrow keys to move), dropdowns for the features, an "Open in Google Maps" button, or "Search Maps" plus a find-and-save box for businesses whose name you don't have yet. Every change is saved straight to `data/raw/pilot.csv`; names and links you add are saved only in `data/private/id_map_found.csv`.
+
+**Terminal version**
 ```bash
 python scripts/label_helper.py                  # every unlabelled row, one business at a time
 python scripts/label_helper.py --features-only  # only fill empty features

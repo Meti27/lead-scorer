@@ -33,3 +33,8 @@ W2-L04,2,normal + invalid,test_W2_L04_full_session_fills_features_then_labels_an
 W2-L05,2,normal,test_W2_L05_quit_stops_and_skip_moves_on,Skip one row; quit on the next,Nothing labelled; skip counted
 W2-L06,2,edge,test_W2_L06_save_is_atomic_and_keeps_columns,Save to CSV,Header = schema; no leftover temp file
 W2-L07,2,invalid,test_W2_L07_invalid_edit_is_undone,Edit rating to 9.9,Change undone
+W2-A01,2,normal,test_W2_A01_features_save_to_disk_and_label_needs_them_first,Web app: label before photo band then after,Refused first (features first); saved after
+W2-A02,2,invalid,test_W2_A02_invalid_feature_values_are_refused,pagespeed=fast; band=lots; editing label via features,All refused; file unchanged
+W2-A03,2,edge,test_W2_A03_switching_website_off_clears_website_checks,has_website 1 -> 0 with checks filled,Website check fields emptied
+W2-A04,2,privacy,test_W2_A04_clear_label_and_identity_is_private,Clear label; save found name + link,Label cleared; name only in private map; never in pilot.csv
+W2-A05,2,normal + leakage,test_W2_A05_http_api_round_trip,HTTP GET page / data; POST label,Page served; no baseline score sent; label saved
