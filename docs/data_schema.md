@@ -10,7 +10,7 @@ Empty cell = not applicable or could not be measured (for example `https` when t
 | `city` | text | e.g. Tetovo, Skopje, Achern | From the listing |
 | `country` | text | MK, DE, … | ISO country code |
 | `category` | text | restaurant, cafe, bar, bakery, hotel, clinic, dentist, salon, barber, gym, car_service, shop, trades, other | Main category of the listing |
-| `source` | text | maps_manual, osm, walk_in, other | Where I found the business |
+| `source` | text | maps_manual, google_maps, osm, walk_in, other | Where I found the business. `google_maps` = taken from the Google Maps listing (B051–B070) |
 | `collected_on` | date | YYYY-MM-DD | Day the features were recorded |
 | `rating` | number | 1.0–5.0 | Average star rating |
 | `review_count` | integer | ≥ 0 | Number of reviews |

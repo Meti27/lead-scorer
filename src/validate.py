@@ -16,7 +16,8 @@ COLUMNS = ["id", "city", "country", "category", "source", "collected_on", "ratin
            "footer_year", "has_menu_or_booking", "is_chain", "label", "label_notes", "labelled_on"]
 CATEGORIES = {"restaurant", "cafe", "bar", "bakery", "hotel", "clinic", "dentist", "salon",
               "barber", "gym", "car_service", "shop", "trades", "other"}
-SOURCES = {"maps_manual", "osm", "walk_in", "other"}
+# google_maps: taken from the Google Maps listing (B051-B070); maps_manual = my own manual pass (B021-B050)
+SOURCES = {"maps_manual", "google_maps", "osm", "walk_in", "other"}
 BANDS = {"0", "1-10", "11-50", "50+"}
 BINARY = ["has_hours", "has_website", "social_only", "is_chain"]
 BINARY_OR_EMPTY = ["https", "mobile_friendly", "has_menu_or_booking"]

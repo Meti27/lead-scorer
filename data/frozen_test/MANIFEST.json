@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "created": "2026-11-30",
+  "source": "data/raw/pilot.csv",
+  "source_sha256": "fb87f4fc3daf5d1eac1e789ac6aeedbe339c141b6b5f603b11c1b3b602888d29",
+  "seed": 42,
+  "test_size": 0.3,
+  "excluded_unsure": 7,
+  "train": {
+    "file": "data/train/train_v1.csv",
+    "sha256": "58fcc3c7cdcafd0a6ad12777632b12727845aa1a7e7cd51ad5600a51765ce995",
+    "rows": 30,
+    "label_1": 22,
+    "label_0": 8
+  },
+  "test": {
+    "file": "data/frozen_test/test_v1.csv",
+    "sha256": "15a4d93403b8357db828b512263e49ddbb0a9c76d9a092b204698faa99504459",
+    "rows": 13,
+    "label_1": 9,
+    "label_0": 4
+  }
+}

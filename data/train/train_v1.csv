@@ -1,0 +1,31 @@
+id,city,country,category,source,collected_on,rating,review_count,months_since_last_review,photo_count_band,has_hours,has_website,social_only,https,mobile_friendly,pagespeed_mobile,footer_year,has_menu_or_booking,is_chain,label,label_notes,labelled_on
+B021,Tetovo,MK,dentist,maps_manual,2026-11-27,5,5,48,11-50,1,0,0,,,,,,0,1,Doesnt have a website and lacks online presence,2026-11-30
+B022,Tetovo,MK,dentist,maps_manual,2026-11-27,5,112,2,11-50,1,1,0,1,1,32,2026,1,0,0,"fails B (website gap) - modern WordPress site, https, online booking, footer 2026; only weak spot is PageSpeed 32",2026-11-30
+B023,Tetovo,MK,dentist,maps_manual,2026-11-27,5,36,0,1-10,1,1,0,1,1,95,2026,1,0,0,"fails B (website gap) - modern site, booking, PageSpeed 95",2026-11-30
+B026,Gostivar,MK,restaurant,maps_manual,2026-11-27,4.7,200,0,50+,1,0,1,,,,,,0,1,"Facebook only; 201 reviews, review 2 days ago",2026-11-30
+B027,Gostivar,MK,restaurant,maps_manual,2026-11-27,4.7,62,0,11-50,1,0,0,,,,,,0,1,"no own site (scanqur QR menu only); 62 reviews, active",2026-11-30
+B028,Gostivar,MK,restaurant,maps_manual,2026-11-27,4.5,179,0,50+,1,1,0,1,1,96,2026,1,0,0,"fails B (website gap) - good site with menu + table reservation, PageSpeed 96",2026-11-30
+B030,Skopje,MK,car_service,maps_manual,2026-11-27,4.6,88,0,11-50,1,0,0,,,,,,0,1,"no website; 88 reviews, active",2026-11-30
+B035,Ohrid,MK,hotel,maps_manual,2026-11-27,4.3,1440,0,50+,0,1,0,1,1,,2026,1,1,0,"fails B (website gap), D (fit) - Inex hotel chain, modern site with booking",2026-11-30
+B037,Kumanovo,MK,salon,maps_manual,2026-11-27,5,62,0,11-50,1,0,0,,,,,,0,1,"no website; 62 reviews, active",2026-11-30
+B038,Kumanovo,MK,salon,maps_manual,2026-11-27,5,32,0,11-50,1,0,1,,,,,,0,1,"Facebook only; 32 reviews, active",2026-11-30
+B039,Kumanovo,MK,salon,maps_manual,2026-11-27,4.3,38,1,11-50,1,0,0,,,,,,0,1,"no own site (only digitermin booking page); 38 reviews, active",2026-11-30
+B041,Bitola,MK,other,maps_manual,2026-11-27,4.8,55,1,11-50,1,0,0,,,,,,0,1,"no own site (only reklama5 classifieds page); 55 reviews, active agency",2026-11-30
+B045,Struga,MK,gym,maps_manual,2026-11-27,4.9,56,0,11-50,1,0,0,,,,,,0,1,"no website; 56 reviews, review a day ago",2026-11-30
+B046,Struga,MK,gym,maps_manual,2026-11-27,4.8,25,0,50+,1,0,0,,,,,,0,1,"no website; 25 reviews, 50+ photos, active",2026-11-30
+B048,Tetovo,MK,cafe,maps_manual,2026-11-27,4.4,293,0,50+,1,0,0,,,,,,0,1,"no website; 293 reviews, active",2026-11-30
+B049,Tetovo,MK,bakery,maps_manual,2026-11-27,4.6,78,0,11-50,0,0,0,,,,,,0,1,"no website, no hours on listing; 78 reviews, active",2026-11-30
+B050,Tetovo,MK,bakery,maps_manual,2026-11-27,4.8,45,2,11-50,1,0,0,,,,,,1,0,fails D (fit) - chain (Pekon Bakery 2),2026-11-30
+B051,Gostivar,MK,dentist,google_maps,2026-11-30,4.8,40,2,11-50,1,0,1,,,,,,0,1,"Facebook only; 40 reviews, active",2026-11-30
+B052,Gostivar,MK,dentist,google_maps,2026-11-30,4.6,11,12,11-50,1,0,0,,,,,,0,0,"fails A (active), C (can pay) - only 11 reviews, newest ~1 year old",2026-11-30
+B054,Struga,MK,restaurant,google_maps,2026-11-30,4.8,321,1,50+,1,0,1,,,,,,0,1,"Facebook only; 321 reviews, active",2026-11-30
+B055,Struga,MK,restaurant,google_maps,2026-11-30,4.8,165,0,50+,1,0,1,,,,,,0,1,"Instagram only; 165 reviews, review days ago",2026-11-30
+B059,Tetovo,MK,barber,google_maps,2026-11-30,5.0,16,11,1-10,1,0,0,,,,,,0,0,"fails C (can pay) - 16 reviews, 3 photos, no review in 11 months",2026-11-30
+B060,Kumanovo,MK,car_service,google_maps,2026-11-30,4.4,120,0,11-50,1,0,0,,,,,,1,0,"fails D (fit) - Castrol-branded service point, Maps links to castrol.com",2026-11-30
+B061,Kumanovo,MK,car_service,google_maps,2026-11-30,4.6,83,1,11-50,1,0,0,,,,,,0,1,"no website; 83 reviews, active",2026-11-30
+B063,Ohrid,MK,cafe,google_maps,2026-11-30,4.6,664,1,50+,1,0,1,,,,,,0,1,"Facebook only; 664 reviews, active",2026-11-30
+B064,Ohrid,MK,cafe,google_maps,2026-11-30,4.5,199,0,50+,1,0,0,,,,,,0,1,"no website; 199 reviews, review a day ago",2026-11-30
+B066,Bitola,MK,gym,google_maps,2026-11-30,4.9,90,0,50+,1,0,1,,,,,,0,1,"Instagram only; 90 reviews, active",2026-11-30
+B067,Bitola,MK,gym,google_maps,2026-11-30,5.0,56,1,11-50,1,0,0,,,,,,0,1,"no website; 56 reviews, active",2026-11-30
+B068,Gostivar,MK,salon,google_maps,2026-11-30,5.0,53,2,11-50,0,0,0,,,,,,0,1,"no website, no hours on listing; 53 reviews, active",2026-11-30
+B070,Gostivar,MK,salon,google_maps,2026-11-30,4.3,42,1,1-10,1,0,0,,,,,,0,1,"no website; 42 reviews, active",2026-11-30

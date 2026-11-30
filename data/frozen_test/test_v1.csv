@@ -1,0 +1,14 @@
+id,city,country,category,source,collected_on,rating,review_count,months_since_last_review,photo_count_band,has_hours,has_website,social_only,https,mobile_friendly,pagespeed_mobile,footer_year,has_menu_or_booking,is_chain,label,label_notes,labelled_on
+B024,Tetovo,MK,dentist,maps_manual,2026-11-27,4.9,73,3,11-50,1,0,0,,,,,,0,1,"no own site (only zkmap directory); active, 73 reviews, independent dentist",2026-11-30
+B025,Gostivar,MK,restaurant,maps_manual,2026-11-27,4.7,213,0,50+,1,0,0,,,,,,0,1,"no own site (doxmenu third-party menu only); 213 reviews, active",2026-11-30
+B029,Skopje,MK,car_service,maps_manual,2026-11-27,4.9,177,0,11-50,1,1,0,1,1,62,,0,0,1,"thin one-page site: no prices/services detail, no booking, no footer year, PageSpeed 62; 177 reviews, very active",2026-11-30
+B032,Skopje,MK,car_service,maps_manual,2026-11-27,4.9,38,0,11-50,1,0,0,,,,,,0,1,"no website; 38 reviews, active",2026-11-30
+B033,Ohrid,MK,hotel,maps_manual,2026-11-27,4.3,2537,2,50+,1,1,0,1,1,,2026,1,1,0,"fails B (website gap), D (fit) - Tino hotel group, modern site with booking",2026-11-30
+B034,Ohrid,MK,hotel,maps_manual,2026-11-27,4.6,1526,1,50+,1,1,0,1,1,66,2026,1,1,0,"fails B (website gap), D (fit) - Tino hotel group, modern site with booking",2026-11-30
+B036,Ohrid,MK,hotel,maps_manual,2026-11-27,4.5,170,2,50+,1,1,0,1,1,96,2026,1,0,0,"fails B (website gap) - modern site with booking engine, PageSpeed 96",2026-11-30
+B040,Kumanovo,MK,salon,maps_manual,2026-11-27,5,67,0,11-50,1,0,0,,,,,,0,1,"no website; 67 reviews, active",2026-11-30
+B044,Bitola,MK,other,maps_manual,2026-11-27,5,7,12,1-10,1,0,0,,,,,,0,0,"fails A (active), C (can pay) - 7 reviews, newest ~1 year old",2026-11-30
+B056,Struga,MK,restaurant,google_maps,2026-11-30,4.8,828,0,50+,1,0,0,,,,,,0,1,"no website or social link at all; 828 reviews, very active",2026-11-30
+B057,Tetovo,MK,barber,google_maps,2026-11-30,4.9,54,0,1-10,1,0,0,,,,,,0,1,"no website; 54 reviews, reviews this week",2026-11-30
+B062,Kumanovo,MK,car_service,google_maps,2026-11-30,4.8,36,1,11-50,1,0,0,,,,,,0,1,"no website; 36 reviews, 36 photos, active (service + towing)",2026-11-30
+B069,Gostivar,MK,salon,google_maps,2026-11-30,4.8,35,6,11-50,1,1,0,1,0,,,0,0,1,"own domain is broken (hosting error page); 35 reviews, active within year",2026-11-30
