@@ -1,6 +1,12 @@
 # Project changelog
 
 ---
+### [2026-12-02] Week 4 presentation
+**Changes:** Built the Week 4 PowerPoint (15 slides, native editable charts, speaker notes in first person) from the run-2 results: data, method, metrics, targets vs measured, results, run 1 → run 2, website errors, confusion matrices, learned weights, error analysis, explanations, oversight, fairness/limits, next steps + AI disclosure.
+**Files:** docs/weekly/week4/MuhamedIseni_Week4_Presentation.pptx, docs/STATUS.md, docs/ai_use_log.md
+**Decisions:** Colours match the result charts (baseline blue, logistic regression orange, tree aqua, dummy grey).
+**TODOs:** Meti: rehearse with the speaker notes; Weeks 2–3 presentations if they are still due.
+---
 ### [2026-12-02] Week 4 run 2: website businesses added to training
 **Changes:** Merged Meti's B071–B090 (20 businesses with websites; B075 set to a good lead per Meti; source `maps` → `google_maps`; identities moved to `data/private/`). Added `scripts/extend_train.py` (training v2 = v1 + new rows, checks the test hash, never takes test rows). `evaluate.py` now reads the current training file from the manifest, and chart titles use the real row count. Reran: LR balanced accuracy 0.87 ± 0.02 vs baseline 0.75; the site-quality features now carry weight. Rewrote the Week 4 notes around run 1 → run 2. Recorded D019 (B021) and D020.
 **Files:** data/raw/pilot.csv, data/train/train_v2.csv, data/frozen_test/MANIFEST.json, scripts/extend_train.py, scripts/evaluate.py, tests/test_week4_model.py, results/*, docs/weekly/week4/*, docs/{decision_log,ai_use_log,data_card,STATUS,test_cases}.*, docs/TEST_LOG.*, README.md
