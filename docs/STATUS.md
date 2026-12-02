@@ -1,6 +1,6 @@
 # Project status
 
-Last update: **2026-11-30** (Weeks 2–4 completed; tags: `rubric-v1`, `baseline-v1`, `tests-frozen-v1`). First audit 2026-11-19. Claude Code did the audit (AI-ASSISTED). Meti needs to review it.
+Last update: **2026-12-02** (Weeks 2–4 completed; tags: `rubric-v1`, `baseline-v1`, `tests-frozen-v1`). First audit 2026-11-19. Claude Code did the audit (AI-ASSISTED). Meti needs to review it.
 
 States: `EXISTS & WORKS` · `EXISTS, BROKEN` · `EXISTS, INCOMPLETE` · `MISSING`.
 Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue.
@@ -41,10 +41,11 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 ## Real pilot data
 | Item | State |
 |---|---|
-| Rows | 50: B021–B070, 7 cities. B001–B020 dropped as bad data (D016), archived in `data/raw/excluded_B001-B020.csv` |
-| Labelled | **50 / 50**: 31 good, 12 not, 7 unsure (14%, above the 10% rubric limit) |
-| Frozen split v1 | 30 train / 13 test / 7 unsure excluded; `data/frozen_test/MANIFEST.json`, tag `tests-frozen-v1` |
-| Identity maps | `data/private/id_map_B021-B050.csv`, `id_map_B051-B070.csv` (git-ignored) |
+| Rows | 70: B021–B090, 11 cities. B001–B020 dropped as bad data (D016), archived in `data/raw/excluded_B001-B020.csv` |
+| Labelled | **70 / 70**: 40 good, 23 not, 7 unsure (10%) |
+| Frozen test v1 | 13 rows, tag `tests-frozen-v1`, not opened yet |
+| Training | v1 30 rows (run 1), v2 50 rows (run 2, + website businesses, D020) |
+| Identity maps | `data/private/id_map_B021-B050.csv`, `_B051-B070.csv`, `_B071-B090.csv` (git-ignored) |
 
 ## Week 3 — Functional prototype
 | Deliverable | State | Path |
@@ -63,10 +64,11 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 |---|---|---|
 | Targets (written before the run) | EXISTS | `docs/weekly/week4/TARGETS.md` (commit 6fab08b) |
 | Models: dummy, rule baseline, logistic regression, tree | EXISTS & WORKS (W4-M04–M05) | `src/model.py` |
-| Evaluation script (CV on train only) | EXISTS & WORKS (W4-M07) | `scripts/evaluate.py` → `results/metrics_cv.*`, `fig_*.png`, `model_log.jsonl` |
+| Evaluation script (CV on train only) | EXISTS & WORKS (W4-M07); 2 runs logged | `scripts/evaluate.py` → `results/metrics_cv.*`, `fig_*.png`, `model_log.jsonl` |
+| Extend training without touching the test | EXISTS & WORKS (W4-M11) | `scripts/extend_train.py` |
 | Model in CLI with explanations | EXISTS & WORKS (W4-M08–M10) | `src/cli.py --model logreg` |
 | Results, error analysis, oversight, fairness, limitations | EXISTS | `docs/weekly/week4/REPORT_NOTES.md` |
-| Test log | EXISTS & WORKS (65/65 PASS, 103 tests) | `docs/TEST_LOG.csv/.xlsx` |
+| Test log | EXISTS & WORKS (66/66 PASS, 104 tests) | `docs/TEST_LOG.csv/.xlsx` |
 | Screenshots | MISSING | TODO(Meti) |
 
 ## Week 5 — Experiment

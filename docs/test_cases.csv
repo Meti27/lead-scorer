@@ -64,3 +64,4 @@ W4-M07,4,leakage,test_W4_M07_week4_evaluation_never_reads_the_frozen_test_set,ev
 W4-M08,4,normal,test_W4_M08_cli_with_saved_model,cli score bakery chain --model logreg,Exit 0; prints ML model verdict and P(good lead)
 W4-M09,4,exceptional,test_W4_M09_missing_model_file_is_a_clean_error,--model tree with no saved model,Exit 1; message says run evaluate.py; no traceback
 W4-M10,4,normal + timing,test_W4_M10_pipeline_with_model_is_fast_and_scores_every_valid_row,All 50 pilot rows with logistic regression,All scored; probabilities in 0-1; max time per lead < 100 ms (target T6)
+W4-M11,4,leakage/data integrity,test_W4_M11_extending_training_never_takes_test_rows,Pilot with train / test / new / unsure rows; real manifest,Only new labelled rows added; no test row in training; train v1 is a subset of v2

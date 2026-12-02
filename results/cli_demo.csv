@@ -1,7 +1,7 @@
 id,ok,priority,opportunity_score,business_strength,digital_need,model,model_probability,model_says,reasons_or_errors,elapsed_ms
-D002,1,high,94,93,95,,,,excellent rating (4.9); decent review count (85); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.083
-D001,1,high,90,95,85,,,,strong rating (4.7); strong local review count (320); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.194
-D004,1,high,86,95,75,,,,strong rating (4.6); strong local review count (140); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS; website is not mobile friendly; low mobile PageSpeed score (31); missing menu or booking conversion feature,0.086
-D003,1,low,64,95,25,,,,strong rating (4.5); strong local review count (210); strong category fit for website services; privacy-safe data completeness (20/20),0.075
-D005,1,low,46,64,25,,,,weak rating (4.1); low review count (12); strong category fit for website services; privacy-safe data completeness (20/20),0.107
-D006,0,,,,,,,,rating out of range (1.0-5.0),0.032
+D002,1,high,94,93,95,,,,excellent rating (4.9); decent review count (85); strong category fit for website services; privacy-safe data completeness (20/20); no owned website found,0.08
+D001,1,high,90,95,85,,,,strong rating (4.7); strong local review count (320); strong category fit for website services; privacy-safe data completeness (20/20); social presence but no owned website,0.184
+D004,1,high,86,95,75,,,,strong rating (4.6); strong local review count (140); strong category fit for website services; privacy-safe data completeness (20/20); website does not use HTTPS; website is not mobile friendly; low mobile PageSpeed score (31); missing menu or booking conversion feature,0.067
+D003,1,low,64,95,25,,,,strong rating (4.5); strong local review count (210); strong category fit for website services; privacy-safe data completeness (20/20),0.091
+D005,1,low,46,64,25,,,,weak rating (4.1); low review count (12); strong category fit for website services; privacy-safe data completeness (20/20),0.068
+D006,0,,,,,,,,rating out of range (1.0-5.0),0.03

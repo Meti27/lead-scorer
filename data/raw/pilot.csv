@@ -49,3 +49,23 @@ B067,Bitola,MK,gym,google_maps,2026-11-30,5.0,56,1,11-50,1,0,0,,,,,,0,1,"no webs
 B068,Gostivar,MK,salon,google_maps,2026-11-30,5.0,53,2,11-50,0,0,0,,,,,,0,1,"no website, no hours on listing; 53 reviews, active",2026-11-30
 B069,Gostivar,MK,salon,google_maps,2026-11-30,4.8,35,6,11-50,1,1,0,1,0,,,0,0,1,"own domain is broken (hosting error page); 35 reviews, active within year",2026-11-30
 B070,Gostivar,MK,salon,google_maps,2026-11-30,4.3,42,1,1-10,1,0,0,,,,,,0,1,"no website; 42 reviews, active",2026-11-30
+B071,Skopje,MK,dentist,google_maps,2026-12-02,4.4,56,0,11-50,1,1,0,1,0,100,,0,0,1,"domain exists but the site does not (WordPress 'critical error' page); 56 reviews, very active",2026-12-02
+B072,Tetovo,MK,other,google_maps,2026-12-02,5.0,4,0,1-10,1,1,0,1,0,,,0,0,1,"domain is parked (redirects to /lander, blank) - has a domain but no real site; small law office",2026-12-02
+B073,Shtip,MK,dentist,google_maps,2026-12-02,5.0,8,3,1-10,1,1,0,1,1,57,2020,1,0,1,"outdated: footer (c) 2020, WordPress 5.5, PageSpeed 57",2026-12-02
+B074,Skopje,MK,other,google_maps,2026-12-02,4.7,41,2,1-10,1,1,0,1,1,82,,0,0,1,"dated Joomla site, gmail contact, no services/prices/order info, no footer year; 41 reviews, active print shop",2026-12-02
+B075,Skopje,MK,other,google_maps,2026-12-02,4.1,27,12,0,1,1,0,0,0,,,0,0,1,"site is http-only and renders blank - clear gap, but newest review ~1 year old and no photos - activity borderline; PageSpeed would not finish -> labelled 1 by Meti 02.12.2026: site does not load and has no https, a clear website gap; an old review is weak evidence here (D019)",2026-12-02
+B076,Skopje,MK,dentist,google_maps,2026-12-02,4.9,144,0,11-50,1,1,0,1,0,71,2024,0,0,1,"Wix site: footer (c) 2024, overflows sideways on phone, no booking or prices; 144 reviews, very active",2026-12-02
+B077,Ohrid,MK,other,google_maps,2026-12-02,4.6,9,36,1-10,1,1,0,1,1,94,2026,1,0,0,"fails A (active), C (can pay) - newest review 3 years old, 9 reviews; site itself is dated-looking but has listings with prices",2026-12-02
+B078,Kavadarci,MK,dentist,google_maps,2026-12-02,5.0,9,6,1-10,1,1,0,1,1,78,2026,0,0,1,"thin free WordPress/Kubio template, no booking or prices",2026-12-02
+B079,Skopje,MK,other,google_maps,2026-12-02,4.9,24,1,1-10,1,1,0,1,1,55,,0,0,1,"old WordPress 6.4 site, empty sections below the slider, no footer year, no prices/order, PageSpeed 55; 24 reviews, active",2026-12-02
+B080,Gostivar,MK,other,google_maps,2026-12-02,4.3,28,3,1-10,0,1,0,,,,,,0,1,"site does not load on http or https (dead domain, confirmed manually); 28 reviews, active",2026-12-02
+B081,Skopje,MK,dentist,google_maps,2026-12-02,4.9,245,0,11-50,1,1,0,1,1,92,,1,0,0,"fails B (website gap) - modern WordPress site with prices page, PageSpeed 92",2026-12-02
+B082,Prilep,MK,car_service,google_maps,2026-12-02,4.6,322,0,11-50,1,1,0,1,1,67,2026,1,0,0,fails B (website gap) - modern site with online appointment booking,2026-12-02
+B083,Strumica,MK,dentist,google_maps,2026-12-02,4.7,30,2,1-10,1,1,0,1,1,37,2026,1,0,0,fails B (website gap) - modern site with contact/booking form; only weak spot is PageSpeed 37,2026-12-02
+B084,Ohrid,MK,other,google_maps,2026-12-02,4.6,37,0,1-10,1,1,0,1,1,100,2026,1,0,0,"fails B (website gap) - modern site with 70 listings, price filter, PageSpeed 100",2026-12-02
+B085,Skopje,MK,other,google_maps,2026-12-02,4.7,898,0,11-50,1,1,0,1,1,84,2026,1,0,0,fails B (website gap) - modern site with appointment booking (note: some text mentions a Bulgarian clinic in Pernik - looks like copied template text),2026-12-02
+B086,Tetovo,MK,other,google_maps,2026-12-02,5.0,8,1,1-10,1,1,0,1,1,72,2026,1,0,0,fails B (website gap) - modern trilingual site with free-consultation form,2026-12-02
+B087,Kumanovo,MK,other,google_maps,2026-12-02,5.0,8,4,1-10,1,1,0,1,1,98,2026,0,0,0,"fails B (website gap) - modern bilingual site, PageSpeed 98 (no prices/booking, normal for accounting)",2026-12-02
+B088,Gostivar,MK,other,google_maps,2026-12-02,4.8,6,5,0,1,1,0,1,1,97,2026,1,0,0,"fails B (website gap) - modern 4-language site with packages, PageSpeed 97",2026-12-02
+B089,Skopje,MK,other,google_maps,2026-12-02,4.6,19,0,0,1,1,0,1,1,99,2026,1,0,0,"fails B (website gap) - modern site with product range and quote request, PageSpeed 99",2026-12-02
+B090,Shtip,MK,dentist,google_maps,2026-12-02,4.6,34,0,1-10,1,1,0,1,1,63,,1,0,0,fails B (website gap) - modern WordPress site with appointment booking,2026-12-02

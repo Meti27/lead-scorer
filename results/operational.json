@@ -1,12 +1,12 @@
 {
-  "pilot_all_50": {
-    "rows": 50,
-    "scored": 50,
+  "pilot_all": {
+    "rows": 70,
+    "scored": 70,
     "rejected": 0,
     "success_rate": 1.0,
     "error_rate": 0.0,
-    "ms_median": 0.449,
-    "ms_max": 0.706
+    "ms_median": 0.532,
+    "ms_max": 0.656
   },
   "synthetic": {
     "rows": 41,
@@ -14,8 +14,8 @@
     "rejected": 1,
     "success_rate": 0.976,
     "error_rate": 0.024,
-    "ms_median": 0.449,
-    "ms_max": 0.757
+    "ms_median": 0.535,
+    "ms_max": 0.614
   },
   "demo": {
     "rows": 6,
@@ -23,7 +23,7 @@
     "rejected": 1,
     "success_rate": 0.833,
     "error_rate": 0.167,
-    "ms_median": 0.455,
-    "ms_max": 0.477
+    "ms_median": 0.532,
+    "ms_max": 0.564
   }
 }

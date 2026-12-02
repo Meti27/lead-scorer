@@ -1,16 +1,16 @@
 feature,meaning,weight_standardised
-has_website,has a website,-1.416
-is_chain,part of a chain,-1.25
-recent_review,a review in the last 3 months,0.979
-photo_band,number of photos,0.408
-social_only,only Facebook/Instagram,0.375
-site_slow,slow site (PageSpeed < 50),-0.287
-has_hours,opening hours listed,-0.226
-rating,star rating,0.177
-high_fit_category,a category that buys websites,-0.17
-log_reviews,number of reviews,-0.095
-site_no_https,site without HTTPS,0.0
-site_not_mobile,site not mobile friendly,0.0
-site_outdated,outdated site (old footer year),0.0
-site_no_menu_or_booking,site without menu/booking,0.0
-site_unaudited,site not checked yet,0.0
+has_website,has a website,-1.677
+site_no_menu_or_booking,site without menu/booking,1.415
+is_chain,part of a chain,-1.0
+recent_review,a review in the last 3 months,0.98
+site_outdated,outdated site (old footer year),0.524
+social_only,only Facebook/Instagram,0.486
+site_unaudited,site not checked yet,0.485
+photo_band,number of photos,0.444
+site_not_mobile,site not mobile friendly,0.426
+site_no_https,site without HTTPS,0.411
+has_hours,opening hours listed,-0.4
+site_slow,slow site (PageSpeed < 50),-0.369
+log_reviews,number of reviews,-0.33
+high_fit_category,a category that buys websites,0.288
+rating,star rating,0.054

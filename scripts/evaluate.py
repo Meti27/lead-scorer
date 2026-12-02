@@ -13,7 +13,7 @@ Writes to results/:
     error_cases_cv.csv                  businesses the baseline or logreg got wrong
     operational.json                    response time, % scored, error rate
     run_config.json, model_log.jsonl    what was run (seed, data hash, params, time)
-    models/logreg.joblib, tree.joblib   final models trained on all 30 rows (used by the CLI)
+    models/logreg.joblib, tree.joblib   final models trained on all training rows (used by the CLI)
     logreg_coefficients.csv
     fig_*.png                           charts for the report
 """
@@ -42,10 +42,12 @@ import model as M  # noqa: E402
 from features import FEATURE_NAMES  # noqa: E402
 from pipeline import score_lead  # noqa: E402
 
-TRAIN = ROOT / "data/train/train_v1.csv"
 MANIFEST = ROOT / "data/frozen_test/MANIFEST.json"
+# The current training file is whatever MANIFEST.json says (v1, v2, ...; see extend_train.py).
+TRAIN = ROOT / json.loads(MANIFEST.read_text())["train"]["file"]
 RESULTS = ROOT / "results"
 N_SPLITS, N_REPEATS, N_BOOT = 5, 10, 2000
+N_ROWS = 0  # set in main() from the training file
 ORDER = ["dummy", "baseline", "logreg", "tree"]
 NICE = {"dummy": "Dummy (always 'good')", "baseline": "Rule baseline (v1)",
         "logreg": "Logistic regression", "tree": "Decision tree (depth 3)"}
@@ -146,7 +148,7 @@ def operational(final_logreg) -> dict:
     """Response time and success rate of the full pipeline (with the model) on every
     pilot row (labels ignored) + the synthetic and demo sets."""
     report = {}
-    for name, path in {"pilot_all_50": ROOT / "data/raw/pilot.csv",
+    for name, path in {"pilot_all": ROOT / "data/raw/pilot.csv",
                        "synthetic": ROOT / "data/synthetic/synthetic_leads.csv",
                        "demo": ROOT / "data/demo/demo_leads.csv"}.items():
         rows, times, ok, seen = load_rows(path), [], 0, set()
@@ -196,7 +198,7 @@ def fig_metrics(summary, path):
         _style(ax)
     axes[0].set_yticks(range(len(ORDER)), [NICE[n] for n in ORDER])
     axes[0].invert_yaxis()
-    fig.suptitle(f"Cross-validated on the 30 training leads (5-fold x {N_REPEATS}); "
+    fig.suptitle(f"Cross-validated on the {N_ROWS} training leads (5-fold x {N_REPEATS}); "
                  "bar = mean, line = +-1 sd", fontsize=10, color=MUTED, x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(path, dpi=150)
@@ -253,7 +255,7 @@ def fig_baseline_scores(rows, y, path):
     ax.set_yticks([0, 1], ["not a lead", "good lead"])
     ax.set_ylim(-0.5, 1.6)
     ax.set_xlabel("baseline opportunity score")
-    ax.set_title("Rule baseline score vs my label (30 training leads)", fontsize=10,
+    ax.set_title(f"Rule baseline score vs my label ({N_ROWS} training leads)", fontsize=10,
                  color=INK, loc="left")
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
@@ -271,7 +273,7 @@ def fig_coefficients(coefs, path):
     ax.set_yticks(range(len(order)), [M.DESCRIBE[FEATURE_NAMES[i]] for i in order])
     ax.axvline(0, color=MUTED, lw=1)
     ax.set_xlabel("weight (standardised): right = more likely a good lead")
-    ax.set_title("What logistic regression learned (all 30 training leads)", fontsize=10,
+    ax.set_title(f"What logistic regression learned (all {N_ROWS} training leads)", fontsize=10,
                  color=INK, loc="left")
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
@@ -286,14 +288,16 @@ def fig_coefficients(coefs, path):
 def main() -> None:
     manifest = json.loads(MANIFEST.read_text())
     if sha256(TRAIN) != manifest["train"]["sha256"]:
-        sys.exit("train_v1.csv does not match MANIFEST.json: the training data changed")
+        sys.exit(f"{TRAIN.name} does not match MANIFEST.json: the training data changed")
     rows = load_rows(TRAIN)
+    global N_ROWS
+    N_ROWS = len(rows)
     RESULTS.mkdir(exist_ok=True)
 
     y, per_repeat, mean_score, majority_pred = cross_validate(rows)
     summary = summarise(y, per_repeat, majority_pred)
 
-    # Final models on all 30 training rows (used by the CLI and for explanations).
+    # Final models on all training rows (used by the CLI and for explanations).
     final = {name: M.fit(clone(t) if name != "baseline" else t, rows)
              for name, t in M.make_models().items()}
     M.save(final["logreg"], "logreg")
@@ -385,8 +389,8 @@ def main() -> None:
         print(f"{name:10} {cell('balanced_accuracy'):>14} {cell('precision'):>14} "
               f"{cell('recall'):>14} {cell('f1'):>14} {cell('roc_auc'):>14} "
               f"{m['precision_at_5']:>6.2f}")
-    print(f"Pipeline + model: median {ops['pilot_all_50']['ms_median']} ms per lead; "
-          f"pilot scored {ops['pilot_all_50']['scored']}/{ops['pilot_all_50']['rows']}")
+    print(f"Pipeline + model: median {ops['pilot_all']['ms_median']} ms per lead; "
+          f"pilot scored {ops['pilot_all']['scored']}/{ops['pilot_all']['rows']}")
     print("-> results/metrics_cv.*, oof_predictions.csv, error_cases_cv.csv, fig_*.png")
 
 

@@ -40,10 +40,12 @@ def toy_rows():
 
 def test_W4_M01_frozen_split_matches_manifest_and_is_clean():
     manifest = json.loads(freeze_split.MANIFEST.read_text())
-    for part, path in (("train", freeze_split.TRAIN_FILE), ("test", freeze_split.TEST_FILE)):
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest[part]["sha256"], \
-            f"{path.name} changed after it was frozen"
-    train, test = read(freeze_split.TRAIN_FILE), read(freeze_split.TEST_FILE)
+    train_file = ROOT / manifest["train"]["file"]  # current training version
+    for entry in [manifest["train"], manifest["test"]] + manifest.get("history", []):
+        path = ROOT / entry["file"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"], \
+            f"{path.name} changed after it was recorded"
+    train, test = read(train_file), read(freeze_split.TEST_FILE)
     assert not {r["id"] for r in train} & {r["id"] for r in test}  # no business in both
     assert {r["label"] for r in train + test} == {"0", "1"}       # unsure excluded
     assert (len(train), len(test)) == (manifest["train"]["rows"], manifest["test"]["rows"])
@@ -126,3 +128,17 @@ def test_W4_M10_pipeline_with_model_is_fast_and_scores_every_valid_row():
     assert all(r["ok"] for r in results)
     assert max(r["elapsed_ms"] for r in results) < 100  # target T6
     assert all(0 <= r["model"]["probability_good_lead"] <= 1 for r in results)
+
+
+def test_W4_M11_extending_training_never_takes_test_rows():
+    import extend_train
+    train = [lead(1, "1"), lead(2, "0")]
+    test = [lead(3, "1")]
+    pilot = train + test + [lead(4, "1"), lead(5, "unsure"), lead(6, "0")]
+    added = extend_train.new_training_rows(pilot, train, test)
+    assert [r["id"] for r in added] == ["T004", "T006"]  # not T003 (test), not unsure
+    manifest = json.loads(freeze_split.MANIFEST.read_text())
+    current = {r["id"] for r in read(ROOT / manifest["train"]["file"])}
+    assert not current & {r["id"] for r in read(freeze_split.TEST_FILE)}
+    for old in manifest.get("history", []):  # every older training version is a subset
+        assert {r["id"] for r in read(ROOT / old["file"])} <= current

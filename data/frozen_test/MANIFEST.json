@@ -7,11 +7,37 @@
   "test_size": 0.3,
   "excluded_unsure": 7,
   "train": {
-    "file": "data/train/train_v1.csv",
-    "sha256": "58fcc3c7cdcafd0a6ad12777632b12727845aa1a7e7cd51ad5600a51765ce995",
-    "rows": 30,
-    "label_1": 22,
-    "label_0": 8
+    "file": "data/train/train_v2.csv",
+    "sha256": "ce9fe34fca0a07f1cb60d407fe6cf715209a2da8bcabf20c218ba4f656dae162",
+    "rows": 50,
+    "label_1": 31,
+    "label_0": 19,
+    "version": "v2",
+    "created": "2026-12-02",
+    "extends": "data/train/train_v1.csv",
+    "added_ids": [
+      "B071",
+      "B072",
+      "B073",
+      "B074",
+      "B075",
+      "B076",
+      "B077",
+      "B078",
+      "B079",
+      "B080",
+      "B081",
+      "B082",
+      "B083",
+      "B084",
+      "B085",
+      "B086",
+      "B087",
+      "B088",
+      "B089",
+      "B090"
+    ],
+    "source_sha256": "80006fc1e441a7879d753a3125ccbd22515a0e05bd3494ce34bae962808b5ae1"
   },
   "test": {
     "file": "data/frozen_test/test_v1.csv",
@@ -19,5 +45,14 @@
     "rows": 13,
     "label_1": 9,
     "label_0": 4
-  }
+  },
+  "history": [
+    {
+      "file": "data/train/train_v1.csv",
+      "sha256": "58fcc3c7cdcafd0a6ad12777632b12727845aa1a7e7cd51ad5600a51765ce995",
+      "rows": 30,
+      "label_1": 22,
+      "label_0": 8
+    }
+  ]
 }

@@ -1,5 +1,7 @@
 # Week 4 — Proposed targets (written BEFORE any model was trained or evaluated)
 
+*Note 02.12.2026: training set v2 (50 rows, 62% good) was added after run 1 (D020). The targets below were NOT changed.*
+
 *Committed on 30.11.2026, before `scripts/evaluate.py` was first run. The Git history shows the order. These are **targets, not results**. Measured results are in `REPORT_NOTES.md` and `results/`.*
 
 ## Data these targets apply to

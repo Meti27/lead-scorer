@@ -13,9 +13,9 @@ Ranks local businesses by how likely they are to be a good client for a new webs
 |---|---|
 | Data model, synthetic data, validation, baseline (Week 2) | TESTED |
 | Prototype: pipeline + CLI, architecture (Week 3) | TESTED |
-| Tests | 103 pass, 65/65 logged cases PASS |
-| Real pilot data | 50 businesses (B021–B070, 7 cities), **all labelled**; frozen split 30 train / 13 test |
-| ML model + evaluation (Week 4) | Cross-validated on the training set: logistic regression balanced accuracy 0.91 vs rule baseline 0.75 (`results/metrics_cv.csv`). Frozen test: NOT YET RUN (Week 5) |
+| Tests | 104 pass, 66/66 logged cases PASS |
+| Real pilot data | 70 businesses (B021–B090, 11 cities), **all labelled**; frozen test 13 rows; training v2 50 rows |
+| ML model + evaluation (Week 4) | Cross-validated on the training set (v2): logistic regression balanced accuracy 0.87 vs rule baseline 0.75 (`results/metrics_cv.csv`). Frozen test: NOT YET RUN (Week 5) |
 
 Full deliverable tracking: [docs/STATUS.md](docs/STATUS.md).
 
@@ -49,7 +49,8 @@ python src/cli.py score ... --model logreg
 ## Evaluate the models (Week 4)
 
 ```bash
-python scripts/evaluate.py   # cross-validation on data/train/ only; writes results/metrics_cv.*, fig_*.png, models/
+python scripts/extend_train.py --version v3   # add newly labelled rows to training (never to the test set)
+python scripts/evaluate.py   # cross-validation on the current training version only; writes results/metrics_cv.*, fig_*.png, models/
 ```
 The frozen test set (`data/frozen_test/`, tag `tests-frozen-v1`) is only used in Week 5.
 Exit codes: 0 = scored, 1 = file problem, 2 = invalid input. How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

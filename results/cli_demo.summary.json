@@ -10,6 +10,6 @@
     "medium": 0,
     "low": 2
   },
-  "ms_per_lead_median": 0.084,
-  "ms_per_lead_max": 0.194
+  "ms_per_lead_median": 0.074,
+  "ms_per_lead_max": 0.184
 }
