@@ -6,3 +6,6 @@ __pycache__/
 # Regenerable SQLite database (built by scripts/build_db.py)
 data/*.db
 .pytest_cache/
+# Office lock files and other students' files (not ours to publish)
+.~lock.*#
+docs/Blenda_Fazliji_Week4_Report.docx

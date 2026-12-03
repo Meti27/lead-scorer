@@ -1,6 +1,12 @@
 # Project changelog
 
 ---
+### [2026-12-03] Week 4 weekly progress form
+**Changes:** Built Meti's Week 4 Weekly Progress Form (.docx) in the course form layout: all form fields, metrics + justification, run-2 results, error analysis, edge cases, limitations, oversight, privacy/ethics, 4 result charts, checkpoint rubric. Every number comes from `results/` and REPORT_NOTES.md.
+**Files:** docs/weekly/week4/MuhamedIseni_Week4_Report.docx, docs/STATUS.md, docs/ai_use_log.md, .gitignore
+**Decisions:** The classmate's file was used only as a layout template; none of her text, images or metadata are in the output, and her file is git-ignored. LibreOffice lock files are git-ignored.
+**TODOs:** Meti: fill "Feedback received", check the AI-assistance wording, read it through before submitting, export to PDF if required.
+---
 ### [2026-12-02] Week 4 presentation
 **Changes:** Built the Week 4 PowerPoint (15 slides, native editable charts, speaker notes in first person) from the run-2 results: data, method, metrics, targets vs measured, results, run 1 → run 2, website errors, confusion matrices, learned weights, error analysis, explanations, oversight, fairness/limits, next steps + AI disclosure.
 **Files:** docs/weekly/week4/MuhamedIseni_Week4_Presentation.pptx, docs/STATUS.md, docs/ai_use_log.md

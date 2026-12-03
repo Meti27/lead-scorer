@@ -70,6 +70,7 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 | Results, error analysis, oversight, fairness, limitations | EXISTS | `docs/weekly/week4/REPORT_NOTES.md` |
 | Test log | EXISTS & WORKS (66/66 PASS, 104 tests) | `docs/TEST_LOG.csv/.xlsx` |
 | Presentation (15 slides, speaker notes) | EXISTS | `docs/weekly/week4/MuhamedIseni_Week4_Presentation.pptx` |
+| Weekly progress form (Word) | EXISTS, AI-ASSISTED; "Feedback received" = TODO(Meti) | `docs/weekly/week4/MuhamedIseni_Week4_Report.docx` |
 | Screenshots | MISSING | TODO(Meti) |
 
 ## Week 5 — Experiment
