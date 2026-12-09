@@ -1,6 +1,12 @@
 # Project changelog
 
 ---
+### [2026-12-09] Submission bundle for Weeks 1–4
+**Changes:** Built `weekly report/week 1..4/` with every file the course asks for: reports as PDF (+ editable .docx), Week 1 canvas and workflow diagram, Week 2 schema/synthetic data/test log/source zip/repo link/ER diagram, Week 3 deck (12 slides, speaker notes), architecture + workflow diagrams, source zip, test log and a 91 s demo video, Week 4 report/deck/results/test log. Screenshots and the video show real command output; Week 2 and 3 output was captured from their own commits (f8274ba, cc270f9) in temporary worktrees, Week 4 from a worktree of HEAD (so `results/model_log.jsonl` was not touched).
+**Files:** .gitignore, docs/ai_use_log.md, ProjectChangelog.md (the bundle itself is git-ignored)
+**Decisions:** Each week's files reflect that week's state (e.g. Week 2 = 77 tests / 39 cases, Week 3 = 93 / 55). Week 4 report keeps Meti's own shortened AI-assistance wording from the .odt. Bundle not versioned (generated, duplicates repo content).
+**TODOs:** Meti: fill "Feedback received" (and Week 1 question 8) in the editable .docx files and re-export; the video is silent; record a voice-over if the course expects narration.
+---
 ### [2026-12-03] Week 4 weekly progress form
 **Changes:** Built Meti's Week 4 Weekly Progress Form (.docx) in the course form layout: all form fields, metrics + justification, run-2 results, error analysis, edge cases, limitations, oversight, privacy/ethics, 4 result charts, checkpoint rubric. Every number comes from `results/` and REPORT_NOTES.md.
 **Files:** docs/weekly/week4/MuhamedIseni_Week4_Report.docx, docs/STATUS.md, docs/ai_use_log.md, .gitignore

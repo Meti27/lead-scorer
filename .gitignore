@@ -9,3 +9,5 @@ data/*.db
 # Office lock files and reference copies of other students' forms in docs/ (not ours to publish)
 .~lock.*#
 docs/*_Week*_Report.docx
+# Submission bundle built locally from the repo (PDFs, video, zips); not versioned
+weekly report/
