@@ -7,7 +7,7 @@ unknown photo band,2,False,"Could not score lead 'single'. Please fix: |   - pho
 rating with 0 reviews,2,False,Could not score lead 'single'. Please fix: |   - rating given but review_count is 0 (a listing without reviews has no rating)
 pagespeed out of range,2,False,Could not score lead 'single'. Please fix: |   - pagespeed_mobile must be 0-100 or empty
 missing required option,2,False,usage: cli.py score [-h] --category CATEGORY --city CITY --reviews REVIEWS |                     [--rating RATING] --photos PHOTOS --hours HOURS |              
-file does not exist,1,False,File not found: /tmp/tmpuja4f8m2/nothere.csv
-empty file,1,False,/tmp/tmpuja4f8m2/empty.csv has no data rows.
-not a text file,1,False,Could not read /tmp/tmpuja4f8m2/binary.csv as CSV: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
-CSV missing required columns,1,False,"/tmp/tmpuja4f8m2/columns.csv is missing required column(s): category, rating, review_count, photo_count_band, has_hours, has_website, social_only, is_chain. Use"
+file does not exist,1,False,File not found: <tmp>/nothere.csv
+empty file,1,False,<tmp>/empty.csv has no data rows.
+not a text file,1,False,Could not read <tmp>/binary.csv as CSV: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+CSV missing required columns,1,False,"<tmp>/columns.csv is missing required column(s): category, rating, review_count, photo_count_band, has_hours, has_website, social_only, is_chain. Use the pilot "

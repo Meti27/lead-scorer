@@ -1,0 +1,261 @@
+Clean retest of lead-scorer @ e1dce6a (2026-12-15 20:21:52 -0100)
+Date: 2026-12-15T20:22:05-01:00   Python: Python 3.14.5   OS: Linux 7.0.10-arch1-1
+
+$ python3 -m venv .venv
+[exit 0, 3648 ms] OK
+
+$ .venv/bin/pip install -q -r requirements.txt
+
+[notice] A new release of pip is available: 26.1.1 -> 26.3.1
+[notice] To update, run: /tmp/tmp.M4Utdq3vZA/lead-scorer/.venv/bin/python3 -m pip install --upgrade pip
+[exit 0, 21503 ms] OK
+
+$ .venv/bin/python src/cli.py score --category cafe --city Tetovo --rating 4.7 --reviews 38 --months 1 --photos 11-50 --hours yes --website none
+Lead single: HIGH priority (opportunity 91/100)
+  business strength 88/100, digital need 95/100  [baseline-v1]
+  Why:
+    - strong rating (4.7)
+    - decent review count (38)
+    - strong category fit for website services
+    - privacy-safe data completeness (20/20)
+    - no owned website found
+  Next step: Check the listing and website yourself before contacting this business. The score is a suggestion, not a decision.
+  (0.077 ms)
+[exit 0, 52 ms] OK
+
+$ .venv/bin/python src/cli.py score --category cafe --city Tetovo --rating 4.7 --reviews 38 --months 1 --photos 11-50 --hours yes --website none --model logreg
+Lead single: HIGH priority (opportunity 91/100)
+  business strength 88/100, digital need 95/100  [baseline-v1]
+  Why:
+    - strong rating (4.7)
+    - decent review count (38)
+    - strong category fit for website services
+    - privacy-safe data completeness (20/20)
+    - no owned website found
+  ML model (logreg): GOOD LEAD, P(good lead) = 0.88
+    - has a website: no -> raises the score
+    - site without menu/booking: no -> lowers the score
+    - a review in the last 3 months: yes -> raises the score
+  Next step: Check the listing and website yourself before contacting this business. The score is a suggestion, not a decision.
+  (2.635 ms)
+[exit 0, 1024 ms] OK
+
+$ .venv/bin/python src/cli.py demo
+Scored 5/6 leads (83%), rejected 1.
+  high 3, medium 0, low 2
+  median 0.037 ms per lead, max 0.076 ms
+  rejected D006: rating out of range (1.0-5.0)
+  -> results/cli_demo.csv
+[exit 0, 48 ms] OK
+
+$ .venv/bin/python src/cli.py score --category cafe --city Tetovo --rating 9 --reviews 3 --photos 0 --hours yes --website none
+Could not score lead 'single'. Please fix:
+  - rating out of range (1.0-5.0)
+[exit 2, 48 ms] OK
+
+$ .venv/bin/python src/cli.py batch data/raw/pilot.csv
+Scored 70/70 leads (100%), rejected 0.
+  high 36, medium 11, low 23
+  median 0.025 ms per lead, max 0.087 ms
+  -> results/cli_pilot.csv
+[exit 0, 51 ms] OK
+
+$ .venv/bin/python scripts/generate_synthetic.py
+Wrote 41 rows (40 unique + 1 duplicate), seed=42 -> /tmp/tmp.M4Utdq3vZA/lead-scorer/data/synthetic/synthetic_leads.csv
+[exit 0, 42 ms] OK
+
+$ git diff --exit-code data/synthetic/synthetic_leads.csv
+[exit 0, 16 ms] OK
+
+$ .venv/bin/python scripts/run_baseline.py data/synthetic/synthetic_leads.csv --name synthetic --expected data/synthetic/manual_cases_expected.csv
+Input rows: 41 | scored: 40 | rejected rows: 1
+  rejected S010: duplicate id (an earlier row with this id was kept)
+id     category     strength  need  opp  priority
+S006   car_service       100    95   98  high
+S029   cafe               93    95   94  high
+S001   restaurant        100    85   93  high
+S033   car_service       100    85   93  high
+S018   trades             88    95   91  high
+S024   barber             88    95   91  high
+S008   bakery             82    95   88  high
+S040   salon              82    95   88  high
+S011   clinic             81    95   87  high
+S027   hotel              81    95   87  high
+S038   hotel              88    85   87  high
+S016   clinic             78    95   86  high
+S034   trades             83    85   84  high
+S021   dentist            74    95   83  high
+S025   restaurant         82    85   83  high
+S037   bakery             74    95   83  high
+S010   clinic             72    95   82  high
+S031   restaurant         64    95   78  medium
+S036   gym                64    95   78  medium
+S039   gym                72    85   78  medium
+S015   clinic             81    65   74  medium
+S019   bakery             64    85   73  medium
+S004   gym                50    95   70  medium
+S003   shop               64    75   69  medium
+S009   clinic             81    50   67  medium
+S022   salon              81    45   65  medium
+S028   bakery             89    35   65  medium
+S002   dentist            95    25   64  low
+S007   bar                88    35   64  low
+S035   barber             64    65   64  low
+S012   bakery             81    40   63  low
+S017   trades             74    50   63  low
+S026   car_service        93    25   62  low
+S032   clinic             93    25   62  low
+S005   barber             91    25   61  low
+S023   bakery             74    45   61  low
+S014   bar                89    25   60  low
+S030   bakery             78    35   59  low
+S020   clinic             64    40   53  low
+S013   shop               64    25   46  low
+
+Manual calculation check: 6/6 PASS -> results/manual_calc_check.csv
+[exit 0, 45 ms] OK
+
+$ .venv/bin/python scripts/run_baseline.py data/raw/pilot.csv --name pilot
+Input rows: 70 | scored: 70 | rejected rows: 0
+id     category     strength  need  opp  priority
+B056   restaurant        100    95   98  high
+B025   restaurant         95    95   95  high
+B064   cafe               95    95   95  high
+B024   dentist            93    95   94  high
+B032   car_service        93    95   94  high
+B037   salon              93    95   94  high
+B040   salon              93    95   94  high
+B045   gym                93    95   94  high
+B050   bakery             93    95   94  high
+B057   barber             93    95   94  high
+B058   barber             93    95   94  high
+B062   car_service        93    95   94  high
+B067   gym                93    95   94  high
+B068   salon              93    95   94  high
+B054   restaurant        100    85   93  high
+B055   restaurant        100    85   93  high
+B048   cafe               89    95   92  high
+B060   car_service        89    95   92  high
+B027   restaurant         88    95   91  high
+B030   car_service        88    95   91  high
+B049   bakery             88    95   91  high
+B061   car_service        88    95   91  high
+B026   restaurant         95    85   90  high
+B063   cafe               95    85   90  high
+B038   salon              93    85   89  high
+B051   dentist            93    85   89  high
+B066   gym                93    85   89  high
+B021   dentist            83    95   88  high
+B031   car_service        83    95   88  high
+B039   salon              82    95   88  high
+B046   gym                83    95   88  high
+B047   gym                83    95   88  high
+B059   barber             83    95   88  high
+B070   salon              82    95   88  high
+B052   dentist            78    95   86  high
+B041   other              73    95   83  high
+B053   dentist            64    95   78  medium
+B076   dentist           100    50   78  medium
+B044   other              63    95   77  medium
+B042   other              58    95   75  medium
+B043   other              58    95   75  medium
+B069   salon              93    50   74  medium
+B022   dentist           100    40   73  medium
+B029   car_service       100    35   71  medium
+B071   dentist            82    50   68  medium
+B081   dentist           100    25   66  medium
+B083   dentist            88    40   66  medium
+B028   restaurant         95    25   64  low
+B036   hotel              95    25   64  low
+B082   car_service        95    25   64  low
+B023   dentist            93    25   62  low
+B078   dentist            83    35   61  low
+B035   hotel              89    25   60  low
+B065   gym                88    25   60  low
+B090   dentist            88    25   60  low
+B034   hotel              86    25   59  low
+B072   other              63    50   57  low
+B073   dentist            83    25   57  low
+B033   hotel              80    25   55  low
+B074   other              68    35   53  low
+B085   other              75    25   52  low
+B075   other              44    60   51  low
+B079   other              63    35   50  low
+B087   other              63    35   50  low
+B084   other              68    25   49  low
+B086   other              63    25   46  low
+B088   other              63    25   46  low
+B077   other              58    25   43  low
+B089   other              58    25   43  low
+B080   other              52    25   40  low
+[exit 0, 44 ms] OK
+
+$ .venv/bin/python scripts/build_db.py
+pilot: 70/70 rows inserted; rejected: none
+synthetic: 40/41 rows inserted; rejected: S010
+-> data/leads.db
+[exit 0, 32 ms] OK
+
+$ .venv/bin/python src/check_data.py data/raw/pilot.csv
+Rows: 70
+Labels: {'1': 40, '0': 23, 'unsure': 7}
+Cities: {'Tetovo': 12, 'Gostivar': 12, 'Skopje': 12, 'Ohrid': 8, 'Kumanovo': 8, 'Bitola': 7, 'Struga': 6, 'Shtip': 2, 'Kavadarci': 1, 'Prilep': 1, 'Strumica': 1}
+Categories: {'dentist': 14, 'restaurant': 7, 'car_service': 8, 'hotel': 4, 'salon': 7, 'other': 16, 'gym': 6, 'cafe': 3, 'bakery': 2, 'barber': 3}
+
+All checks passed.
+[exit 0, 38 ms] OK
+
+$ .venv/bin/python src/check_data.py data/synthetic/synthetic_leads.csv --unlabelled
+Rows: 41
+Labels: {'': 41}
+Cities: {'Tetovo': 9, 'Skopje': 6, 'Kumanovo': 3, 'Struga': 8, 'Ohrid': 4, 'Bitola': 6, 'Gostivar': 5}
+Categories: {'restaurant': 3, 'dentist': 2, 'shop': 2, 'gym': 3, 'barber': 3, 'car_service': 3, 'bar': 2, 'bakery': 7, 'clinic': 8, 'trades': 3, 'salon': 2, 'hotel': 2, 'cafe': 1}
+
+2 problem(s):
+ - line 11 (S010): duplicate id
+ - line 42 (S010): duplicate id
+[exit 1, 38 ms] OK
+
+$ .venv/bin/python scripts/evaluate.py
+Cross-validated on 50 training leads (31 good, 19 not); test set not opened.
+model             bal.acc      precision         recall             F1        ROC-AUC    P@5
+dummy         0.50 ± 0.00    0.62 ± 0.00    1.00 ± 0.00    0.77 ± 0.00    0.50 ± 0.00   0.62
+baseline      0.75 ± 0.00    0.85 ± 0.00    0.71 ± 0.00    0.77 ± 0.00    0.77 ± 0.00   0.80
+logreg        0.87 ± 0.02    0.93 ± 0.03    0.85 ± 0.01    0.89 ± 0.01    0.93 ± 0.01   1.00
+tree          0.81 ± 0.06    0.88 ± 0.06    0.80 ± 0.04    0.84 ± 0.05    0.79 ± 0.06   0.82
+Pipeline + model: median 0.553 ms per lead; pilot scored 70/70
+-> results/metrics_cv.*, oof_predictions.csv, error_cases_cv.csv, fig_*.png
+[exit 0, 19098 ms] OK
+
+$ git diff --exit-code results/metrics_cv.csv
+[exit 0, 4 ms] OK
+
+$ .venv/bin/python scripts/experiment.py
+Refused: the frozen test set was already opened (results/experiment/RUN_ONCE.json). It is opened once (D017, D021); use the saved results.
+[exit 1, 1410 ms] OK
+
+$ .venv/bin/python scripts/experiment.py --redraw
+charts redrawn from results/experiment/ (test set not re-opened)
+[exit 0, 2003 ms] OK
+
+$ .venv/bin/python scripts/final_kpis.py
+     KPI                                                               CV (W4)     test (W5)  result
+T1   Logistic regression balanced accuracy ≥ 0.70                         0.87          1.00  CV yes, test yes
+T2   LR balanced accuracy higher than the rule baseline           0.87 vs 0.75  1.00 vs 0.89  CV yes, test yes
+T3   LR ROC-AUC ≥ 0.75 and higher than the baseline's             0.93 vs 0.77  1.00 vs 0.94  CV yes, test yes
+T4   LR precision@5 ≥ 0.80                                                1.00          1.00  CV yes, test yes
+T5   LR precision higher than the Dummy's                         0.93 vs 0.62  1.00 vs 0.69  CV yes, test yes
+K1   LR F1 higher than the baseline's (Week 1 canvas KPI)         0.89 vs 0.77  1.00 vs 0.88  CV yes, test yes
+T6   Median response time < 100 ms per lead, including the model                0.57 ms (worst median of 3 runs)  yes
+T7a  100% of valid rows scored                                                       115/115  yes
+T7b  0 crashes on invalid input                                                 0 crashes in 12 invalid inputs  yes
+-> results/final/kpi_results.csv, invalid_input_probe.csv
+[exit 0, 620 ms] OK
+
+$ .venv/bin/pytest -q
+........................................................................ [ 59%]
+.................................................                        [100%]
+121 passed in 34.81s
+[exit 0, 35423 ms] OK
+
+Steps with an unexpected exit code: 0

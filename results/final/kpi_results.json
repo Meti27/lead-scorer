@@ -135,25 +135,25 @@
       "input": "file does not exist",
       "exit_code": 1,
       "crashed": false,
-      "message": "File not found: /tmp/tmpuja4f8m2/nothere.csv"
+      "message": "File not found: <tmp>/nothere.csv"
     },
     {
       "input": "empty file",
       "exit_code": 1,
       "crashed": false,
-      "message": "/tmp/tmpuja4f8m2/empty.csv has no data rows."
+      "message": "<tmp>/empty.csv has no data rows."
     },
     {
       "input": "not a text file",
       "exit_code": 1,
       "crashed": false,
-      "message": "Could not read /tmp/tmpuja4f8m2/binary.csv as CSV: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+      "message": "Could not read <tmp>/binary.csv as CSV: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
     },
     {
       "input": "CSV missing required columns",
       "exit_code": 1,
       "crashed": false,
-      "message": "/tmp/tmpuja4f8m2/columns.csv is missing required column(s): category, rating, review_count, photo_count_band, has_hours, has_website, social_only, is_chain. Use"
+      "message": "<tmp>/columns.csv is missing required column(s): category, rating, review_count, photo_count_band, has_hours, has_website, social_only, is_chain. Use the pilot "
     }
   ],
   "verdict_week5": {

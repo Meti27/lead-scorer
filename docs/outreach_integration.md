@@ -57,10 +57,12 @@ What works now:
 - Ranking output
 - Automated tests
 
+What is now done (December 2026):
+
+- Human labels for 70 real businesses (B021–B090)
+- Logistic regression and a decision tree, evaluated against the rule baseline (cross-validation in Week 4, the frozen test set once in Week 5: logistic regression 13/13, rules 11/13, "promising but not proven")
+
 What is not complete:
 
-- Human labels for the 20-row pilot
-- A sufficiently large training dataset
-- Logistic-regression training and evaluation
-- Decision-tree comparison
-- Integration of a trained model into the live outreach pipeline
+- A larger training dataset and a second, unseen test set
+- Integration of the trained model into the live outreach pipeline (the CLI can already output its probability: `--model logreg`)

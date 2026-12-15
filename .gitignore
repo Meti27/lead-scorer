@@ -9,4 +9,12 @@ data/*.db
 # Office lock files and reference copies of other students' forms in docs/ (not ours to publish)
 .~lock.*#
 docs/*_Week*_Report.docx
-# Submission bundle built locally from the repo (PDFs, video, zips); not versioned
+# Submission files built locally into docs/weekly/weekN/ (PDFs, slides, zips, video, screenshots):
+# kept on Meti's computer only, never pushed. Markdown notes in docs/weekly/ are still versioned,
+# and files already tracked (the Week 4 report and slides) stay tracked.
+docs/weekly/**
+!docs/weekly/**/
+!docs/weekly/**/*.md
+docs/weekly/*/README.md
+# Meti's own screenshots
+data/screenshots/

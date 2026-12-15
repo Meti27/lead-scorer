@@ -60,7 +60,8 @@ def crash_probe() -> list[dict]:
             p = subprocess.run([sys.executable, str(ROOT / "src/cli.py"), *args], capture_output=True,
                                text=True, cwd=ROOT)
             crashed = "Traceback" in p.stdout + p.stderr or p.returncode not in (1, 2)
-            message = (p.stderr or p.stdout).strip().splitlines()
+            # the temporary folder name changes every run; hide it so the saved file only changes when results do
+            message = (p.stderr or p.stdout).replace(tmp, "<tmp>").strip().splitlines()
             rows.append({"input": what, "exit_code": p.returncode, "crashed": crashed,
                          "message": " | ".join(message[:3])[:160]})
     return rows
