@@ -5,7 +5,7 @@ They only read results that scripts in `scripts/` already produced; they never c
 
 ```bash
 pip install python-docx python-pptx pillow openpyxl   # not in requirements.txt (submission only)
-python tools/submission/week5.py "weekly report/week 5"
+python tools/submission/week5.py   # writes into docs/weekly/week5/
 ```
 - `form.py`: the Weekly Progress Form layout (taken from my Week 4 report; its content is removed first)
 - `deck.py`: slide helpers in the Week 3–5 style

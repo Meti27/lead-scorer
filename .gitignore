@@ -10,4 +10,3 @@ data/*.db
 .~lock.*#
 docs/*_Week*_Report.docx
 # Submission bundle built locally from the repo (PDFs, video, zips); not versioned
-weekly report/

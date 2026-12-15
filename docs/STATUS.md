@@ -82,7 +82,7 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 | Raw results, comparison, error cases, verdict, model log | COMPLETED | `results/experiment/*`, `results/model_log.jsonl` |
 | Result | LR 13/13, baseline 11/13; verdict "promising but not proven" (difference CI 0.00–0.25) | `docs/weekly/week5/REPORT_NOTES.md` |
 | Test log | EXISTS & WORKS (73/73 PASS, 114 tests) | `docs/TEST_LOG.csv/.xlsx` |
-| Presentation + experimental report | EXISTS, AI-ASSISTED; "Feedback received" = TODO(Meti) | `weekly report/week 5/` (local, git-ignored), built by `tools/submission/week5.py` |
+| Presentation + experimental report | EXISTS, AI-ASSISTED; "Feedback received" = TODO(Meti) | `docs/weekly/week5/1_Presentation/`, `2_Experimental_Report/` (built by `tools/submission/week5.py`) |
 
 ## Week 6 / Final
 | Deliverable | State | Path |

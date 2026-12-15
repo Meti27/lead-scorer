@@ -1,7 +1,7 @@
 """Week 5 submission files: screenshots, experimental report (.docx), presentation (.pptx).
 Every number is read from results/experiment/ (the one run on the frozen test set).
 
-    python tools/submission/week5.py "weekly report/week 5"
+    python tools/submission/week5.py   # writes into docs/weekly/week5/{1_Presentation,2_Experimental_Report,extra/screenshots}
 """
 import csv
 import json
@@ -17,8 +17,8 @@ from form import Form, when  # noqa: E402
 
 ROOT = HERE.parents[1]
 EXP = ROOT / "results/experiment"
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "weekly report/week 5"
-SHOTS = OUT / "screenshots"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs/weekly/week5"
+SHOTS = OUT / "extra" / "screenshots"
 REP = json.loads((EXP / "comparison.json").read_text())
 M = REP["models"]
 D = REP["difference_logreg_minus_baseline"]
@@ -206,7 +206,7 @@ def report():
     f.figure(SHOTS / "02_second_run_refused.png", "a second run is refused", 6.2)
     if (SHOTS / "03_automated_tests.png").exists():
         f.figure(SHOTS / "03_automated_tests.png", "114 automated tests pass", 6.0)
-    f.save(OUT / "MuhamedIseni_Week5_Experimental_Report.docx")
+    f.save(OUT / "2_Experimental_Report" / "MuhamedIseni_Week5_Experimental_Report.docx")
 
 
 # ------------------------------------------------------------------ presentation
@@ -356,7 +356,7 @@ def presentation():
     t(sl, 8.55, 2.35, 3.9, 2.3, "Claude Code wrote experiment.py and its tests, ran the experiment once, and drafted "
                                 "the report and these slides. The labels and data are mine. Logged in "
                                 "docs/ai_use_log.md.", size=14, color=MUTED, spacing=1.25)
-    dk.save(OUT / "MuhamedIseni_Week5_Presentation.pptx", "Week 5: Controlled Experiment")
+    dk.save(OUT / "1_Presentation" / "MuhamedIseni_Week5_Presentation.pptx", "Week 5: Controlled Experiment")
     return dk.n
 
 
