@@ -1,0 +1,10 @@
+id,kpi,cv_week4,test_week5,measured,met,source
+T1,Logistic regression balanced accuracy ≥ 0.70,0.87,1.00,,"CV yes, test yes",results/metrics_cv.json; results/experiment/comparison.json
+T2,LR balanced accuracy higher than the rule baseline,0.87 vs 0.75,1.00 vs 0.89,,"CV yes, test yes",results/metrics_cv.json; results/experiment/comparison.json
+T3,LR ROC-AUC ≥ 0.75 and higher than the baseline's,0.93 vs 0.77,1.00 vs 0.94,,"CV yes, test yes",results/metrics_cv.json; results/experiment/comparison.json
+T4,LR precision@5 ≥ 0.80,1.00,1.00,,"CV yes, test yes",results/metrics_cv.json; results/experiment/comparison.json
+T5,LR precision higher than the Dummy's,0.93 vs 0.62,1.00 vs 0.69,,"CV yes, test yes",results/metrics_cv.json; results/experiment/comparison.json
+K1,LR F1 higher than the baseline's (Week 1 canvas KPI),0.89 vs 0.77,1.00 vs 0.88,,"CV yes, test yes",results/metrics_cv.json; results/experiment/comparison.json
+T6,"Median response time < 100 ms per lead, including the model",,,0.54 ms (worst median of 3 runs),yes,results/operational.json
+T7a,100% of valid rows scored,,,115/115,yes,"results/operational.json (pilot 70, synthetic 40 valid, demo 5 valid)"
+T7b,0 crashes on invalid input,,,0 crashes in 12 invalid inputs,yes,results/final/invalid_input_probe.csv

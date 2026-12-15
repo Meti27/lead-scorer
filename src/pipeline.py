@@ -96,6 +96,12 @@ def score_lead(raw: dict, model=None, model_name: str = "model") -> dict:
         if hasattr(model, "named_steps"):  # logistic regression pipeline: explainable
             from model import explain
             result["model"]["why"] = explain(model, row)
+        if not row["months_since_last_review"]:
+            # Every training business had a review date, so the model has never seen
+            # "unknown"; features.py turns it into "no recent review", which can flip the verdict.
+            result["warnings"].append(
+                "ML model: review recency unknown is counted as 'no recent review'; "
+                "add the months since the last review (--months) for a fair verdict")
     result["elapsed_ms"] = _ms(started)
     return result
 

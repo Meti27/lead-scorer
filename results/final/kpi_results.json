@@ -1,0 +1,168 @@
+{
+  "kpis": [
+    {
+      "id": "T1",
+      "kpi": "Logistic regression balanced accuracy ≥ 0.70",
+      "cv_week4": "0.87",
+      "test_week5": "1.00",
+      "source": "results/metrics_cv.json; results/experiment/comparison.json",
+      "measured": "",
+      "met": "CV yes, test yes"
+    },
+    {
+      "id": "T2",
+      "kpi": "LR balanced accuracy higher than the rule baseline",
+      "cv_week4": "0.87 vs 0.75",
+      "test_week5": "1.00 vs 0.89",
+      "source": "results/metrics_cv.json; results/experiment/comparison.json",
+      "measured": "",
+      "met": "CV yes, test yes"
+    },
+    {
+      "id": "T3",
+      "kpi": "LR ROC-AUC ≥ 0.75 and higher than the baseline's",
+      "cv_week4": "0.93 vs 0.77",
+      "test_week5": "1.00 vs 0.94",
+      "source": "results/metrics_cv.json; results/experiment/comparison.json",
+      "measured": "",
+      "met": "CV yes, test yes"
+    },
+    {
+      "id": "T4",
+      "kpi": "LR precision@5 ≥ 0.80",
+      "cv_week4": "1.00",
+      "test_week5": "1.00",
+      "source": "results/metrics_cv.json; results/experiment/comparison.json",
+      "measured": "",
+      "met": "CV yes, test yes"
+    },
+    {
+      "id": "T5",
+      "kpi": "LR precision higher than the Dummy's",
+      "cv_week4": "0.93 vs 0.62",
+      "test_week5": "1.00 vs 0.69",
+      "source": "results/metrics_cv.json; results/experiment/comparison.json",
+      "measured": "",
+      "met": "CV yes, test yes"
+    },
+    {
+      "id": "K1",
+      "kpi": "LR F1 higher than the baseline's (Week 1 canvas KPI)",
+      "cv_week4": "0.89 vs 0.77",
+      "test_week5": "1.00 vs 0.88",
+      "source": "results/metrics_cv.json; results/experiment/comparison.json",
+      "measured": "",
+      "met": "CV yes, test yes"
+    },
+    {
+      "id": "T6",
+      "kpi": "Median response time < 100 ms per lead, including the model",
+      "cv_week4": "",
+      "test_week5": "",
+      "measured": "0.54 ms (worst median of 3 runs)",
+      "met": "yes",
+      "source": "results/operational.json"
+    },
+    {
+      "id": "T7a",
+      "kpi": "100% of valid rows scored",
+      "cv_week4": "",
+      "test_week5": "",
+      "measured": "115/115",
+      "met": "yes",
+      "source": "results/operational.json (pilot 70, synthetic 40 valid, demo 5 valid)"
+    },
+    {
+      "id": "T7b",
+      "kpi": "0 crashes on invalid input",
+      "cv_week4": "",
+      "test_week5": "",
+      "measured": "0 crashes in 12 invalid inputs",
+      "met": "yes",
+      "source": "results/final/invalid_input_probe.csv"
+    }
+  ],
+  "invalid_input_probe": [
+    {
+      "input": "rating out of range",
+      "exit_code": 2,
+      "crashed": false,
+      "message": "Could not score lead 'single'. Please fix: |   - rating out of range (1.0-5.0)"
+    },
+    {
+      "input": "negative review count",
+      "exit_code": 2,
+      "crashed": false,
+      "message": "Could not score lead 'single'. Please fix: |   - review_count must be a whole number >= 0"
+    },
+    {
+      "input": "text instead of a number",
+      "exit_code": 2,
+      "crashed": false,
+      "message": "Could not score lead 'single'. Please fix: |   - review_count must be a whole number >= 0 |   - rating is missing or not a number (only allowed empty with 0 rev"
+    },
+    {
+      "input": "unknown category",
+      "exit_code": 2,
+      "crashed": false,
+      "message": "Could not score lead 'single'. Please fix: |   - unknown category 'spaceship'"
+    },
+    {
+      "input": "unknown photo band",
+      "exit_code": 2,
+      "crashed": false,
+      "message": "Could not score lead 'single'. Please fix: |   - photo_count_band must be one of ['0', '1-10', '11-50', '50+']"
+    },
+    {
+      "input": "rating with 0 reviews",
+      "exit_code": 2,
+      "crashed": false,
+      "message": "Could not score lead 'single'. Please fix: |   - rating given but review_count is 0 (a listing without reviews has no rating)"
+    },
+    {
+      "input": "pagespeed out of range",
+      "exit_code": 2,
+      "crashed": false,
+      "message": "Could not score lead 'single'. Please fix: |   - pagespeed_mobile must be 0-100 or empty"
+    },
+    {
+      "input": "missing required option",
+      "exit_code": 2,
+      "crashed": false,
+      "message": "usage: cli.py score [-h] --category CATEGORY --city CITY --reviews REVIEWS |                     [--rating RATING] --photos PHOTOS --hours HOURS |              "
+    },
+    {
+      "input": "file does not exist",
+      "exit_code": 1,
+      "crashed": false,
+      "message": "File not found: /tmp/tmpuja4f8m2/nothere.csv"
+    },
+    {
+      "input": "empty file",
+      "exit_code": 1,
+      "crashed": false,
+      "message": "/tmp/tmpuja4f8m2/empty.csv has no data rows."
+    },
+    {
+      "input": "not a text file",
+      "exit_code": 1,
+      "crashed": false,
+      "message": "Could not read /tmp/tmpuja4f8m2/binary.csv as CSV: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    },
+    {
+      "input": "CSV missing required columns",
+      "exit_code": 1,
+      "crashed": false,
+      "message": "/tmp/tmpuja4f8m2/columns.csv is missing required column(s): category, rating, review_count, photo_count_band, has_hours, has_website, social_only, is_chain. Use"
+    }
+  ],
+  "verdict_week5": {
+    "decision": "inconclusive",
+    "text": "Promising but not proven: the AI scores higher, but the 95% interval of the difference includes 0.",
+    "checks": {
+      "balanced_accuracy_higher": true,
+      "precision_at_5_not_lower": true,
+      "difference_ci_above_zero": false
+    }
+  }
+}

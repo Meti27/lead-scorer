@@ -1,0 +1,5 @@
+$ (IDs, first and last, and row counts of the committed results at commit 6920a66)
+B001
+B020
+rows: 20
+problem rows: 30

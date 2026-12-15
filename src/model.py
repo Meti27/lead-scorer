@@ -131,6 +131,8 @@ def _plain(name: str, value: float, row: dict) -> str:
         return f"star rating: {value:g}"
     if name == "photo_band":
         return f"number of photos: {row.get('photo_count_band', '?')}"
+    if name == "recent_review" and not str(row.get("months_since_last_review", "") or "").strip():
+        return f"{DESCRIBE[name]}: unknown (counted as no)"
     return f"{DESCRIBE[name]}: {'yes' if value else 'no'}"
 
 

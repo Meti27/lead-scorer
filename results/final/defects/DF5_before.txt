@@ -1,0 +1,13 @@
+$ python src/cli.py score --category cafe --city Tetovo --rating 4.5 --reviews 0 --photos 0 --hours no --website none
+Lead single: HIGH priority (opportunity 81/100)
+  business strength 70/100, digital need 95/100  [baseline-v1]
+  Why:
+    - strong rating (4.5)
+    - strong category fit for website services
+    - privacy-safe data completeness (20/20)
+    - no owned website found
+  Warning: no reviews: business strength is based on category only
+  Warning: review recency unknown
+  Next step: Check the listing and website yourself before contacting this business. The score is a suggestion, not a decision.
+  (0.164 ms)
+[exit 0]

@@ -1,0 +1,17 @@
+$ python src/cli.py score --category cafe --city Tetovo --rating 4.7 --reviews 38 --photos 11-50 --hours yes --website none --model logreg
+Lead single: HIGH priority (opportunity 91/100)
+  business strength 88/100, digital need 95/100  [baseline-v1]
+  Why:
+    - strong rating (4.7)
+    - decent review count (38)
+    - strong category fit for website services
+    - privacy-safe data completeness (20/20)
+    - no owned website found
+  ML model (logreg): NOT A LEAD, P(good lead) = 0.34
+    - a review in the last 3 months: no -> lowers the score
+    - has a website: no -> raises the score
+    - site without menu/booking: no -> lowers the score
+  Warning: review recency unknown
+  Next step: Check the listing and website yourself before contacting this business. The score is a suggestion, not a decision.
+  (5.165 ms)
+[exit 0]

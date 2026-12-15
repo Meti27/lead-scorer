@@ -1,0 +1,5 @@
+$ python scripts/run_baseline.py data/raw/pilot.csv --name pilot   (same summary of the regenerated files)
+B021
+B090
+rows: 70
+problem rows: 0

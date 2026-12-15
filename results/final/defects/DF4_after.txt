@@ -1,0 +1,3 @@
+$ python src/cli.py batch columns.csv --out o.csv
+columns.csv is missing required column(s): category, rating, review_count, photo_count_band, has_hours, has_website, social_only, is_chain. Use the pilot CSV format (see docs/data_schema.md).
+[exit 1]

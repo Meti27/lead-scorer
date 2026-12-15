@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pipeline import score_lead  # noqa: E402
+from validate import missing_columns  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO_FILE = ROOT / "data" / "demo" / "demo_leads.csv"
@@ -97,7 +98,9 @@ def run_batch(path: Path, out: Path, quiet: bool = False, model=None,
               model_name: str = "baseline") -> int:
     try:
         with path.open(newline="", encoding="utf-8-sig") as handle:
-            rows = list(csv.DictReader(handle))
+            reader = csv.DictReader(handle)
+            rows = list(reader)
+            missing = missing_columns(reader.fieldnames)
     except FileNotFoundError:
         print(f"File not found: {path}", file=sys.stderr)
         return 1
@@ -106,6 +109,10 @@ def run_batch(path: Path, out: Path, quiet: bool = False, model=None,
         return 1
     if not rows:
         print(f"{path} has no data rows.", file=sys.stderr)
+        return 1
+    if missing:
+        print(f"{path} is missing required column(s): {', '.join(missing)}. "
+              "Use the pilot CSV format (see docs/data_schema.md).", file=sys.stderr)
         return 1
 
     results, seen = [], set()

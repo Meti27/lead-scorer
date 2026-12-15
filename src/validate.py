@@ -22,6 +22,16 @@ BANDS = {"0", "1-10", "11-50", "50+"}
 BINARY = ["has_hours", "has_website", "social_only", "is_chain"]
 BINARY_OR_EMPTY = ["https", "mobile_friendly", "has_menu_or_booking"]
 LABELS = {"0", "1", "unsure"}
+# Columns a file must have before any row can be scored. The others may be absent: they count as
+# empty, and pipeline.py fills id-less single input, country and source with defaults.
+REQUIRED_COLUMNS = ["id", "category", "rating", "review_count", "photo_count_band",
+                    "has_hours", "has_website", "social_only", "is_chain"]
+
+
+def missing_columns(fieldnames) -> list[str]:
+    """Required columns that a CSV header lacks (empty list = header is fine)."""
+    present = {str(name).strip() for name in (fieldnames or [])}
+    return [c for c in REQUIRED_COLUMNS if c not in present]
 
 
 def _is_whole_number(value) -> bool:
@@ -64,7 +74,10 @@ def row_errors(row: dict, require_label: bool = True) -> list[str]:
         errors.append("review_count must be a whole number >= 0")
     # A listing with zero reviews has no star rating at all, so empty is valid there.
     no_reviews = reviews_ok and int(get("review_count")) == 0
-    if not (get("rating") == "" and no_reviews):
+    if no_reviews and get("rating"):
+        # Maps shows no star rating until there is a review, so this is a typing mistake.
+        errors.append("rating given but review_count is 0 (a listing without reviews has no rating)")
+    elif not (get("rating") == "" and no_reviews):
         try:
             if not 1.0 <= float(get("rating")) <= 5.0:
                 errors.append("rating out of range (1.0-5.0)")

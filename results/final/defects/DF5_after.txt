@@ -1,0 +1,4 @@
+$ python src/cli.py score --category cafe --city Tetovo --rating 4.5 --reviews 0 --photos 0 --hours no --website none
+Could not score lead 'single'. Please fix:
+  - rating given but review_count is 0 (a listing without reviews has no rating)
+[exit 2]

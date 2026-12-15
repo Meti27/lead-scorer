@@ -1,0 +1,7 @@
+$ python src/cli.py batch columns.csv --out o.csv
+Scored 0/1 leads (0%), rejected 1.
+  high 0, medium 0, low 0
+  median 0.098 ms per lead, max 0.098 ms
+  rejected X1: unknown category ''; photo_count_band must be one of ['0', '1-10', '11-50', '50+']; has_hours must be 0 or 1; has_website must be 0 or 1; social_only must be 0 or 1; is_chain must be 0 or 1; review_count must be a whole number >= 0; rating is missing or not a number (only allowed empty with 0 reviews)
+  -> o.csv
+[exit 0]
