@@ -82,12 +82,22 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 | Raw results, comparison, error cases, verdict, model log | COMPLETED | `results/experiment/*`, `results/model_log.jsonl` |
 | Result | LR 13/13, baseline 11/13; verdict "promising but not proven" (difference CI 0.00–0.25) | `docs/weekly/week5/REPORT_NOTES.md` |
 | Test log | EXISTS & WORKS (73/73 PASS, 114 tests) | `docs/TEST_LOG.csv/.xlsx` |
-| Presentation + experimental report | EXISTS, AI-ASSISTED; "Feedback received" = TODO(Meti) | `docs/weekly/week5/1_Presentation/`, `2_Experimental_Report/` (built by `tools/submission/week5.py`) |
+| Presentation + experimental report | EXISTS, AI-ASSISTED; "Feedback received" = TODO(Meti) | `docs/weekly/week5/` (built by `tools/submission/week5.py`) |
 
 ## Week 6 / Final
 | Deliverable | State | Path |
 |---|---|---|
-| Data card, decision log, AI use log | EXISTS & WORKS (need new entries) | `docs/data_card.md`, `docs/decision_log.md`, `docs/ai_use_log.md` |
-| Defense notes | MISSING | → `docs/DEFENSE_NOTES.md` |
-| Final report / presentation outline, demo script | MISSING | → `docs/final/` |
-| Clean-clone end-to-end check | NOT YET RUN | — |
+| Final prototype | TESTED (fresh GitHub clone, 20/20 README steps as expected) | `src/cli.py`, `results/final/clean_retest_e1dce6a.txt` |
+| Installation and execution instructions | TESTED (followed literally by `scripts/final_retest.sh`) | `README.md` |
+| Demonstration dataset | TESTED (5/6 scored, D006 rejected on purpose) | `data/demo/demo_leads.csv` |
+| Final testing | TESTED: 121 pytest tests, 80/80 logged cases PASS | `docs/TEST_LOG.csv/.xlsx` |
+| Final KPI results | TESTED: T1–T7 + K1 all met; 0 crashes in 12 invalid inputs | `scripts/final_kpis.py`, `results/final/kpi_results.csv` |
+| Defects, corrections, retest | COMPLETED: DF-01–DF-05 fixed, regression tests W6-F01–F05 | `docs/weekly/week6/DEFECTS.md`, `results/final/defects/` |
+| Limitations, ethics and privacy | COMPLETED | `README.md`, `docs/data_card.md` |
+| Defense notes | COMPLETED (AI-ASSISTED) | `docs/DEFENSE_NOTES.md` |
+| Demonstration script | COMPLETED | `docs/weekly/week6/DEMO_SCRIPT.md` |
+| Week 6 report + presentation | EXISTS, AI-ASSISTED; "Feedback received" = TODO(Meti) | `docs/weekly/week6/` (built by `tools/submission/week6.py`) |
+| Draft final report + presentation | AI-ASSISTED DRAFT — Meti to rewrite | `docs/weekly/week6/MuhamedIseni_Final_*_DRAFT.*`, `docs/final/REPORT_OUTLINE.md` |
+| Personal-contribution declaration, AI-log accepted/verified columns | TODO(Meti) | — |
+| Recorded final demo video | TODO(Meti) | script: `docs/weekly/week6/DEMO_SCRIPT.md` |
+| Live website fetching | NOT BUILT (out of scope) | — |

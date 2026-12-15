@@ -1,6 +1,12 @@
 # Project changelog
 
 ---
+### [2026-12-15] Week 6: final verification, defects fixed, final KPIs, submission drafts
+**Changes:** Clean-clone retest from GitHub found 5 defects: DF-01 unknown review date shown to the ML model as "no" (now "unknown (counted as no)" + warning; model unchanged); DF-02 scipy not pinned; DF-03 stale committed pilot baseline results; DF-04 CSV without required columns "scored" with exit 0 (now refused, exit 1); DF-05 rating with 0 reviews accepted (now rejected). Regression tests W6-F01–F07 (121 tests, 80/80 cases PASS). New `scripts/final_kpis.py` (KPI table from results + 12-input crash probe: 0 crashes) and `scripts/final_retest.sh` (fresh clone → every README command → log; 20/20 OK on e1dce6a). README rewritten for the final version. DEFENSE_NOTES, demo script, defect log, Week 6 report/slides and DRAFT final report/slides.
+**Files:** src/{validate,cli,pipeline,model}.py, requirements.txt, results/baseline_pilot.*, results/final/*, scripts/final_kpis.py, scripts/final_retest.sh, tests/test_week6_final.py, docs/{test_cases.csv,TEST_LOG.*,STATUS.md,DEFENSE_NOTES.md,decision_log.md,ai_use_log.md,data_card.md}, docs/final/REPORT_OUTLINE.md, docs/weekly/week6/*, tools/submission/week6.py, README.md
+**Decisions:** D022 — no model/feature changes after the Week 5 test; defects fixed in validation, messages and docs only.
+**TODOs:** Meti: rewrite the final report/slides in own words, personal-contribution declaration, feedback, AI-log accepted/verified columns, record the demo, rehearse DEFENSE_NOTES modifications without AI.
+---
 ### [2026-12-15] Week 5: controlled experiment on the frozen test set
 **Changes:** Committed the plan (question, hypothesis, decision rule) before opening the test set (4effac4); added `scripts/experiment.py` (checks hashes + committed plan, runs once, locks) and 7 tests (da040cd); ran it once: logistic regression 13/13, tree 13/13, baseline 11/13, dummy 9/13; LR − baseline balanced accuracy +0.11 (95% CI 0.00–0.25) → verdict "promising but not proven". Baseline misses = the 2 good leads with websites (B029, B069). Wrote Week 5 notes, experimental report, 10-slide deck and the `weekly report/week 5/` bundle. Report/slide/screenshot builders now live in `tools/submission/` (the scratch copies were wiped).
 **Files:** docs/weekly/week5/{HYPOTHESIS,REPORT_NOTES}.md, scripts/experiment.py, tests/test_week5_experiment.py, results/experiment/*, results/model_log.jsonl, docs/{decision_log,test_cases,TEST_LOG,STATUS,ai_use_log}.*, README.md, tools/submission/*
