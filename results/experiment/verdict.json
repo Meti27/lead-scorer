@@ -1,0 +1,9 @@
+{
+  "decision": "inconclusive",
+  "text": "Promising but not proven: the AI scores higher, but the 95% interval of the difference includes 0.",
+  "checks": {
+    "balanced_accuracy_higher": true,
+    "precision_at_5_not_lower": true,
+    "difference_ci_above_zero": false
+  }
+}

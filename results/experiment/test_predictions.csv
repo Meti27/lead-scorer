@@ -1,0 +1,14 @@
+id,city,category,has_website,is_chain,label,baseline_score,baseline_pred,logreg_prob,logreg_pred,tree_prob,tree_pred,dummy_pred
+B024,Tetovo,dentist,0,0,1,94,1,0.869,1,1.0,1,1
+B025,Gostivar,restaurant,0,0,1,95,1,0.892,1,1.0,1,1
+B029,Skopje,car_service,1,0,1,71,0,0.897,1,1.0,1,1
+B032,Skopje,car_service,0,0,1,94,1,0.886,1,1.0,1,1
+B033,Ohrid,hotel,1,1,0,55,0,0.002,0,0.042,0,1
+B034,Ohrid,hotel,1,1,0,59,0,0.003,0,0.042,0,1
+B036,Ohrid,hotel,1,0,0,64,0,0.225,0,0.042,0,1
+B040,Kumanovo,salon,0,0,1,94,1,0.874,1,1.0,1,1
+B044,Bitola,other,0,0,0,77,0,0.201,0,0.235,0,1
+B056,Struga,restaurant,0,0,1,98,1,0.856,1,1.0,1,1
+B057,Tetovo,barber,0,0,1,94,1,0.807,1,1.0,1,1
+B062,Kumanovo,car_service,0,0,1,94,1,0.885,1,1.0,1,1
+B069,Gostivar,salon,1,0,1,74,0,0.81,1,1.0,1,1

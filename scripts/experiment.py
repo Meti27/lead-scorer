@@ -2,7 +2,8 @@
 """Week 5 controlled experiment: every method, trained on the training set, scored ONCE
 on the frozen test set, with the same metrics and fixed thresholds.
 
-    python scripts/experiment.py
+    python scripts/experiment.py            # the one real run
+    python scripts/experiment.py --redraw   # redraw the charts from the saved results only
 
 The plan (question, hypothesis, decision rule) is in docs/weekly/week5/HYPOTHESIS.md and
 must be committed before this runs. Safety checks before the test set is read:
@@ -325,16 +326,21 @@ def fig_scores(table, path):
                    color=colour, edgecolor="white", linewidth=1.5, zorder=3, label=name,
                    marker="o" if label else "X")
         for t in pts:
-            ax.annotate(t["id"], (t["baseline_score"], t["logreg_prob"]), xytext=(5, 4),
-                        textcoords="offset points", fontsize=8, color=MUTED)
-    ax.text(M.BASELINE_THRESHOLD + 0.5, 0.02, "rules: good →", fontsize=8, color=COLOR["baseline"])
+            if t["baseline_score"] < 90:          # the cluster at the top right is labelled once below
+                ax.annotate(t["id"], (t["baseline_score"], t["logreg_prob"]), xytext=(5, 4),
+                            textcoords="offset points", fontsize=8, color=MUTED)
+    cluster = sorted(t["id"] for t in table if t["baseline_score"] >= 90)
+    if cluster:
+        ax.text(99, 0.72, f"{len(cluster)} businesses without a website:\n" + ", ".join(cluster[:4]) + ",\n"
+                + ", ".join(cluster[4:]), fontsize=7.5, color=MUTED, ha="right", va="top")
+    ax.text(M.BASELINE_THRESHOLD + 0.5, 0.3, "rules: good →", fontsize=8, color=COLOR["baseline"])
     ax.text(31, 0.52, "model: good ↑", fontsize=8, color=COLOR["logreg"])
     ax.set_xlim(30, 100)
     ax.set_ylim(-0.03, 1.05)
     ax.set_xlabel("rule baseline opportunity score")
     ax.set_ylabel("logistic regression P(good lead)")
     ax.set_title("Each test business: rules vs model", fontsize=10, color=INK, loc="left")
-    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.legend(frameon=False, fontsize=8, loc="upper left")
     ax.grid(color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     _style(ax)
@@ -345,7 +351,20 @@ def fig_scores(table, path):
 
 # ---------- main ----------
 
+def redraw() -> None:
+    """Redraw the charts from the SAVED results only (no training, the test file is not read)."""
+    report = json.loads((OUT / "comparison.json").read_text())
+    table = [{**r, "label": int(r["label"]), "baseline_score": int(r["baseline_score"]),
+              "logreg_prob": float(r["logreg_prob"])} for r in csv.DictReader((OUT / "test_predictions.csv").open())]
+    fig_comparison(report["models"], OUT / "fig_test_comparison.png", len(table))
+    fig_confusion(report["models"], OUT / "fig_test_confusion.png")
+    fig_scores(table, OUT / "fig_test_scores.png")
+    print("charts redrawn from results/experiment/ (test set not re-opened)")
+
+
 def main() -> None:
+    if "--redraw" in sys.argv:
+        return redraw()
     if LOCK.exists():
         raise SystemExit(f"Refused: the frozen test set was already opened ({LOCK.relative_to(ROOT)}). "
                          "It is opened once (D017, D021); use the saved results.")

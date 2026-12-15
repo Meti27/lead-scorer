@@ -1,0 +1,177 @@
+{
+  "config": {
+    "timestamp": "2026-12-15T20:30:26+00:00",
+    "stage": "week5-frozen-test-v1",
+    "plan": "docs/weekly/week5/HYPOTHESIS.md @ 4effac4 2026-12-15T19:27:52-01:00",
+    "data": {
+      "train_file": "data/train/train_v2.csv",
+      "train_sha256": "ce9fe34fca0a07f1cb60d407fe6cf715209a2da8bcabf20c218ba4f656dae162",
+      "train_rows": 50,
+      "test_file": "data/frozen_test/test_v1.csv",
+      "test_sha256": "15a4d93403b8357db828b512263e49ddbb0a9c76d9a092b204698faa99504459",
+      "test_rows": 13,
+      "test_label_1": 9,
+      "test_label_0": 4
+    },
+    "seed": 42,
+    "bootstrap_resamples": 2000,
+    "features": [
+      "rating",
+      "log_reviews",
+      "recent_review",
+      "photo_band",
+      "has_hours",
+      "is_chain",
+      "high_fit_category",
+      "has_website",
+      "social_only",
+      "site_no_https",
+      "site_not_mobile",
+      "site_slow",
+      "site_outdated",
+      "site_no_menu_or_booking",
+      "site_unaudited"
+    ],
+    "models": {
+      "dummy": "DummyClassifier(strategy='most_frequent')",
+      "baseline": "baseline-v1, good if opportunity >= 80",
+      "logreg": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=1000))])",
+      "tree": "DecisionTreeClassifier(class_weight='balanced', max_depth=3, random_state=42)"
+    },
+    "thresholds": {
+      "ml": 0.5,
+      "baseline": 80
+    }
+  },
+  "models": {
+    "dummy": {
+      "metrics": {
+        "accuracy": 0.692,
+        "balanced_accuracy": 0.5,
+        "precision": 0.692,
+        "recall": 1.0,
+        "f1": 0.818,
+        "roc_auc": 0.5,
+        "precision_at_5": 0.692,
+        "precision_at_10": 0.692
+      },
+      "confusion_matrix": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "balanced_accuracy_ci95": [
+        0.5,
+        0.5
+      ],
+      "correct": 9
+    },
+    "baseline": {
+      "metrics": {
+        "accuracy": 0.846,
+        "balanced_accuracy": 0.889,
+        "precision": 1.0,
+        "recall": 0.778,
+        "f1": 0.875,
+        "roc_auc": 0.944,
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.9
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "balanced_accuracy_ci95": [
+        0.75,
+        1.0
+      ],
+      "correct": 11
+    },
+    "logreg": {
+      "metrics": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.9
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "balanced_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "correct": 13
+    },
+    "tree": {
+      "metrics": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.9
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "balanced_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "correct": 13
+    }
+  },
+  "difference_logreg_minus_baseline": {
+    "point": 0.111,
+    "ci95": [
+      0.0,
+      0.25
+    ]
+  },
+  "mcnemar_logreg_vs_baseline": {
+    "a_right_b_wrong": 2,
+    "b_right_a_wrong": 0,
+    "p_value": 0.5
+  },
+  "verdict": {
+    "decision": "inconclusive",
+    "text": "Promising but not proven: the AI scores higher, but the 95% interval of the difference includes 0.",
+    "checks": {
+      "balanced_accuracy_higher": true,
+      "precision_at_5_not_lower": true,
+      "difference_ci_above_zero": false
+    }
+  }
+}

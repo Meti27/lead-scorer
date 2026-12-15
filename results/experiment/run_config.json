@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-12-15T20:30:26+00:00",
+  "stage": "week5-frozen-test-v1",
+  "plan": "docs/weekly/week5/HYPOTHESIS.md @ 4effac4 2026-12-15T19:27:52-01:00",
+  "data": {
+    "train_file": "data/train/train_v2.csv",
+    "train_sha256": "ce9fe34fca0a07f1cb60d407fe6cf715209a2da8bcabf20c218ba4f656dae162",
+    "train_rows": 50,
+    "test_file": "data/frozen_test/test_v1.csv",
+    "test_sha256": "15a4d93403b8357db828b512263e49ddbb0a9c76d9a092b204698faa99504459",
+    "test_rows": 13,
+    "test_label_1": 9,
+    "test_label_0": 4
+  },
+  "seed": 42,
+  "bootstrap_resamples": 2000,
+  "features": [
+    "rating",
+    "log_reviews",
+    "recent_review",
+    "photo_band",
+    "has_hours",
+    "is_chain",
+    "high_fit_category",
+    "has_website",
+    "social_only",
+    "site_no_https",
+    "site_not_mobile",
+    "site_slow",
+    "site_outdated",
+    "site_no_menu_or_booking",
+    "site_unaudited"
+  ],
+  "models": {
+    "dummy": "DummyClassifier(strategy='most_frequent')",
+    "baseline": "baseline-v1, good if opportunity >= 80",
+    "logreg": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=1000))])",
+    "tree": "DecisionTreeClassifier(class_weight='balanced', max_depth=3, random_state=42)"
+  },
+  "thresholds": {
+    "ml": 0.5,
+    "baseline": 80
+  }
+}
