@@ -52,7 +52,12 @@ python src/cli.py score ... --model logreg
 python scripts/extend_train.py --version v3   # add newly labelled rows to training (never to the test set)
 python scripts/evaluate.py   # cross-validation on the current training version only; writes results/metrics_cv.*, fig_*.png, models/
 ```
-The frozen test set (`data/frozen_test/`, tag `tests-frozen-v1`) is only used in Week 5.
+The frozen test set (`data/frozen_test/`, tag `tests-frozen-v1`) was opened once, in Week 5:
+```bash
+python scripts/experiment.py            # already run on 15.12.2026; now refuses (results/experiment/RUN_ONCE.json)
+python scripts/experiment.py --redraw   # redraw the Week 5 charts from the saved results
+```
+Plan and decision rule: [docs/weekly/week5/HYPOTHESIS.md](docs/weekly/week5/HYPOTHESIS.md); results: [docs/weekly/week5/REPORT_NOTES.md](docs/weekly/week5/REPORT_NOTES.md).
 Exit codes: 0 = scored, 1 = file problem, 2 = invalid input. How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Run it
@@ -112,6 +117,7 @@ For each business it opens the Maps link from `data/private/`, asks for any empt
 | Response time + success rate with the model | `scripts/evaluate.py` | `results/operational.json` |
 | Error cases | `scripts/evaluate.py` | `results/error_cases_cv.csv` |
 | Train/test split | `scripts/freeze_split.py` | `data/frozen_test/MANIFEST.json` |
+| Week 5 test-set comparison, raw results, error cases, verdict | `scripts/experiment.py` (run once) | `results/experiment/*`, `results/model_log.jsonl` |
 | Test pass/fail | `scripts/build_test_log.py` | `docs/TEST_LOG.csv`, `results/pytest_report.xml` |
 
 ## Repository layout

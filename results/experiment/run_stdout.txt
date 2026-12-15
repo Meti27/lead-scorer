@@ -1,0 +1,10 @@
+$ python scripts/experiment.py
+Frozen test set opened once: 13 businesses (9 good, 4 not); models trained on 50 training leads.
+model      Balanced acc.     Precision        Recall            F1      Accuracy       ROC-AUC           P@5  correct
+dummy               0.50          0.69          1.00          0.82          0.69          0.50          0.69     9/13
+baseline            0.89          1.00          0.78          0.88          0.85          0.94          1.00    11/13
+logreg              1.00          1.00          1.00          1.00          1.00          1.00          1.00    13/13
+tree                1.00          1.00          1.00          1.00          1.00          1.00          1.00    13/13
+LR - baseline balanced accuracy: +0.11 (95% CI +0.00 to +0.25); only LR right 2, only baseline right 0 (p = 0.5)
+Decision: Promising but not proven: the AI scores higher, but the 95% interval of the difference includes 0.
+-> results/experiment/ (test_predictions, comparison, error_cases_test, verdict, fig_test_*)

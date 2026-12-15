@@ -76,8 +76,13 @@ Submitted to the course so far: **Week 1 only**. The Week 2 milestone is overdue
 ## Week 5 — Experiment
 | Deliverable | State | Path |
 |---|---|---|
-| Frozen test set + tag | MISSING (blocked by labels) | → `data/frozen_test/`, tag `tests-frozen-v1` |
-| Experiment, comparison, model log | MISSING (blocked by labels) | → `scripts/experiment.py`, `results/model_log.jsonl` |
+| Plan: question, hypothesis, decision rule (before the run) | COMPLETED (commit 4effac4) | `docs/weekly/week5/HYPOTHESIS.md` |
+| Frozen test set + tag | EXISTS, opened once on 15.12.2026 | `data/frozen_test/test_v1.csv`, tag `tests-frozen-v1`, `results/experiment/RUN_ONCE.json` |
+| Experiment (runs once, hash + plan checks) | EXISTS & WORKS (W5-E01–E07) | `scripts/experiment.py` |
+| Raw results, comparison, error cases, verdict, model log | COMPLETED | `results/experiment/*`, `results/model_log.jsonl` |
+| Result | LR 13/13, baseline 11/13; verdict "promising but not proven" (difference CI 0.00–0.25) | `docs/weekly/week5/REPORT_NOTES.md` |
+| Test log | EXISTS & WORKS (73/73 PASS, 114 tests) | `docs/TEST_LOG.csv/.xlsx` |
+| Presentation + experimental report | EXISTS, AI-ASSISTED; "Feedback received" = TODO(Meti) | `weekly report/week 5/` (local, git-ignored), built by `tools/submission/week5.py` |
 
 ## Week 6 / Final
 | Deliverable | State | Path |

@@ -1,6 +1,12 @@
 # Project changelog
 
 ---
+### [2026-12-15] Week 5: controlled experiment on the frozen test set
+**Changes:** Committed the plan (question, hypothesis, decision rule) before opening the test set (4effac4); added `scripts/experiment.py` (checks hashes + committed plan, runs once, locks) and 7 tests (da040cd); ran it once: logistic regression 13/13, tree 13/13, baseline 11/13, dummy 9/13; LR − baseline balanced accuracy +0.11 (95% CI 0.00–0.25) → verdict "promising but not proven". Baseline misses = the 2 good leads with websites (B029, B069). Wrote Week 5 notes, experimental report, 10-slide deck and the `weekly report/week 5/` bundle. Report/slide/screenshot builders now live in `tools/submission/` (the scratch copies were wiped).
+**Files:** docs/weekly/week5/{HYPOTHESIS,REPORT_NOTES}.md, scripts/experiment.py, tests/test_week5_experiment.py, results/experiment/*, results/model_log.jsonl, docs/{decision_log,test_cases,TEST_LOG,STATUS,ai_use_log}.*, README.md, tools/submission/*
+**Decisions:** D021 — test the Week 4 models unchanged (no site_broken feature, no tuning); decision rule fixed before the run. `--redraw` only re-renders charts from saved results.
+**TODOs:** Meti: confirm the practical decision (use LR as main ranking, rule score alongside), fill "Feedback received", check the AI-assistance wording. Future: test set v2 with new businesses; site_broken feature.
+---
 ### [2026-12-09] Submission bundle for Weeks 1–4
 **Changes:** Built `weekly report/week 1..4/` with every file the course asks for: reports as PDF (+ editable .docx), Week 1 canvas and workflow diagram, Week 2 schema/synthetic data/test log/source zip/repo link/ER diagram, Week 3 deck (12 slides, speaker notes), architecture + workflow diagrams, source zip, test log and a 91 s demo video, Week 4 report/deck/results/test log. Screenshots and the video show real command output; Week 2 and 3 output was captured from their own commits (f8274ba, cc270f9) in temporary worktrees, Week 4 from a worktree of HEAD (so `results/model_log.jsonl` was not touched).
 **Files:** .gitignore, docs/ai_use_log.md, ProjectChangelog.md (the bundle itself is git-ignored)
