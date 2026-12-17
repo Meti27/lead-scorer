@@ -1,6 +1,13 @@
 # Project changelog
 
 ---
+### [2026-12-17] Lead Finder: local web page for finding leads
+**Changes:** New separate tool in `finder/`: choose country, city and niches; get businesses with good / bad / check verdicts (Week 5 model unchanged), reasons, and contacts in suggested order. Sources: Google Maps through Apify (spending cap) or OpenStreetMap (free, no verdict). City lookup through Nominatim; a busy Overpass server is retried.
+**Files:** finder/*, tests/test_finder.py, README.md, docs/decision_log.md, .gitignore
+**Decisions:** D023 (proposed). Contact order is a rule of thumb, not measured. Local only; results saved in data/private/searches/.
+**TODOs:** Google Maps source not yet run live (costs Apify credit). Record replies to measure which contact works. AI use log has no entry for this work yet (the file was missing from the working folder).
+
+---
 ### [2026-12-15] Week 6: final verification, defects fixed, final KPIs, submission drafts
 **Changes:** Clean-clone retest from GitHub found 5 defects: DF-01 unknown review date shown to the ML model as "no" (now "unknown (counted as no)" + warning; model unchanged); DF-02 scipy not pinned; DF-03 stale committed pilot baseline results; DF-04 CSV without required columns "scored" with exit 0 (now refused, exit 1); DF-05 rating with 0 reviews accepted (now rejected). Regression tests W6-F01–F07 (121 tests, 80/80 cases PASS). New `scripts/final_kpis.py` (KPI table from results + 12-input crash probe: 0 crashes) and `scripts/final_retest.sh` (fresh clone → every README command → log; 20/20 OK on e1dce6a). README rewritten for the final version. DEFENSE_NOTES, demo script, defect log, Week 6 report/slides and DRAFT final report/slides.
 **Files:** src/{validate,cli,pipeline,model}.py, requirements.txt, results/baseline_pilot.*, results/final/*, scripts/final_kpis.py, scripts/final_retest.sh, tests/test_week6_final.py, docs/{test_cases.csv,TEST_LOG.*,STATUS.md,DEFENSE_NOTES.md,decision_log.md,ai_use_log.md,data_card.md}, docs/final/REPORT_OUTLINE.md, docs/weekly/week6/*, tools/submission/week6.py, README.md

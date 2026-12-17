@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Finder</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7f8;--panel:#fff;--ink:#14232e;--muted:#566773;--line:#d9e0e4;--accent:#14577f;--on:#fff;
+--good:#146c43;--goodbg:#dff1e7;--bad:#a1352a;--badbg:#f8e4e1;--check:#7d5200;--checkbg:#fbecc9}
+@media(prefers-color-scheme:dark){:root{--bg:#10181e;--panel:#18232b;--ink:#e6edf1;--muted:#9cadb8;--line:#2c3b46;--accent:#7cc0ea;--on:#0c1a24;
+--good:#7fd6a6;--goodbg:#173527;--bad:#f0a095;--badbg:#3c2220;--check:#eec263;--checkbg:#3a2e13}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 72px}
+h1{font-size:26px;line-height:1.2;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+label,legend{font-size:14px;font-weight:600}
+input,select{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px}
+fieldset{border:0;padding:0;margin:20px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{font-weight:400;font-size:15px;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0;padding:0}
+.chips span{display:block;padding:7px 13px;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
+.chips input:checked+span{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible,.chips input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;min-height:44px}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600;padding-inline:24px}
+button:disabled{opacity:.55;cursor:default}
+.go{display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:14px;margin:0}
+.msg{border-radius:8px;padding:12px 16px;margin-top:16px;background:var(--checkbg);color:var(--check)}
+.msg.err{background:var(--badbg);color:var(--bad)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:32px 0 12px}
+h2{font-size:20px;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.lead{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 28px}
+.lead h3{font-size:18px;margin:8px 0 2px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:6px}
+.good{background:var(--goodbg);color:var(--good)}.bad{background:var(--badbg);color:var(--bad)}.check{background:var(--checkbg);color:var(--check)}
+.facts{color:var(--muted);font-size:15px;margin:0}
+a{color:var(--accent)}
+details{font-size:15px;margin-top:8px}summary{cursor:pointer;padding:4px 0}
+details ul{margin:6px 0 0;padding-left:20px}
+.best b{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.best a.big{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.best p{margin:4px 0 0;font-size:15px}
+.other{overflow-wrap:anywhere}
+@media(max-width:760px){.row{grid-template-columns:1fr 1fr}.lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<header><h1>Lead Finder</h1>
+<select id="saved" aria-label="Open a saved search" style="width:auto;max-width:100%;margin:0"><option value="">Saved searches</option></select></header>
+
+<form id="form">
+  <div class="row">
+    <label>Country<select id="country"></select></label>
+    <label>City<input id="city" list="cities" required maxlength="60" autocomplete="off"><datalist id="cities"></datalist></label>
+    <label>Source<select id="source"><option value="maps">Google Maps</option><option value="osm">OpenStreetMap (free)</option></select></label>
+    <label>Businesses per niche<input id="limit" type="number" min="1" max="50" value="20" required></label>
+  </div>
+  <fieldset><legend>Niches (up to 5)</legend><div class="chips" id="niches"></div></fieldset>
+  <div class="go"><button class="main" id="go">Find businesses</button>
+    <label id="capbox" style="display:flex;align-items:center;gap:8px">Spend at most $<input id="cap" type="number" min="0.1" max="5" step="0.1" value="0.5" style="width:84px;margin:0"></label>
+    <p class="hint" id="hint"></p></div>
+</form>
+<div id="status" role="status" aria-live="polite"></div>
+<section id="out" hidden>
+  <div class="head"><h2 id="title"></h2><button id="csv" type="button">Download CSV</button></div>
+  <div class="filters" id="filters"></div>
+  <div id="notes"></div><div id="list" style="margin-top:16px"></div>
+  <p class="hint">The verdict is a suggestion from a model trained on 50 businesses. The contact order is a rule of thumb, not measured. Check the rules on cold calls and emails in the country before you contact anyone.</p>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id), names={good:"Good lead",check:"Check yourself",bad:"Bad lead"};
+let opt,data,show="all";
+// All business text goes in through textContent, so nothing from a listing can run as code.
+function el(tag,props={},...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(props))k in n?n[k]=v:n.setAttribute(k,v);n.append(...kids.filter(k=>k!==null&&k!==""));return n}
+const link=(href,text,cls="")=>/^(https?:|tel:|mailto:)/i.test(href)?el("a",{href,textContent:text,className:cls,...(/^http/i.test(href)?{target:"_blank",rel:"noopener noreferrer"}:{})}):document.createTextNode(text);
+const say=(text,err)=>$("status").replaceChildren(...(text?[el("div",{className:"msg"+(err?" err":""),textContent:text})]:[]));
+async function api(path,body){let r;try{r=await fetch(path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{})}catch{throw Error("The app isn't running. Start it again in the terminal.")}
+  const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+function cities(){$("cities").replaceChildren(...opt.countries[$("country").value][1].map(c=>el("option",{value:c})))}
+function source(){const maps=$("source").value=="maps";$("capbox").hidden=!maps;$("capbox").style.display=maps?"flex":"none";
+  $("hint").textContent=!maps?"Free, but without ratings or reviews, so there is no good/bad verdict.":opt.maps_ready?"Paid from your Apify account.":"Not connected: restart the app with --env-file."}
+function saved(){$("saved").replaceChildren(el("option",{value:"",textContent:"Saved searches"}),...opt.saved.map(s=>el("option",{value:s.file,textContent:`${s.city}, ${s.niches.map(n=>opt.niches[n]).join(" + ")} (${s.count}), ${s.when.replace("T"," ")}`})))}
+function busy(on){$("go").disabled=on;$("go").textContent=on?"Searching…":"Find businesses"}
+
+function card(r){
+  const site={none:r.website?"Social media only":"No website",ok:"Has a website",broken:"Website doesn't load",unknown:"Website not checked"}[r.site_status];
+  const facts=[r.niche_label,r.city,r.rating?`${r.rating}★ (${r.review_count} reviews)`:r.review_count===0?"No reviews":"",r.source=="osm"&&!r.website?"No website listed":site].filter(Boolean).join(" · ");
+  const c=r.checks,checks=[c.https=="0"&&"No HTTPS",c.mobile_friendly=="0"&&"Not made for phones",c.has_menu_or_booking=="0"&&"No menu or booking found",c.footer_year&&`Footer year ${c.footer_year}`].filter(Boolean);
+  const left=el("div",{},el("span",{className:"tag "+r.verdict,textContent:names[r.verdict]}),el("h3",{textContent:r.name}),el("p",{className:"facts",textContent:facts}),
+    el("p",{className:"facts"},link(r.maps_url,"Open in Maps"),r.website?" · ":"",r.website?link(/^http/i.test(r.website)?r.website:"http://"+r.website,r.site_status=="none"?"Open social page":"Open website"):""),
+    el("details",{open:r.verdict=="check"},el("summary",{textContent:"Why"}),el("ul",{},...r.why.map(w=>el("li",{textContent:w})),...checks.map(w=>el("li",{textContent:w})),
+      ...(r.ai===null?[]:[el("li",{textContent:`AI score ${r.ai}/100, rule score ${r.rules}/100`})]))));
+  const right=el("div",{className:"best"}),[best,...rest]=r.contacts;
+  if(best)right.append(el("b",{textContent:"Best first contact: "+best.label}),link(best.link,best.value,"big"),el("p",{textContent:best.why}),
+    r.call_tip&&best.kind=="phone"?el("p",{textContent:r.call_tip}):"",
+    rest.length?el("details",{},el("summary",{textContent:`${rest.length} more`}),el("ul",{className:"other"},...rest.map(o=>el("li",{},o.label+": ",link(o.link,o.value),". "+o.why)))):"");
+  else if(r.verdict!="bad")right.append(el("p",{className:"facts",textContent:"No contact details found. Look on the Maps listing."}));
+  return el("article",{className:"lead"},left,right)}
+
+function render(){
+  const s=data.search,count=v=>data.results.filter(r=>v=="all"||r.verdict==v).length;
+  $("out").hidden=false;$("title").textContent=`${data.results.length} businesses in ${s.city}, ${s.country_name}`;
+  $("filters").replaceChildren(...[["all","All"],...Object.entries(names)].map(([k,t])=>{const b=el("button",{type:"button",textContent:`${t} (${count(k)})`,onclick(){show=k;render()}});b.setAttribute("aria-pressed",show==k);return b}));
+  const notes=[...data.notes];if(s.source=="maps"&&s.country!="MK")notes.push("The model learned only from businesses in North Macedonia. Treat verdicts for other countries as a first guess.");
+  $("notes").replaceChildren(...notes.map(t=>el("div",{className:"msg",textContent:t})));
+  const rows=data.results.filter(r=>show=="all"||r.verdict==show);
+  $("list").replaceChildren(...(rows.length?rows.map(card):[el("p",{className:"hint",textContent:data.results.length?"Nothing in this group.":"No businesses found. Try the city's local spelling or another niche."})]))}
+
+async function open(file){data=await api("/api/saved/"+file);show="all";render()}
+async function wait(){busy(true);try{for(;;){const s=await api("/api/status");if(!s.running){if(s.error)throw Error(s.error);
+    say("");if(s.file){await open(s.file);opt=await api("/api/options");saved()}return}
+    say(s.step+"…");await new Promise(r=>setTimeout(r,1500))}}catch(e){say(e.message,true)}finally{busy(false)}}
+
+$("form").onsubmit=async e=>{e.preventDefault();const niches=[...document.querySelectorAll("#niches input:checked")].map(i=>i.value);
+  if(!niches.length||niches.length>5)return say(niches.length?"Choose at most 5 niches.":"Choose at least one niche.",true);
+  $("out").hidden=true;busy(true);
+  try{await api("/api/search",{country:$("country").value,city:$("city").value,source:$("source").value,limit:$("limit").value,max_usd:$("cap").value,niches});await wait()}catch(e){say(e.message,true);busy(false)}};
+$("saved").onchange=e=>e.target.value&&open(e.target.value).then(()=>say("")).catch(x=>say(x.message,true));
+$("country").onchange=()=>{$("city").value="";cities()};$("source").onchange=source;
+$("csv").onclick=()=>{const cell=v=>{v=String(v??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'};  // ' stops spreadsheets running a cell as a formula
+  const rows=[["Verdict","Name","Niche","City","Rating","Reviews","Website","Best contact","Contact","Other contacts","Maps","Why"],...data.results.filter(r=>show=="all"||r.verdict==show).map(r=>[names[r.verdict],r.name,r.niche_label,r.city,r.rating,r.review_count,r.website,r.contacts[0]?.label,r.contacts[0]?.value,r.contacts.slice(1).map(c=>c.label+": "+c.value).join("; "),r.maps_url,r.why.join("; ")])];
+  const a=el("a",{href:URL.createObjectURL(new Blob(["﻿"+rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv"})),download:`leads-${data.search.city}.csv`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+api("/api/options").then(async o=>{opt=o;$("country").replaceChildren(...Object.entries(o.countries).map(([k,v])=>el("option",{value:k,textContent:v[0]})));
+  $("niches").replaceChildren(...Object.entries(o.niches).map(([k,t])=>el("label",{},el("input",{type:"checkbox",value:k}),el("span",{textContent:t}))));
+  if(!o.maps_ready)$("source").value="osm";cities();source();saved();if((await api("/api/status")).running)wait()}).catch(e=>say(e.message,true));
+</script></body></html>

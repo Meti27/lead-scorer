@@ -18,7 +18,8 @@ Ranks local businesses by how likely they are to be a good client for a new webs
 | Final KPIs T1–T7 | all met (see the table) | `results/final/kpi_results.csv` |
 | Clean-clone retest | TESTED, 5 defects found and fixed | `docs/weekly/week6/DEFECTS.md`, `results/final/clean_retest_*.txt` |
 | Tests | 121 pytest tests, every logged case PASS | `docs/TEST_LOG.csv` |
-| Live website checking, contacting businesses | NOT BUILT (out of scope) | — |
+| Lead Finder page (added after Week 6, outside the course experiment) | TESTED with the free source; Google Maps source not yet run live | [finder/README.md](finder/README.md), `tests/test_finder.py` |
+| Contacting businesses automatically | NOT BUILT (out of scope) | — |
 
 Full deliverable tracking: [docs/STATUS.md](docs/STATUS.md). Limitations: [below](#limitations).
 
@@ -156,6 +157,7 @@ bash scripts/final_retest.sh https://github.com/Meti27/lead-scorer.git   # same,
 | `src/check_data.py` | Dataset checker (prints a summary and the problems) |
 | `src/prepare_maps_data.py`, `src/import_outreach_data.py` | Privacy split: public features vs private identity map |
 | `scripts/` | Generator, baseline runner, DB builder, evaluation, the one-time experiment, final KPIs and retest, test-log builder |
+| `finder/` | Lead Finder: local web page that searches a city and shows verdicts and contacts |
 | `data/raw/pilot.csv` | Real pilot: 70 businesses, pseudonymous IDs B021–B090 (B001–B020 dropped, D016) |
 | `data/demo/demo_leads.csv` | 6 made-up businesses for the demo (D006 is invalid on purpose) |
 | `data/train/`, `data/frozen_test/` | Frozen split v1 (do not edit) |
@@ -171,7 +173,7 @@ bash scripts/final_retest.sh https://github.com/Meti27/lead-scorer.git   # same,
 
 - **Small data:** 50 training and 13 test businesses, one region (North Macedonia). One wrong answer moves test balanced accuracy by about 0.12; the Week 5 difference between AI and rules is not statistically proven.
 - **One labeller:** every label is mine, using a rubric that overlaps the features, so the model partly re-learns my rubric.
-- **Manual features:** website checks are typed in by hand; nothing is fetched live. There is no "site is broken" feature.
+- **Manual features:** in the course prototype, website checks are typed in by hand; only the separate Lead Finder fetches websites. There is no "site is broken" feature.
 - **Unknown review date:** the model never saw one in training and counts it as "no recent review" (it warns; give `--months`).
 - **No real outcome yet:** "good lead" is my judgement, not a signed client.
 
